@@ -24160,6 +24160,15 @@ table.dataTable thead > tr > th.sorting:before, table.dataTable thead > tr > th.
     .error-page .error-text {
       font-size: 80px; } }
 
+
+.welcome-page .welcome-text {
+  font-size: 100px;
+  line-height: 1; }
+  @media only screen and (max-width: 575px) {
+    .welcome-page .welcome-text {
+      font-size: 80px; } }
+
+
 .error-page h4, .error-page .h4 {
   font-size: 40px;
   margin-bottom: 5px; }

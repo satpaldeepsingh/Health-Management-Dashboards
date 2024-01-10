@@ -1,19 +1,42 @@
-<!-- {% extends 'eres/elements/layouts/admin.html' %} -->
-{% load static %}
-        
-{% block additional_css %}
-{% endblock %}
-        
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static custom_tags %}
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="keywords" content="" />
+        <meta name="author" content="DexignZone" />
+        <meta name="robots" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="{{ dz_array.public.description }}" />
+        <meta property="og:title" content="{{ dz_array.public.og_title }}" />
+        <meta property="og:description" content="{{ dz_array.public.og_description }}" />
+        <meta property="og:image" content="{{ dz_array.public.og_image }}" />
+        <meta name="format-detection" content="telephone=no">
 
-<!-- <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-lg" role="document">
-      <div class="modal-content"> -->
-            <!-- <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Book Appointment</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-            </button>
-            </div> -->
+
+        <!-- PAGE TITLE HERE -->
+        <title>Hospital Onboarding</title>
+        
+        <!-- FAVICONS ICON -->
+        <link rel="shortcut icon" type="image/png" href="{% static dz_array.public.favicon  %}" />
+        {% for cssurl in dz_array.pagelevel.eres.eres_views.css|getdata:request.path %}
+        <link rel="stylesheet" href="{% static cssurl %}" >
+        {% endfor %}
+        {% for cssurl in dz_array.global.css %}
+        <link rel="stylesheet" href="{% static cssurl %}">
+        {% endfor %}
+        
+        {% block additional_css %}
+        {% endblock %}
+        
+    </head>
+<body>
+      
+
+            <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Hospital Onboarding</h5>
+            </div> 
             <div class="modal-body">
             <form>
             <div class="row">
@@ -105,11 +128,25 @@
             </form>
             </div>
             <div class="modal-footer">
-            <button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+            <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
             <button type="button" class="btn btn-primary">Send message</button>
             </div>
-      <!-- </div>
-      </div>
-</div> -->
+     </div>
 
+{% for jsurl in dz_array.global.js.top %}
+<script src="{% static jsurl %}"></script>
+{% endfor %}
+
+{% for jsurl in dz_array.pagelevel.eres.eres_views.js|getdata:request.path %}
+<script src="{% static jsurl %}"></script>
+{% endfor %}
+
+{% for jsurl in dz_array.global.js.bottom %}
+<script src="{% static jsurl %}"></script>
+{% endfor %}
+
+{% block additional_js %}
 {% endblock %}
+
+</body>
+</html>

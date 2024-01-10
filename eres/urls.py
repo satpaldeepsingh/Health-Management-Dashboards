@@ -4,10 +4,23 @@ from eres import views
 from .views import *
 app_name='eres'
 urlpatterns = [
-    path("", views.AgentBookingPage, name="appointments"),
+      
+# ---------------------------------New URLS---------------------------------------------
+      
+    path("", views.MainIndexPage, name="main"),
+    path("hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
+    path("doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
     path('login/',views.login,name="login"),
     path('super-admin/',views.superAdminLogin,name="super-admin"),
     path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
+
+
+
+# -----------------------------------------------------------------------
+
+
+
+
     path('index/',eres_views.index,name="index"),
     path('index-2/',eres_views.index_2,name="index-2"),
     path('patient-list',eres_views.patient_list,name="patient-list"),

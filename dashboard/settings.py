@@ -80,24 +80,26 @@ WSGI_APPLICATION = 'dashboard.wsgi.application'
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'health-management',
+    'NAME': 'health-management',#"health_management"
     'USER': 'root',
-    'PASSWORD': '1234',#Admin@123
+    'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
     'PORT': '3306',
 
     }
 }
-# from django.contrib.auth import get_user_model
-# def reset_password(u, password):
-#     try:
-#         user = get_user_model().objects.get(username=u)
-#     except:
-#         return "User could not be found"
-#     user.set_password(password)
-#     user.save()
-#     return "Password has been changed successfully"
-# reset_password('admin@gmail.com', 'admin@12345')
+
+DATABASES = {
+    'default': {
+    'ENGINE': 'django.db.backends.mysql',
+    'NAME': 'health_management',
+    'USER': 'root',
+    'PASSWORD': '',#Admin@123
+    'HOST': 'localhost', # Or an IP Address that your DB is hosted on
+    'PORT': '3306',
+
+    }
+}
 
 
 # Password validation

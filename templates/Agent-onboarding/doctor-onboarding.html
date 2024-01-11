@@ -39,92 +39,91 @@
             </div> 
             <div class="modal-body">
             <form>
-            <div class="row">
-                  <!-- <div class="col-xl-12">
-                        <div class="form-group">
-                              <label  class="col-form-label">Title:</label>
-                              <select class="form-control">
-                                    <option>Miss</option>
-                                    <option>Mr.</option>
-                                    <option>Mrs.</option>
-                              </select>
+                  <div class="row">
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Mobile Number:</label>
+                                          <input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
                               </div>
-                  </div> -->
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label class="col-form-label">Login:</label>
-                                    <input type="text" class="form-control" id="name1" placeholder="Login">
                         </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label class="col-form-label">Specialization:</label>
-                                    <input type="text" class="form-control" id="name2" placeholder="Specialization">
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Document File:</label>
+                                          <input type="file" class="form-control" id="document_file" placeholder="Document File">
+                              </div>
                         </div>
-                  </div>
-                  
+                        
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Name:</label>
+                                          <input type="text" class="form-control" id="name" placeholder="Name">
+                              </div>
+                        </div>
+                        
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <form>
+                                          <label class="col-form-label">Speciality:</label>
+                                          <select class="default-select  form-control wide" id="speciality_id">
+                                          <option>Heart</option>
+                                          <option>Cancer</option>
+                                          <option>Injury</option>
+                                          <option>Dentist</option>
+                                          </select>
+                                    </form>
+                              </div>
+                        </div>
 
-                  <div class="col-xl-12">
-                        <div class="form-group">
-                              <label  class="col-form-label">Address :</label>
-                              <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                        </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label class="col-form-label">Years of Experience:</label>
-                                    <input type="text" class="form-control" id="name2" placeholder="Years of Experience">
-                        </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label  class="col-form-label">Education:</label>
-                                    <input type="number" class="form-control" id="moblie1" placeholder="Education">
-                        </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label class="col-form-label">Review:</label>
-                                    <input type="email" class="form-control" id="email1" placeholder="Review">
-                        </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <div class="form-group">
-                              <label  class="col-form-label">Fees:</label>
-                                    <input type="text" class="form-control" id="fever" placeholder="Fees">
-                        </div>
-                  </div>
 
-                  <div class="col-xl-12">
-                        <div class="form-group">
-                              <label class="col-form-label">Date Of Appointment:</label>
-                              <input size="16" type="date"  class="form-control">
+                        <div class="col-xl-12">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Address :</label>
+                                    <textarea class="form-control" id="address" rows="3"></textarea>
+                              </div>
                         </div>
-                  </div>
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Years of Experience:</label>
+                                          <input type="text" class="form-control" id="years_of_experience" placeholder="Years of Experience">
+                              </div>
+                        </div>
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Education:</label>
+                                          <input type="text" class="form-control" id="education" placeholder="Education">
+                              </div>
+                        </div>
 
-                  <div class="col-xl-6">
-                        <label class="form-label mt-3">From<span class="text-danger">*</span></label>
-                        <div class="input-group clockpicker">
-                              <input type="text" class="form-control" value="09:30"><span class="input-group-text"><i
-                                                class="fas fa-clock"></i></span>
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Fees:</label>
+                                          <input type="text" class="form-control" id="fees" placeholder="Fees">
+                              </div>
                         </div>
-                  </div>
-                  <div class="col-xl-6">
-                        <label class="form-label mt-3">To<span class="text-danger">*</span></label>
-                        <div class="input-group clockpicker">
-                              <input type="text" class="form-control" value="10:30"><span class="input-group-text"><i
-                                                class="fas fa-clock"></i></span>
+
+                        <!-- <div class="col-xl-6">
+                              <label class="form-label mt-3">From<span class="text-danger">*</span></label>
+                              <div class="input-group clockpicker">
+                                    <input type="text" class="form-control" value="09:30"><span class="input-group-text"><i
+                                                      class="fas fa-clock"></i></span>
+                              </div>
                         </div>
+                        <div class="col-xl-6">
+                              <label class="form-label mt-3">To<span class="text-danger">*</span></label>
+                              <div class="input-group clockpicker">
+                                    <input type="text" class="form-control" value="10:30"><span class="input-group-text"><i
+                                                      class="fas fa-clock"></i></span>
+                              </div> 
+                        </div>-->
                   </div>
-            </div>
-                  
+                  <div class="modal-footer">
+                        <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
+                        <button type="button" class="btn btn-primary" onclick="handleonboardDoctor()">Submit</button>
+                  </div>
             
             </form>
             </div>
-            <div class="modal-footer">
-            <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
-            <button type="button" class="btn btn-primary">Submit</button>
-            </div>
+
      </div>
 
 {% for jsurl in dz_array.global.js.top %}
@@ -142,5 +141,45 @@
 {% block additional_js %}
 {% endblock %}
 
+
+
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script>
+
+      const handleonboardDoctor =()=>{
+            const number = document.getElementById("phone_number").value
+            const document_file = document.getElementById("document_file").files[0]
+            const name = document.getElementById("name").value
+            const speciality_id = document.getElementById("speciality_id").value
+            const address = document.getElementById("address").value
+            const years_of_experience = document.getElementById("years_of_experience").value
+            const education = document.getElementById("education").value
+            const fees = document.getElementById("fees").value
+            const object = {
+                  "number" : number,
+                  "document_file" : document_file,
+                  "name" : name,
+                  "speciality_id" : speciality_id,
+                  "address" : address,
+                  "years_of_experience" : years_of_experience,
+                  "education" : education,
+                  "fees" : fees,
+            }
+            console.log(object)
+            APIResponse(object)
+      }
+
+      const APIResponse = async (object) => {
+                  try {
+                        const result = await axios.post("http://13.200.255.129:8000/hospital-create/", object)
+                        console.log(result)
+                  }
+                  catch (error) {
+                        console.log(error)
+                  }
+            }
+
+</script>
 </body>
 </html>

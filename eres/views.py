@@ -24,7 +24,11 @@ def HospitalOnboard(request):
 def DoctorOnboard(request):
       return render(request, "Agent-onboarding/doctor-onboarding.html")
 
-
+def doctor_list(request):
+    context={
+        "page_title":"Doctors"
+    }
+    return render(request,'superAdmin/doctorList.html',context)
 
 
 

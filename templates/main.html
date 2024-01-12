@@ -31,27 +31,35 @@
 	
 </head>
 
-<body class="vh-100">
+<body class="vh-100 imag-bg">
 
       <div class="authincation h-100">
             <div class="container h-100">
                 <div class="row justify-content-center h-100 align-items-center">
                     <div class="col-md-6">
                         <div class="form-input-content text-center welcome-page">
-                            <h1 class="welcome-text font-weight-bold">Welcome</h1>
+                            <h1 class="welcome-text font-weight-bold"><span class="color-pink">Hello</span> & Welcome</h1>
+                        </div>
 
-                            <div class="d-flex justify-content-around">
-                              <div>
-                                    <a class="btn btn-primary" href="{% url 'eres:doctor-onboarding' %}">Onboard Doctor</a>
-                              </div>
-                              <!-- <div>
-                                    <a class="btn btn-primary" href="{% url 'eres:login' %}">Sign In</a>
-                              </div> -->
-                              <div>
-                                    <a class="btn btn-primary" href="{% url 'eres:hospital-onboarding' %}">Onboard Hospital</a>
-                              </div>
+                        <div class="d-flex justify-content-between1 mt-5 button -cus">
+                            <div>
+                                  <a class="btn btn-primary bg-pink-btn" href="{% url 'eres:doctor-onboarding' %}">Onboard Doctor</a>
+                            </div>
+                            <!-- <div>
+                                  <a class="btn btn-primary" href="{% url 'eres:login' %}">Sign In</a>
+                            </div> -->
+                            <div>
+                                  <a class="btn btn-primary bg-white-btn" href="{% url 'eres:hospital-onboarding' %}">Onboard Hospital</a>
+                            </div>
 
-                        </div>      
+                      </div>  
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-input-content text-center welcome-page">
+                            <img src="https://cdn4.iconfinder.com/data/icons/medical-2245/1080/A_Doctor_with_Patient-512.png"
+                            
+
+                             
                         </div>
                     </div>
                 </div>

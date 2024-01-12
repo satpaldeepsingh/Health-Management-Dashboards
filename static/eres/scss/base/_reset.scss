@@ -561,3 +561,38 @@ div, span, ol, ul {
 .bg-primary{
 	background-color: var(--primary) !important;
 }
+
+
+body.vh-100.imag-bg {
+    background: url(https://htmldemo.net/neonal/p2/img/neonal/slider-landing.jpg);
+	background-attachment: fixed;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    z-index: 1;
+}
+
+body.vh-100.imag-bg::before {
+    background-color: #FF6F61;
+    bottom: 0;
+    content: "";
+    left: 0;
+    opacity: 0.8;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1;
+}
+h1.welcome-text.font-weight-bold {
+    text-align: left;
+    font-size: 63px;
+    text-transform: uppercase;
+	color:#fff !important
+}
+
+span.color-pink{
+    color: #FF6F61 !important;
+    text-transform: uppercase;
+   font-weight: bold;
+}

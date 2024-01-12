@@ -92,6 +92,7 @@ DATABASES = {
 #     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
 #     'PORT': '3306',
 
+<<<<<<< HEAD
 #     }
 # }
 
@@ -106,6 +107,8 @@ DATABASES = {
 
 #     }
 # }
+=======
+>>>>>>> 94d154b94fb9c4480b763afea8c11a6100a2d932
 
 
 # Password validation

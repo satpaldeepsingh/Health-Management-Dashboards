@@ -13,10 +13,13 @@ urlpatterns = [
     path('login/',views.login,name="login"),
     path('super-admin/',views.superAdminLogin,name="super-admin"),
     path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
-    path('doctor-list',views.doctor_list,name="doctor-list"),
+    path('doctor-list',views.approve_doctor_list,name="doctor-list"),
+    path('doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
+    path('hospital-list',views.approve_hospital_list,name="hospital-list"),
+    path('hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
 
 
-
+# 
 
 # -----------------------------------------------------------------------
 

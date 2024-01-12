@@ -24,13 +24,31 @@ def HospitalOnboard(request):
 def DoctorOnboard(request):
       return render(request, "Agent-onboarding/doctor-onboarding.html")
 
-def doctor_list(request):
+
+
+def approve_doctor_list(request):
     context={
         "page_title":"Doctors"
     }
-    return render(request,'superAdmin/doctorList.html',context)
+    return render(request,'superAdmin/ApprovedoctorList.html',context)
 
+def disapprove_doctor_list(request):
+    context={
+        "page_title":"Doctors"
+    }
+    return render(request,'superAdmin/DisApprovedoctorList.html',context)
 
+def approve_hospital_list(request):
+    context={
+        "page_title":"Doctors"
+    }
+    return render(request,'superAdmin/ApproveHospitalList.html',context)
+
+def disapprove_hospital_list(request):
+    context={
+        "page_title":"Doctors"
+    }
+    return render(request,'superAdmin/DisApproveHospitalList.html',context)
 
 
 

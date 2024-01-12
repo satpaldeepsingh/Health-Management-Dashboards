@@ -76,40 +76,24 @@ WSGI_APPLICATION = 'dashboard.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
-DATABASE_DIR = os.path.join(BASE_DIR, 'db.sqlite3')
+# DATABASE_DIR = os.path.join(BASE_DIR, 'db.sqlite3')
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': DATABASE_DIR,
+#     }
+# }
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': DATABASE_DIR,
+    'ENGINE': 'django.db.backends.mysql', 
+    'NAME': 'health-management',#"health_management"
+    'USER': 'root',
+    'PASSWORD': '1234',#
+    'HOST': 'localhost', # Or an IP Address that your DB is hosted on
+    'PORT': '3306',
+
     }
 }
-# DATABASES = {
-#     'default': {
-#     'ENGINE': 'django.db.backends.mysql', 
-#     'NAME': 'health-management',#"health_management"
-#     'USER': 'root',
-#     'PASSWORD': '1234',#
-#     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
-#     'PORT': '3306',
-
-<<<<<<< HEAD
-#     }
-# }
-
-# DATABASES = {
-#     'default': {
-#     'ENGINE': 'django.db.backends.mysql',
-#     'NAME': 'health-management',
-#     'USER': 'root',
-#     'PASSWORD': '1234',#Admin@123
-#     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
-#     'PORT': '3306',
-
-#     }
-# }
-=======
->>>>>>> 94d154b94fb9c4480b763afea8c11a6100a2d932
-
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators

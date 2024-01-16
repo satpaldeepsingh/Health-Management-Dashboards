@@ -86,7 +86,7 @@ WSGI_APPLICATION = 'dashboard.wsgi.application'
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'health-management',#"health_management"
+    'NAME': 'Health_Management',#"health_management"
     'USER': 'root',
     'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on

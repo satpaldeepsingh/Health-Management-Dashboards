@@ -99,24 +99,33 @@
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
 <script>
-      const handleNameChange=(value)=>{
-            console.log(value);
-      }
+      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzA1MDYwNzM3LCJpYXQiOjE3MDQ5NzQzMzcsImp0aSI6ImEwMDc4OTBjZjdiOTQxZjg4NDZhY2FiNTE2ZGNkMWUzIiwidXNlcl9pZCI6MX0.r1XNede314KeG7zbZqIBNFkcak-k0Ax1nk6idYt3Avc"
+      // let image;
+      // const imageChange = document.getElementById("image")
+      //       imageChange.addEventListener("change", function (event){
+      //             image = event.target.files[0]
+      //       })
       const handleOnboardHospital =()=>{
             const name = document.getElementById("name").value
             const established = document.getElementById("year").value
             const address = document.getElementById("address").value
             const image = document.getElementById("image").files[0]
+            const form_data = new FormData()
+            form_data.append("name", name)
+            form_data.append("established", established)
+            form_data.append("address", address)
+            form_data.append("image", image)
             const object = {
                  "name":  name,
                  "established":  established,
                  "address":  address,
                  "image":  image,
             }
-            APIResponse(object)
+            console.log(form_data)
+            APIResponse(form_data, token)
       }
 
-      const APIResponse = async (object) => {
+      const APIResponse = async (object, token) => {
                   try {
                         const result = await axios.post("http://13.200.255.129:8000/hospital-create/", object)
                         console.log(result)

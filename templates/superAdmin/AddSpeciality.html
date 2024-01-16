@@ -1,0 +1,98 @@
+{% extends 'eres/elements/layouts/SuperAdmin/admin.html' %}
+{% load static %}
+        
+{% block additional_css %}
+{% endblock %}
+		
+{% block content %}
+<!--**********************************
+	Content body start
+***********************************-->
+<div class="content-body">
+	<!-- row -->
+	<div class="container-fluid">
+		<div class="page-titles">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+				<li class="breadcrumb-item  active"><a href="javascript:void(0)">Add Speciality</a></li>
+			</ol>
+		</div>
+		
+		<div class="form-head d-flex mb-3 mb-md-4 align-items-start">
+			<div class="modal-body">
+				<h3 class="text-black font-w600">Create Speciality!</h3>
+				<form>
+					<div class="row" id="add-speciality">
+
+						<div class="col-xl-6">
+							<div class="form-group">
+								<label class="col-form-label">Name</label>
+									<input type="text" class="form-control" id="name" placeholder="Speciality Name">
+							</div>
+						</div>
+
+						<div class="col-xl-6">
+							<div class="form-group">
+								<label class="col-form-label">Image</label>
+									<input type="file" class="form-control" id="image" placeholder="Image">
+							</div>
+						</div>
+		
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-primary" onclick="handleCreateSpeciality()">Create</button>
+					</div>         
+				
+				</form>
+			</div>
+		</div>
+	
+	</div>
+</div>
+<!--**********************************
+	Content body end
+***********************************-->
+
+	
+{% endblock %}
+{% block additional_js %}
+<script>
+	(function($) {
+		
+		var table = $('#example5').DataTable({
+			searching: false,
+			paging:true,
+			select: false,
+			//info: false,         
+			lengthChange:false 
+			
+		});
+		$('#example tbody').on('click', 'tr', function () {
+			var data = table.row( this ).data();
+			
+		});
+		
+	})(jQuery);
+</script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script>
+	const handleCreateSpeciality = ()=>{
+		const Speciality_name = document.getElementById('name').value;
+		const Speciality_image = document.getElementById('image').files[0]; 
+		const formData = new FormData();
+		formData.append('name', Speciality_name);
+		formData.append('image', Speciality_image);
+		createSpeciality(formData);
+	}
+	const createSpeciality = async(Object) =>{
+		try{
+			const res = await axios.post("http://13.200.255.129:8000/specialities/", Object)
+			console.log(res)
+		}catch(err){
+			console.log(err)
+		}
+	}
+</script>
+{% endblock %}
+

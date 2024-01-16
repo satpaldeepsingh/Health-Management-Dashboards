@@ -35,52 +35,66 @@
       <div class="width-80">
 <div class="header-doctor">           <div class="modal-header">
             <h5 class="modal-title " id="exampleModalLabel">Doctor Onboarding</h5>
+
             </div> 
       </div> 
             <div class="modal-body">
             <form>
-                  <div class="row">
-                        <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label class="col-form-label">Mobile Number:</label>
-                                          <input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
-                              </div>
-                        </div>
-                        <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label class="col-form-label">Document File:</label>
-                                          <input type="file" class="form-control" id="document_file" placeholder="Document File">
-                              </div>
-                        </div>
-                        
+                  <div class="row" id="doctor-onboard">
+
                         <div class="col-xl-6">
                               <div class="form-group">
                                     <label class="col-form-label">Name:</label>
                                           <input type="text" class="form-control" id="name" placeholder="Name">
                               </div>
                         </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Image</label>
+                                          <input type="file" class="form-control" id="image" placeholder="Doctor Profile Image">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Mobile Number:</label>
+                                          <input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
+                              </div>
+                        </div>
+
+                        <!-- <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Document Type:</label>
+                                          <input type="text" class="form-control" id="document_type" placeholder="Document Type">
+                              </div>
+                        </div>
+                        
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Document File:</label>
+                                          <input type="file" class="form-control" id="document_file" placeholder="Document File">
+                              </div>
+                        </div> -->
+                        
+
                         
                         <div class="col-xl-6">
                               <div class="form-group">
                                     <form>
                                           <label class="col-form-label">Speciality:</label>
                                           <select class="default-select  form-control wide" id="speciality_id">
-                                          <option>Heart</option>
-                                          <option>Cancer</option>
-                                          <option>Injury</option>
-                                          <option>Dentist</option>
+                                                {% for data in responseArray %}
+                                                      <option value={{data.id}}>{{data.name}}</option>
+                                                {% endfor %}
                                           </select>
                                     </form>
                               </div>
                         </div>
 
 
-                        <div class="col-xl-12">
-                              <div class="form-group">
-                                    <label  class="col-form-label">Address :</label>
-                                    <textarea class="form-control" id="address" rows="3"></textarea>
-                              </div>
-                        </div>
+
                         <div class="col-xl-6">
                               <div class="form-group">
                                     <label class="col-form-label">Years of Experience:</label>
@@ -100,29 +114,26 @@
                                           <input type="text" class="form-control" id="fees" placeholder="Fees">
                               </div>
                         </div>
-
-                        <!-- <div class="col-xl-6">
-                              <label class="form-label mt-3">From<span class="text-danger">*</span></label>
-                              <div class="input-group clockpicker">
-                                    <input type="text" class="form-control" value="09:30"><span class="input-group-text"><i
-                                                      class="fas fa-clock"></i></span>
+                        <div class="col-xl-12">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Address :</label>
+                                    <textarea class="form-control" id="address" rows="3"></textarea>
                               </div>
                         </div>
-                        <div class="col-xl-6">
-                              <label class="form-label mt-3">To<span class="text-danger">*</span></label>
-                              <div class="input-group clockpicker">
-                                    <input type="text" class="form-control" value="10:30"><span class="input-group-text"><i
-                                                      class="fas fa-clock"></i></span>
-                              </div> 
-                        </div>-->
+           <!-- Modal Upload Document -->       
                   </div>
+
+                  <div class="me-auto d-lg-block">
+                        <a href="javascript:void(0);" class="btn btn-primary btn-rounded" id="handleUploadDocuments">+ Add Documents</a>
+                  </div>  
                   <div class="modal-footer">
                         <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
-                        <button type="button" class="btn btn-primary" onclick="handleonboardDoctor()">Submit</button>
-                  </div>
+                        <button type="button" class="btn btn-primary" id="handleOnboadrdDoctor">Submit</button>
+                  </div>         
             
             </form>
             </div>
+            
 
      </div>
 
@@ -143,44 +154,108 @@
 </div>
 
 
+<!-- Modal Upload Document -->
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
 <script>
-
-      const handleonboardDoctor =()=>{
-            const number = document.getElementById("phone_number").value
-            const document_file = document.getElementById("document_file").files[0]
-            const name = document.getElementById("name").value
-            const speciality_id = document.getElementById("speciality_id").value
-            const address = document.getElementById("address").value
-            const years_of_experience = document.getElementById("years_of_experience").value
-            const education = document.getElementById("education").value
-            const fees = document.getElementById("fees").value
-            const object = {
-                  "number" : number,
-                  "document_file" : document_file,
-                  "name" : name,
-                  "speciality_id" : speciality_id,
-                  "address" : address,
-                  "years_of_experience" : years_of_experience,
-                  "education" : education,
-                  "fees" : fees,
-            }
-            console.log(object)
-            APIResponse(object)
+      let clickCount = 0;
+      
+      document.getElementById('handleUploadDocuments').addEventListener('click', function() {
+          const form_data = new FormData();
+      
+          clickCount++;
+      
+          var wrapperDiv = document.createElement('div');
+          wrapperDiv.classList.add(`row`, `documents_${clickCount}`);
+      
+          wrapperDiv.innerHTML = `
+              <hr />
+              <i class="fa fa-close" onClick="handleClose(${clickCount})"></i>
+              <div class="col-xl-6 document_type" id="document_type">
+                  <div class="form-group">
+                      <label for="document_type" class="form-label">Document Type</label>
+                      <input type="text" class="form-control" id="documentType" placeholder="Enter Document Type">
+                  </div>
+              </div>
+              <div class="col-xl-6 document_file" id="document_file">
+                  <div class="form-group">
+                      <label for="document_file" class="form-label">Document File</label>
+                      <input type="file" class="form-control" id="documentFile" placeholder="Upload Document File">
+                  </div>
+              </div>
+          `;
+      
+          var parentElement = document.getElementById('doctor-onboard');
+          parentElement.appendChild(wrapperDiv);
+      });
+      
+      const handleClose = (clickCount) => {
+          const mainDiv = document.querySelector(`.documents_${clickCount}`);
+          if (mainDiv) {
+              const parentElement = mainDiv.parentNode;
+              parentElement.removeChild(mainDiv);
+              updateClickCount(); // Update clickCount after removing a div
+          }
       }
-
+      
+      const updateClickCount = () => {
+          const lastDiv = document.querySelector('[class^="documents_"]:last-child');
+          if (lastDiv) {
+              const match = lastDiv.className.match(/documents_(\d+)/);
+              clickCount = match ? parseInt(match[1], 10) : 0;
+          } else {
+              clickCount = 0;
+          }
+      }
+      
+      document.getElementById("handleOnboadrdDoctor").addEventListener("click", () => {
+          const form_data = new FormData();
+      
+          const phone_number = document.getElementById("phone_number").value;
+          const image = document.getElementById("image").files[0];
+          const name = document.getElementById("name").value;
+          const speciality_id = document.getElementById("speciality_id").value;
+          const address = document.getElementById("address").value;
+          const years_of_experience = document.getElementById("years_of_experience").value;
+          const education = document.getElementById("education").value;
+          const fees = document.getElementById("fees").value;
+          const DocumentType = document.querySelectorAll(".document_type");
+          const DocumentFile = document.querySelectorAll(".document_file");
+            console.log(image)
+          var DocumentsTypes = []
+          var DocumentsFiles = []
+          DocumentType.forEach((row, index) => {
+              const documentsType = row.querySelector(`#document_type #documentType`).value;
+              const documentsFile = DocumentFile[index].querySelector(`#document_file #documentFile`).files[0];
+              DocumentsTypes.push(documentsType)
+              DocumentsFiles.push(documentsFile)
+          });
+      
+          form_data.append("DocumentsTypes", JSON.stringify(DocumentsTypes));
+          form_data.append("DocumentsFiles", DocumentsFiles);
+          form_data.append("name", name);
+          form_data.append("image", image);
+          form_data.append("speciality_id", speciality_id);
+          form_data.append("address", address);
+          form_data.append("years_of_experience", years_of_experience);
+          form_data.append("education", education);
+          form_data.append("fees", fees);
+          form_data.append("phone_number", phone_number);
+      
+          APIResponse(form_data);
+      });
+      
       const APIResponse = async (object) => {
-                  try {
-                        const result = await axios.post("http://13.200.255.129:8000/hospital-create/", object)
-                        console.log(result)
-                  }
-                  catch (error) {
-                        console.log(error)
-                  }
-            }
 
-</script>
+          try {
+              const result = await axios.post("http://127.0.0.1:8080/checktestAPI/", object);
+              console.log(result);
+          } catch (error) {
+              console.log(error);
+          }
+      };
+      </script>
+      
 </body>
 </html>

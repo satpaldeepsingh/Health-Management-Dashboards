@@ -17,6 +17,9 @@ urlpatterns = [
     path('doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
     path('hospital-list',views.approve_hospital_list,name="hospital-list"),
     path('hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
+    path('speciality-list',views.speciality_List,name="speciality-list"),
+    path('add-speciality',views.add_speciality,name="add-speciality"),
+    # path('checktestAPI/',views.checktestAPI,name="checktestAPI"),
 
 
 # 

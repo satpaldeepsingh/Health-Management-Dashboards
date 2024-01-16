@@ -71,7 +71,7 @@ Sweet-alert JS
             return !1 !== e && ("" === e ? (swal.showInputError("You need to write something!"), !1) : void swal("Hey !!", "You wrote: " + e, "success"))
         })
     }, document.querySelector(".sweet-ajax").onclick = function () {
-        swal({
+            ({
             title: "Sweet ajax request !!",
             text: "Submit to run ajax request !!",
             type: "info",

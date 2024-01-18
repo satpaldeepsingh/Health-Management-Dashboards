@@ -73,6 +73,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'dashboard.wsgi.application'
 
+AUTH_USER_MODEL = 'eres.User'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
@@ -86,7 +87,7 @@ WSGI_APPLICATION = 'dashboard.wsgi.application'
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'Health_Management',#"health_management"
+    'NAME': 'Test',#"health-management"
     'USER': 'root',
     'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on

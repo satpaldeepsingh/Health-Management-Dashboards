@@ -12,7 +12,8 @@ import requests
 
 def MainIndexPage(request):
       return render(request, "main.html")
-
+def AgentOnBoardDashBoard(request):
+      return render(request, "Agent-onboarding/AgentOnboard.html")
 def superAdminLogin(request):
       return render(request,'superAdmin/index.html')
 
@@ -23,14 +24,14 @@ def HospitalOnboard(request):
       return render(request, "Agent-onboarding/hospital-onboarding.html")
 
 def DoctorOnboard(request):
-      url = 'http://13.200.255.129:8000/specialities/'
-      result = requests.get(url, params=request.GET)
-      if result.status_code == 200:
-            data = result.json()
-            print(type(data))
-            responseArray = data['data']
-      context =  {'responseArray' : responseArray}
-      return render(request, "Agent-onboarding/doctor-onboarding.html", context)
+      # url = 'http://13.200.255.129:8000/specialities/'
+      # result = requests.get(url, params=request.GET)
+      # if result.status_code == 200:
+      #       data = result.json()
+      #       print(type(data))
+      #       responseArray = data['data']
+      # context =  {'responseArray' : responseArray}
+      return render(request, "Agent-onboarding/doctor-onboarding.html",)
 
 
 
@@ -98,37 +99,26 @@ def add_speciality(request):
 
 
 
-
-
+from django.db import connection
+from .models import *
 @csrf_exempt
 def login(request):
       if request.method == 'POST':
             email = request.POST.get('email')
             password = request.POST.get('password')
-            user =get_user_model().objects.get(email=email)
-            userCheck = authenticate(username=user, password=password)
+
+            user =User
+            userCheck = authenticate(email=email, password=password)
+            
             if userCheck is not None:
                   if userCheck.is_superuser:
                         return redirect('/super-admin/',{'userCheck': userCheck})
                   else:
-                        return redirect('/doctor-dashboard/',{'userCheck': userCheck})
+                        RoleCheck  = User.objects.filter(phone_number=userCheck).values('role_id')[0]['role_id']
+                        if Roles.objects.filter(id=RoleCheck).values('role_name')[0]['role_name'] == "Agent" :
+                              return redirect('agent-onboard/',{'userCheck': userCheck})
+                        else:
+                              return redirect('/doctor-dashboard')
             else:
-                  return HttpResponse("User is None")
+                  return redirect("/")
       return render(request,'eres/pages/page-login.html')
-import json
-
-# @csrf_exempt
-# def checktestAPI(request):
-#       if request.method == 'POST':
-#             DocumentsTypes = request.POST.get('DocumentsTypes')
-#             DocumentsFiles = request.POST.get('DocumentsFiles')
-#             name = request.POST.get('name')
-#             image = request.POST.get('image')
-#             speciality_id = request.POST.get('speciality_id')
-#             address = request.POST.get('address')
-#             years_of_experience = request.POST.get('years_of_experience')
-#             education = request.POST.get('education')
-#             fees = request.POST.get('fees')
-#             phone_number = request.POST.get('phone_number')
-#             print(json.load(DocumentsFiles))
-#             print(DocumentsTypes, DocumentsFiles, name, image, speciality_id, address, years_of_experience, education, fees, phone_number)

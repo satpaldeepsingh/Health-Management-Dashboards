@@ -1,43 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        {% load static custom_tags %}
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="keywords" content="" />
-        <meta name="author" content="DexignZone" />
-        <meta name="robots" content="" />
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="{{ dz_array.public.description }}" />
-        <meta property="og:title" content="{{ dz_array.public.og_title }}" />
-        <meta property="og:description" content="{{ dz_array.public.og_description }}" />
-        <meta property="og:image" content="{{ dz_array.public.og_image }}" />
-        <meta name="format-detection" content="telephone=no">
-
-
-        <!-- PAGE TITLE HERE -->
-        <title> Doctor Onboarding </title>
+{% extends 'eres/elements/layouts/Agent/index.html' %}
+{% load static %}
         
-        <!-- FAVICONS ICON -->
-        <link rel="shortcut icon" type="image/png" href="{% static dz_array.public.favicon  %}" />
-        {% for cssurl in dz_array.pagelevel.eres.eres_views.css|getdata:request.path %}
-        <link rel="stylesheet" href="{% static cssurl %}" >
-        {% endfor %}
-        {% for cssurl in dz_array.global.css %}
-        <link rel="stylesheet" href="{% static cssurl %}">
-        {% endfor %}
-        
-        {% block additional_css %}
-        {% endblock %}
-        
-    </head>
-<body>
-      <div class="width-80">
-<div class="header-doctor">           <div class="modal-header">
-            <h5 class="modal-title " id="exampleModalLabel">Doctor Onboarding</h5>
-
-            </div> 
-      </div> 
+{% block additional_css %}
+{% endblock %}
+		
+{% block content %}
+      <div class="content-body">
+    <div class="container-fluid">
+      <div class="page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0)">Agent</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Doctor Onboard</a></li>
+            </ol>
+        </div>
+            
             <div class="modal-body">
             <form>
                   <div class="row" id="doctor-onboard">
@@ -62,22 +38,7 @@
                                           <input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
                               </div>
                         </div>
-
-                        <!-- <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label class="col-form-label">Document Type:</label>
-                                          <input type="text" class="form-control" id="document_type" placeholder="Document Type">
-                              </div>
-                        </div>
-                        
-
-                        <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label class="col-form-label">Document File:</label>
-                                          <input type="file" class="form-control" id="document_file" placeholder="Document File">
-                              </div>
-                        </div> -->
-                        
+                      
 
                         
                         <div class="col-xl-6">
@@ -92,7 +53,6 @@
                                     </form>
                               </div>
                         </div>
-
 
 
                         <div class="col-xl-6">
@@ -111,54 +71,134 @@
                         <div class="col-xl-6">
                               <div class="form-group">
                                     <label  class="col-form-label">Fees:</label>
-                                          <input type="text" class="form-control" id="fees" placeholder="Fees">
+                                          <input type="number" class="form-control" id="fees" placeholder="Fees">
                               </div>
                         </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label"> Voice Call Fees:</label>
+                                          <input type="number" class="form-control" id="voice_fees" placeholder="Voice Call Fees">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Video Call Fees:</label>
+                                          <input type="number" class="form-control" id="video_fees" placeholder="Video Call Fees">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Invisit Fees:</label>
+                                          <input type="number" class="form-control" id="invist_fees" placeholder="Invisit Fees">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Admin Fees Percentage:</label>
+                                          <input type="number" class="form-control" id="admin_fees" placeholder="Admin Fees Percentage">
+                              </div>
+                        </div>
+
+
                         <div class="col-xl-12">
                               <div class="form-group">
                                     <label  class="col-form-label">Address :</label>
                                     <textarea class="form-control" id="address" rows="3"></textarea>
                               </div>
                         </div>
-           <!-- Modal Upload Document -->       
+
+                                          <!-- NAV---------------------------------------------------------------------------- -->
+                  <div class="custom-tab-1">
+                        <ul class="nav nav-tabs">
+                              <li class="nav-item col-xl-6">
+                              <a class="nav-link" data-bs-toggle="tab" href="#documents"><i class="la la-file me-2"></i>  Documents</a>
+                              </li>
+
+                              <li class="nav-item col-xl-6">
+                              <a class="nav-link" data-bs-toggle="tab" href="#experience"><i class="la la-briefcase me-2"></i> Experience</a>
+                              </li>
+                        </ul>
+                        <div class="tab-content">
+
+                              <div class="tab-pane fade" id="documents">
+                                    <div class="pt-4">
+                                          <a href="javascript:void(0);" class="btn btn-primary btn-rounded" id="handleUploadDocuments">+ Add Documents</a>                                         
+                                    </div>
+                              </div>
+
+                              <div class="tab-pane fade" id="experience">
+                                    <div class="pt-4">
+                                          <a href="javascript:void(0);" class="btn btn-primary btn-rounded" id="handleAddExperience">+ Add Experience</a>
+                                    </div>
+                              </div>
+                        </div>
                   </div>
 
-                  <div class="me-auto d-lg-block">
-                        <a href="javascript:void(0);" class="btn btn-primary btn-rounded" id="handleUploadDocuments">+ Add Documents</a>
-                  </div>  
+
+                  <div class="col-xl-12">
+                        <div class="form-group">
+                              <label  class="col-form-label">About :</label>
+                              <textarea class="form-control" id="about" rows="3"></textarea>
+                        </div>
+                  </div>
+                  <!-- NAV---------------------------------------------------------------------------- -->
+           <!-- Modal Upload Document -->       
+                  </div>
                   <div class="modal-footer">
-                        <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
                         <button type="button" class="btn btn-primary" id="handleOnboadrdDoctor">Submit</button>
-                  </div>         
-            
+                  </div>  
+                  
+
+
             </form>
             </div>
-            
 
+      </div>
      </div>
 
-{% for jsurl in dz_array.global.js.top %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
+     <!-- ALERTS ------------------------------------------------ -->
+     <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+      <div class="card">
+          <div class="card-body">
+              <h4 class="card-title">Doctor Onboard Successfully!</h4>
+              <div class="card-content">
+                  <div class="sweetalert">
+                      <button class="btn btn-success btn sweet-success">Sweet Success</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Doctor Onboard Error!</h4>
+                    <div class="card-content">
+                        <div class="sweetalert">
+                            <button class="btn btn-success btn sweet-error">Sweet Success</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     <!-- ALERTS ------------------------------------------------ -->
 
-{% for jsurl in dz_array.pagelevel.eres.eres_views.js|getdata:request.path %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
 
-{% for jsurl in dz_array.global.js.bottom %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
-
-{% block additional_js %}
-{% endblock %}
 </div>
 
 
 <!-- Modal Upload Document -->
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
 <script>
+
       let clickCount = 0;
       
       document.getElementById('handleUploadDocuments').addEventListener('click', function() {
@@ -170,7 +210,6 @@
           wrapperDiv.classList.add(`row`, `documents_${clickCount}`);
       
           wrapperDiv.innerHTML = `
-              <hr />
               <i class="fa fa-close" onClick="handleClose(${clickCount})"></i>
               <div class="col-xl-6 document_type" id="document_type">
                   <div class="form-group">
@@ -184,12 +223,59 @@
                       <input type="file" class="form-control" id="documentFile" placeholder="Upload Document File">
                   </div>
               </div>
+              <hr />
+
           `;
       
-          var parentElement = document.getElementById('doctor-onboard');
+          var parentElement = document.getElementById('documents');
           parentElement.appendChild(wrapperDiv);
       });
       
+
+      document.getElementById('handleAddExperience').addEventListener('click', function() {
+          const form_data = new FormData();
+      
+          clickCount++;
+      
+          var wrapperDiv = document.createElement('div');
+          wrapperDiv.classList.add(`row`, `documents_${clickCount}`);
+      
+          wrapperDiv.innerHTML = `
+              <i class="fa fa-close" onClick="handleClose(${clickCount})"></i>
+              <div class="col-xl-6 institute_name" id="institute_name">
+                  <div class="form-group">
+                      <label for="institute_name" class="form-label">Name Of Institute</label>
+                      <input type="text" class="form-control" id="instituteName" placeholder="Name Of Institute">
+                  </div>
+              </div>
+              <div class="col-xl-6 designation" id="designation">
+                  <div class="form-group">
+                      <label for="designation" class="form-label">Document File</label>
+                      <input type="text" class="form-control" id="designation" placeholder="Designation">
+                  </div>
+              </div>
+              <div class="col-xl-6 department" id="department">
+                  <div class="form-group">
+                      <label for="department" class="form-label">Document File</label>
+                      <input type="test" class="form-control" id="department" placeholder="Department">
+                  </div>
+              </div>
+              <div class="col-xl-6 duration" id="duration">
+                  <div class="form-group">
+                      <label for="duration" class="form-label">Duration</label>
+                      <input type="text" class="form-control datefilter" id="datefilter" value="" />
+                  </div>
+              </div>
+              <hr />
+
+          `;
+      
+          var parentElement = document.getElementById('experience');
+          parentElement.appendChild(wrapperDiv);
+
+      });
+
+
       const handleClose = (clickCount) => {
           const mainDiv = document.querySelector(`.documents_${clickCount}`);
           if (mainDiv) {
@@ -209,31 +295,56 @@
           }
       }
       
+
+
+
+
       document.getElementById("handleOnboadrdDoctor").addEventListener("click", () => {
+
           const form_data = new FormData();
       
           const phone_number = document.getElementById("phone_number").value;
-          const image = document.getElementById("image").files[0];
           const name = document.getElementById("name").value;
+          const image = document.getElementById("image").files[0];
           const speciality_id = document.getElementById("speciality_id").value;
           const address = document.getElementById("address").value;
           const years_of_experience = document.getElementById("years_of_experience").value;
           const education = document.getElementById("education").value;
           const fees = document.getElementById("fees").value;
+          const voice_fees = document.getElementById("voice_fees").value;
+          const video_fees = document.getElementById("video_fees").value;
+          const invist_fees = document.getElementById("invist_fees").value;
+          const admin_fees = document.getElementById("admin_fees").value;
           const DocumentType = document.querySelectorAll(".document_type");
           const DocumentFile = document.querySelectorAll(".document_file");
-            console.log(image)
-          var DocumentsTypes = []
-          var DocumentsFiles = []
+          const about = document.getElementById("about").value;
+
+          
+          const Institute_name = document.querySelectorAll(".institute_name");
+          const Designation = document.querySelectorAll(".designation");
+          const Department = document.querySelectorAll(".department");
+          const Datefilter = document.querySelectorAll(".duration");
+          let ExperienceArray = [];
+          Institute_name.forEach((row, index)=>{
+            const institute_name = row.querySelector("#institute_name, #instituteName").value;
+            const designation = Designation[index].querySelector("#designation, #designation").value;
+            const department = Department[index].querySelector("#department, #department").value;
+            const datefilter = Datefilter[index].querySelector('#duration, #datefilter').value;
+            const ExperienceObject = {'institute_name':institute_name, 'designation':designation,'department':department,'employment_period':datefilter}
+            ExperienceArray.push(ExperienceObject)
+          })  
+          const CheckError = [
+          phone_number, image, name, speciality_id, address, years_of_experience, education, fees
+          ]
+
           DocumentType.forEach((row, index) => {
               const documentsType = row.querySelector(`#document_type #documentType`).value;
               const documentsFile = DocumentFile[index].querySelector(`#document_file #documentFile`).files[0];
-              DocumentsTypes.push(documentsType)
-              DocumentsFiles.push(documentsFile)
+              form_data.append("DocumentsFiles[]", documentsFile);
+              form_data.append("DocumentsTypes[]", documentsType);
           });
       
-          form_data.append("DocumentsTypes", JSON.stringify(DocumentsTypes));
-          form_data.append("DocumentsFiles", DocumentsFiles);
+          form_data.append("experience", JSON.stringify(ExperienceArray))
           form_data.append("name", name);
           form_data.append("image", image);
           form_data.append("speciality_id", speciality_id);
@@ -241,21 +352,121 @@
           form_data.append("years_of_experience", years_of_experience);
           form_data.append("education", education);
           form_data.append("fees", fees);
+          form_data.append("voice_call_fees", voice_fees);
+          form_data.append("video_call_fees", video_fees);
+          form_data.append("invisit_fees", invist_fees);
+          form_data.append("admin_fees_percentage", admin_fees);
           form_data.append("phone_number", phone_number);
-      
-          APIResponse(form_data);
+          form_data.append("agent_id", 4);
+          form_data.append("about", about);
+
+          APIResponse(form_data, CheckError);
       });
       
-      const APIResponse = async (object) => {
+      const APIResponse = async (object, checkList) => {
 
           try {
-              const result = await axios.post("http://127.0.0.1:8080/checktestAPI/", object);
-              console.log(result);
-          } catch (error) {
-              console.log(error);
-          }
+            const result = await axios.post("http://13.200.255.129:8000/create-doctor/", object);
+            if(result.data.code===200){
+                  Success()
+            }else{
+                  errorAlert()
+            }
+            } catch (error) {
+                  console.log(error);
+                  errorAlert()
+            }
       };
+      document.querySelector(".sweet-success").onclick =  Success=()=> {
+            swal("Hey, Good job !!", "Doctor Onboard Successfully! !!", "success")
+            setTimeout(()=>{
+                  window.location.reload()
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=()=> {
+            swal("Error !!", "Doctor Onboard Error! !!", "error")
+            // setTimeout(()=>{
+            //       window.location.reload()
+            // },2000)
+      }
       </script>
-      
-</body>
-</html>
+
+
+<script>
+// Apply jQuery Datepicker on Dynamically Added Input Fields & Existing Input Fields
+$('body').on('focus',".datefilter", function(){
+      console.log("sdfsdsdds")
+        $(this).daterangepicker({
+            autoUpdateInput: false,
+                        locale: {
+                              cancelLabel: 'Clear'
+                        }
+		});
+
+            $('.datefilter').on('apply.daterangepicker', function(ev, picker) {
+                        $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+                  });
+
+                  $('.datefilter').on('cancel.daterangepicker', function(ev, picker) {
+                        $(this).val('');
+                  });
+    });
+             
+
+            
+</script>
+{% endblock %}
+{% block additional_js %}
+<script>
+	function assignedDoctor(){
+	
+		/*  testimonial one function by = owl.carousel.js */
+		jQuery('.assigned-doctor').owlCarousel({
+			loop:false,
+			margin:30,
+			nav:true,
+			autoplaySpeed: 3000,
+			navSpeed: 3000,
+			paginationSpeed: 3000,
+			slideSpeed: 3000,
+			smartSpeed: 3000,
+			autoplay: false,
+			rtl: true,
+			dots: false,
+			navText: ['<i class="fa fa-caret-left"></i>', '<i class="fa fa-caret-right"></i>'],
+			responsive:{
+				0:{
+					items:1
+				},
+				576:{
+					items:2
+				},	
+				767:{
+					items:3
+				},			
+				991:{
+					items:2
+				},
+				1200:{
+					items:3
+				},
+				1600:{
+					items:4
+				},
+				1920:{
+					items:5
+				}
+			}
+		})
+	}
+	
+	jQuery(window).on('load',function(){
+		setTimeout(function(){
+			assignedDoctor();
+		}, 1000); 
+	});
+	
+</script>
+
+
+{% endblock %}

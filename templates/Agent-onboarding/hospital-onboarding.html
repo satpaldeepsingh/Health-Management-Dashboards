@@ -1,44 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        {% load static custom_tags %}
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="keywords" content="" />
-        <meta name="author" content="DexignZone" />
-        <meta name="robots" content="" />
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="{{ dz_array.public.description }}" />
-        <meta property="og:title" content="{{ dz_array.public.og_title }}" />
-        <meta property="og:description" content="{{ dz_array.public.og_description }}" />
-        <meta property="og:image" content="{{ dz_array.public.og_image }}" />
-        <meta name="format-detection" content="telephone=no">
-
-
-        <!-- PAGE TITLE HERE -->
-        <title>Hospital Onboarding</title>
+{% extends 'eres/elements/layouts/Agent/index.html' %}
+{% load static %}
         
-        <!-- FAVICONS ICON -->
-        <link rel="shortcut icon" type="image/png" href="{% static dz_array.public.favicon  %}" />
-        {% for cssurl in dz_array.pagelevel.eres.eres_views.css|getdata:request.path %}
-        <link rel="stylesheet" href="{% static cssurl %}" >
-        {% endfor %}
-        {% for cssurl in dz_array.global.css %}
-        <link rel="stylesheet" href="{% static cssurl %}">
-        {% endfor %}
-        
-        {% block additional_css %}
-        {% endblock %}
-        
-    </head>
-<body>
-      
-      <div class="width-80">
-            <div class="header-doctor"> 
-            <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Hospital Onboarding</h5>
-            </div> 
-            </div>
+{% block additional_css %}
+{% endblock %}
+		
+{% block content %}
+      <div class="content-body">
+    <div class="container-fluid">
+      <div class="page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0)">Agent</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Hospital Onboard</a></li>
+            </ol>
+        </div>
             <div class="modal-body">
             <form>
             <div class="row">
@@ -70,8 +44,6 @@
 
 
                         <div class="modal-footer">
-
-                              <a class="btn btn-danger light" href="{% url 'eres:main' %}">Close</a>
                               <button type="button" class="btn btn-primary" onclick="handleOnboardHospital()">Send message</button>
                         </div>
 
@@ -79,21 +51,31 @@
             </div>
 
      </div>
+</div>
 
-{% for jsurl in dz_array.global.js.top %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
+     <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+      <div class="card">
+          <div class="card-body">
+              <h4 class="card-title">Hospital Onboard Successfully!</h4>
+              <div class="card-content">
+                  <div class="sweetalert">
+                      <button class="btn btn-success btn sweet-success">Sweet Success</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Hospital Onboard Error!</h4>
+                    <div class="card-content">
+                        <div class="sweetalert">
+                            <button class="btn btn-success btn sweet-error">Sweet Success</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-{% for jsurl in dz_array.pagelevel.eres.eres_views.js|getdata:request.path %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
-
-{% for jsurl in dz_array.global.js.bottom %}
-<script src="{% static jsurl %}"></script>
-{% endfor %}
-
-{% block additional_js %}
-{% endblock %}
 </div>
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
@@ -127,17 +109,84 @@
 
       const APIResponse = async (object, token) => {
                   try {
-                        const result = await axios.post("http://13.200.255.129:8000/hospital-create/", object)
-                        console.log(result)
-                  }
+                        const result = await axios.post("http://13.200.255.129:8000/hospital-create", object)
+                        if(result.data.code===200){
+                              Success()
+                        }else{
+                              errorAlert()
+                        }
+                              }
                   catch (error) {
                         console.log(error)
+                        errorAlert()
                   }
             }
+      document.querySelector(".sweet-success").onclick =  Success=()=> {
+            swal("Hey, Good job !!", "Hospital Onboard Successfully! !!", "success")
+            setTimeout(()=>{
+                  window.location.reload()
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=()=> {
+            swal("Error !!", "Hospital Onboard Error! !!", "error")
+            // setTimeout(()=>{
+            //       window.location.reload()
+            // },2000)
+      }
 
+</script>
+{% endblock %}
+{% block additional_js %}
+<script>
+	function assignedDoctor(){
+	
+		/*  testimonial one function by = owl.carousel.js */
+		jQuery('.assigned-doctor').owlCarousel({
+			loop:false,
+			margin:30,
+			nav:true,
+			autoplaySpeed: 3000,
+			navSpeed: 3000,
+			paginationSpeed: 3000,
+			slideSpeed: 3000,
+			smartSpeed: 3000,
+			autoplay: false,
+			rtl: true,
+			dots: false,
+			navText: ['<i class="fa fa-caret-left"></i>', '<i class="fa fa-caret-right"></i>'],
+			responsive:{
+				0:{
+					items:1
+				},
+				576:{
+					items:2
+				},	
+				767:{
+					items:3
+				},			
+				991:{
+					items:2
+				},
+				1200:{
+					items:3
+				},
+				1600:{
+					items:4
+				},
+				1920:{
+					items:5
+				}
+			}
+		})
+	}
+	
+	jQuery(window).on('load',function(){
+		setTimeout(function(){
+			assignedDoctor();
+		}, 1000); 
+	});
+	
 </script>
 
 
-
-</body>
-</html>
+{% endblock %}

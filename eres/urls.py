@@ -7,11 +7,12 @@ urlpatterns = [
       
 # ---------------------------------New URLS---------------------------------------------
       
-    path("", views.MainIndexPage, name="main"),
+    path("main/", views.MainIndexPage, name="main"),
     path("hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
     path("doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
-    path('login/',views.login,name="login"),
+    path('',views.login,name="login"),
     path('super-admin/',views.superAdminLogin,name="super-admin"),
+    path('agent-onboard/',views.AgentOnBoardDashBoard,name="agent-onboard"),
     path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
     path('doctor-list',views.approve_doctor_list,name="doctor-list"),
     path('doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
@@ -19,7 +20,6 @@ urlpatterns = [
     path('hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
     path('speciality-list',views.speciality_List,name="speciality-list"),
     path('add-speciality',views.add_speciality,name="add-speciality"),
-    # path('checktestAPI/',views.checktestAPI,name="checktestAPI"),
 
 
 # 

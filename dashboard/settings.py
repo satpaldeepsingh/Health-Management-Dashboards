@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'eres',
+    'mainapp',
+    "django_rename_app",
 ]
 
 MIDDLEWARE = [
@@ -73,7 +74,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'dashboard.wsgi.application'
 
-AUTH_USER_MODEL = 'eres.User'
+AUTH_USER_MODEL = 'mainapp.User'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
@@ -87,7 +88,7 @@ AUTH_USER_MODEL = 'eres.User'
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'Test',#"health-management"
+    'NAME': 'Test1',#"health-management"
     'USER': 'root',
     'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on

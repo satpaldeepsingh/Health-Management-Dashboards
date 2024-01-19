@@ -1,6 +1,6 @@
 from django.urls import path
-from eres import eres_views
-from eres import views
+from mainapp import eres_views
+from mainapp import views
 from .views import *
 
 app_name='eres'

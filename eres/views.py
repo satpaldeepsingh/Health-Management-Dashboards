@@ -1,91 +1,98 @@
-from django.shortcuts import render, redirect
-from django.views import View
-from django.views.decorators.csrf import csrf_exempt
-from django.contrib.auth import authenticate, login, get_user_model
-from django.http import HttpResponse
-import requests
+from django.shortcuts import render
+from .models import *
+
+
+
 # Create your views here.
 
 
 
 #----------------------------------------------------------------Defining the PAGES ----------------------------------------------------------------
 
+'''MAIN-PAGES VIEWS'''
 def MainIndexPage(request):
       return render(request, "main.html")
-def AgentOnBoardDashBoard(request):
-      return render(request, "Agent-onboarding/AgentOnboard.html")
+
+
+def HandleLogin(request):
+      return render(request,'eres/pages/page-login.html')
+
+'''SUPER-ADMIN VIEWS'''
+
+
 def superAdminLogin(request):
       return render(request,'superAdmin/index.html')
-
-def DoctorLogin(request):
-      return render(request,'Doctor/index.html')
-
-def HospitalOnboard(request):
-      return render(request, "Agent-onboarding/hospital-onboarding.html")
-
-def DoctorOnboard(request):
-      # url = 'http://13.200.255.129:8000/specialities/'
-      # result = requests.get(url, params=request.GET)
-      # if result.status_code == 200:
-      #       data = result.json()
-      #       print(type(data))
-      #       responseArray = data['data']
-      # context =  {'responseArray' : responseArray}
-      return render(request, "Agent-onboarding/doctor-onboarding.html",)
 
 
 
 def approve_doctor_list(request):
-      context={
-            "page_title":"Doctors"
-      }
+      doctors = Doctors.objects.filter().values()
+      responseArray = []
+      for data in doctors:
+            if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
+                  if Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
+                        otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
+                        keyAyyay = ['name', 'number', 'email']
+                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        count = 0
+                        for key in keyAyyay:
+                              data[key] = valArray[count]
+                              count +=1
+                        speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
+                        data['speciality_name'] = speciality_name['name']
+                        print(data)
+                        responseArray.append(data)
+      return render(request,'superAdmin/ApprovedoctorList.html',{"responseArray":responseArray})
 
-      return render(request,'superAdmin/ApprovedoctorList.html',context)
 
 def disapprove_doctor_list(request):
-    context={
-        "page_title":"Doctors"
-    }
-    return render(request,'superAdmin/DisApprovedoctorList.html',context)
+      doctors = Doctors.objects.filter().values()
+      responseArray = []
+      for data in doctors:
+            if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
+                  if not Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
+                        otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
+                        keyAyyay = ['name', 'number', 'email']
+                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        count = 0
+                        for key in keyAyyay:
+                              data[key] = valArray[count]
+                              count +=1
+                        speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
+                        data['speciality_name'] = speciality_name['name']
+                        print(data)
+                        responseArray.append(data)
+      return render(request,'superAdmin/DisApprovedoctorList.html',{"responseArray":responseArray})
+
+
 
 def approve_hospital_list(request):
-      context={
-            "page_title":"Approved Hospitals"
-      }
-      url = 'http://13.200.255.129:8000/hospitals/'
-      result = requests.get(url, params=request.GET)
-      if result.status_code == 200:
-            data = result.json()
-            print(type(data))
-            responseArray = data['data']["verified_hospitals"]
-      context =  {'responseArray' : responseArray}
-      print(context)
-      return render(request,'superAdmin/ApproveHospitalList.html',context)
+      responseArray = []
+      hospitals = Hospital.objects.filter().values()
+      for data in hospitals:
+            if data['verification_status']:
+                  responseArray.append(data)
+      return render(request,'superAdmin/ApproveHospitalList.html',{"responseArray":responseArray})
+
+
 
 def disapprove_hospital_list(request):
-      context={
-        "page_title":"Approved Hospitals"
-    }
-      url = 'http://13.200.255.129:8000/hospitals/'
-      result = requests.get(url, params=request.GET)
-      if result.status_code == 200:
-            data = result.json()
-            print(type(data))
-            responseArray = data['data']["unverified_hospitals"]
-      context =  {'responseArray' : responseArray}
-      print(context)
-      return render(request,'superAdmin/DisApproveHospitalList.html',context)
+      responseArray = []
+      hospitals = Hospital.objects.filter().values()
+      for data in hospitals:
+            if not data['verification_status']:
+                  responseArray.append(data)
+      return render(request,'superAdmin/DisApproveHospitalList.html',{"responseArray":responseArray})
+
+
+
 
 def speciality_List(request):
-      url = 'http://13.200.255.129:8000/specialities/'
-      result = requests.get(url, params=request.GET)
-      if result.status_code == 200:
-            data = result.json()
-            print(type(data))
-            responseArray = data['data']
-      context =  {'responseArray' : responseArray}
-      print(context)
-      return render(request,'superAdmin/SpecialityList.html', context)
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request,'superAdmin/SpecialityList.html',{"responseArray":responseArray})
 
 
 
@@ -93,32 +100,83 @@ def add_speciality(request):
 
       return render(request,'superAdmin/AddSpeciality.html')
 
+
+def banner_List(request):
+      responseArray = []
+      return render(request,'superAdmin/bannerList.html',{"responseArray":responseArray})
+
+
+
+def add_banner(request):
+
+      return render(request,'superAdmin/addBanner.html')
+
+
+''' AGENT-DASHBOARD VIEWS'''
+
+
+def AgentOnBoardDashBoard(request):
+      return render(request, "Agent-onboarding/AgentOnboard.html")
+
+def HospitalOnboard(request):
+      return render(request, "Agent-onboarding/hospital-onboarding.html")
+
+def DoctorOnboard(request):
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request, "Agent-onboarding/doctor-onboarding.html",{'responseArray' : responseArray})
+
+
+'''DOCTOR-DASHBOARD VIEWS'''
+
+def DoctorLogin(request):
+      return render(request,'Doctor/index.html')
+
+
+
+
+'''HOSPITAL-DASHBOARD VIEWS'''
+
+
+def HospitalDashboard(request):
+      return render(request,'Hospital-Dashboard/index.html')
+
+def AddDoctorToHospital(request):
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request,'Hospital-Dashboard/addHospitalDoctor.html',{'responseArray' : responseArray})
+
+
+
+def HospitalDoctorsList(request):
+      doctors = Doctors.objects.filter().values()
+      responseArray = []
+      for data in doctors:
+            if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
+                  if Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
+                        otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
+                        keyAyyay = ['name', 'number', 'email']
+                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        count = 0
+                        for key in keyAyyay:
+                              data[key] = valArray[count]
+                              count +=1
+                        speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
+                        data['speciality_name'] = speciality_name['name']
+                        print(data)
+                        responseArray.append(data)
+      return render(request,'Hospital-Dashboard/hospitalDoctorsList.html',{'responseArray' : responseArray})
+
+
+
 #----------------------------------------------------------------Defining Functions ----------------------------------------------------------------
 
 
 
 
 
-from django.db import connection
-from .models import *
-@csrf_exempt
-def login(request):
-      if request.method == 'POST':
-            email = request.POST.get('email')
-            password = request.POST.get('password')
 
-            user =User
-            userCheck = authenticate(email=email, password=password)
-            
-            if userCheck is not None:
-                  if userCheck.is_superuser:
-                        return redirect('/super-admin/',{'userCheck': userCheck})
-                  else:
-                        RoleCheck  = User.objects.filter(phone_number=userCheck).values('role_id')[0]['role_id']
-                        if Roles.objects.filter(id=RoleCheck).values('role_name')[0]['role_name'] == "Agent" :
-                              return redirect('agent-onboard/',{'userCheck': userCheck})
-                        else:
-                              return redirect('/doctor-dashboard')
-            else:
-                  return redirect("/")
-      return render(request,'eres/pages/page-login.html')

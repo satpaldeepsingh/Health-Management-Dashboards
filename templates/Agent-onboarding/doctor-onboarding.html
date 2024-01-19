@@ -27,6 +27,14 @@
 
                         <div class="col-xl-6">
                               <div class="form-group">
+                                    <label class="col-form-label">Email:</label>
+                                          <input type="text" class="form-control" id="email" placeholder="Email">
+                              </div>
+                        </div>
+
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
                                     <label class="col-form-label">Image</label>
                                           <input type="file" class="form-control" id="image" placeholder="Doctor Profile Image">
                               </div>
@@ -68,12 +76,7 @@
                               </div>
                         </div>
 
-                        <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label  class="col-form-label">Fees:</label>
-                                          <input type="number" class="form-control" id="fees" placeholder="Fees">
-                              </div>
-                        </div>
+
 
                         <div class="col-xl-6">
                               <div class="form-group">
@@ -103,6 +106,17 @@
                               </div>
                         </div>
 
+                        <div class="col-xl-6">
+                              <div class="form-group position-relative">
+                                    <label  class="col-form-label">Create Password :</label>
+                                    <input class="form-control" id="dz-password" type="password"></input>
+                                    <span class="show-pass eye mt-4">
+                                          <i class="fa fa-eye-slash"></i>
+                                          <i class="fa fa-eye"></i>
+                                    </span>
+                              </div>
+                        </div>
+
 
                         <div class="col-xl-12">
                               <div class="form-group">
@@ -110,6 +124,15 @@
                                     <textarea class="form-control" id="address" rows="3"></textarea>
                               </div>
                         </div>
+
+                  <div class="col-xl-12">
+                        <div class="form-group">
+                              <label  class="col-form-label">About :</label>
+                              <textarea class="form-control" id="about" rows="3"></textarea>
+                        </div>
+                  </div>
+
+
 
                                           <!-- NAV---------------------------------------------------------------------------- -->
                   <div class="custom-tab-1">
@@ -139,12 +162,6 @@
                   </div>
 
 
-                  <div class="col-xl-12">
-                        <div class="form-group">
-                              <label  class="col-form-label">About :</label>
-                              <textarea class="form-control" id="about" rows="3"></textarea>
-                        </div>
-                  </div>
                   <!-- NAV---------------------------------------------------------------------------- -->
            <!-- Modal Upload Document -->       
                   </div>
@@ -250,19 +267,19 @@
               </div>
               <div class="col-xl-6 designation" id="designation">
                   <div class="form-group">
-                      <label for="designation" class="form-label">Document File</label>
+                      <label for="designation" class="form-label">Designation</label>
                       <input type="text" class="form-control" id="designation" placeholder="Designation">
                   </div>
               </div>
               <div class="col-xl-6 department" id="department">
                   <div class="form-group">
-                      <label for="department" class="form-label">Document File</label>
+                      <label for="department" class="form-label">Department</label>
                       <input type="test" class="form-control" id="department" placeholder="Department">
                   </div>
               </div>
               <div class="col-xl-6 duration" id="duration">
                   <div class="form-group">
-                      <label for="duration" class="form-label">Duration</label>
+                      <label for="duration" class="form-label">Employement Period</label>
                       <input type="text" class="form-control datefilter" id="datefilter" value="" />
                   </div>
               </div>
@@ -305,12 +322,12 @@
       
           const phone_number = document.getElementById("phone_number").value;
           const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
           const image = document.getElementById("image").files[0];
           const speciality_id = document.getElementById("speciality_id").value;
           const address = document.getElementById("address").value;
           const years_of_experience = document.getElementById("years_of_experience").value;
           const education = document.getElementById("education").value;
-          const fees = document.getElementById("fees").value;
           const voice_fees = document.getElementById("voice_fees").value;
           const video_fees = document.getElementById("video_fees").value;
           const invist_fees = document.getElementById("invist_fees").value;
@@ -318,7 +335,8 @@
           const DocumentType = document.querySelectorAll(".document_type");
           const DocumentFile = document.querySelectorAll(".document_file");
           const about = document.getElementById("about").value;
-
+          const password = document.getElementById("dz-password").value;
+          
           
           const Institute_name = document.querySelectorAll(".institute_name");
           const Designation = document.querySelectorAll(".designation");
@@ -333,25 +351,23 @@
             const ExperienceObject = {'institute_name':institute_name, 'designation':designation,'department':department,'employment_period':datefilter}
             ExperienceArray.push(ExperienceObject)
           })  
-          const CheckError = [
-          phone_number, image, name, speciality_id, address, years_of_experience, education, fees
-          ]
+
 
           DocumentType.forEach((row, index) => {
               const documentsType = row.querySelector(`#document_type #documentType`).value;
               const documentsFile = DocumentFile[index].querySelector(`#document_file #documentFile`).files[0];
-              form_data.append("DocumentsFiles[]", documentsFile);
-              form_data.append("DocumentsTypes[]", documentsType);
+              form_data.append("DocumentFiles[]", documentsFile);
+              form_data.append("DocumentTypes[]", documentsType);
           });
       
           form_data.append("experience", JSON.stringify(ExperienceArray))
           form_data.append("name", name);
+          form_data.append("email", email);
           form_data.append("image", image);
           form_data.append("speciality_id", speciality_id);
           form_data.append("address", address);
           form_data.append("years_of_experience", years_of_experience);
           form_data.append("education", education);
-          form_data.append("fees", fees);
           form_data.append("voice_call_fees", voice_fees);
           form_data.append("video_call_fees", video_fees);
           form_data.append("invisit_fees", invist_fees);
@@ -359,19 +375,26 @@
           form_data.append("phone_number", phone_number);
           form_data.append("agent_id", 4);
           form_data.append("about", about);
+          form_data.append("password", password);
 
-          APIResponse(form_data, CheckError);
+          APIResponse(form_data);
       });
       
-      const APIResponse = async (object, checkList) => {
-
-          try {
-            const result = await axios.post("http://13.200.255.129:8000/create-doctor/", object);
-            if(result.data.code===200){
-                  Success()
-            }else{
-                  errorAlert()
-            }
+      const APIResponse = async (object) => {
+            const Gettoken = JSON.parse(localStorage.getItem("data"))
+            const token = Gettoken.token
+            console.log(token);
+            try {
+                  const result = await axios.post("http://13.200.255.129:8000/create-doctor", object, {
+                        headers: {
+                              Authorization: `Bearer ${token}`,
+                        },
+                  });
+                  if(result.data.code===200){
+                        Success()
+                  }else{
+                        errorAlert()
+                  }
             } catch (error) {
                   console.log(error);
                   errorAlert()
@@ -385,9 +408,6 @@
       }
       document.querySelector(".sweet-success").onclick =  errorAlert=()=> {
             swal("Error !!", "Doctor Onboard Error! !!", "error")
-            // setTimeout(()=>{
-            //       window.location.reload()
-            // },2000)
       }
       </script>
 

@@ -27,15 +27,26 @@
               </ul>
           </li>
 
-          <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
-            <i class="fa fa-hospital-o"></i>
-            <span class="nav-text">Speciality</span>
-            </a>
-            <ul aria-expanded="false">
-                <li><a href="{% url 'eres:speciality-list' %}">Speciality List</a></li>
-                <li><a href="{% url 'eres:add-speciality' %}">Add Speciality</a></li>
-            </ul>
-        </li>
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-hospital-o"></i>
+                <span class="nav-text">Speciality</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:speciality-list' %}">Speciality List</a></li>
+                    <li><a href="{% url 'eres:add-speciality' %}">Add Speciality</a></li>
+                </ul>
+            </li>
+
+
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-bookmark"></i>
+                <span class="nav-text">Banner</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:banner-list' %}">Banner List</a></li>
+                    <li><a href="{% url 'eres:add-banner' %}">Add Banner</a></li>
+                </ul>
+            </li>
 
         </ul>
     

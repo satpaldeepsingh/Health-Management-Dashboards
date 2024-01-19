@@ -18,6 +18,8 @@
 	<!-- PAGE TITLE HERE -->
 	<title>Login</title>
 	
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 	<!-- FAVICONS ICON -->
 	<link rel="shortcut icon" type="image/png" href="{% static dz_array.public.favicon  %}" />
     {% for cssurl in dz_array.pagelevel.eres.eres_views.css|getdata:request.path %}
@@ -44,14 +46,14 @@
 										<a href="{% url 'eres:index' %}"><img src="{% static 'eres/images/logo-full.png' %}" alt=""></a>
 									</div> -->
                                     <h4 class="text-center mb-4">Sign in your account</h4>
-                                    <form action="{% url 'eres:login' %}" method="post">
+                                    <form>
                                         <div class="form-group">
                                             <label class="form-label">Email</label>
-                                            <input type="text" class="form-control" placeholder="Enter Email" name="email">
+                                            <input type="email" class="form-control" placeholder="Enter Email" id="email">
                                         </div>
 										<label class="form-label">Password</label>
                                         <div class="mb-3 position-relative">
-											<input type="password" id="dz-password" class="form-control" placeholder="Password" name="password">
+											<input type="password" class="form-control" placeholder="Password" id="dz-password">
 											<span class="show-pass eye">
 												<i class="fa fa-eye-slash"></i>
 												<i class="fa fa-eye"></i>
@@ -69,12 +71,9 @@
                                             </div>
                                         </div>
                                         <div class="text-center">
-                                            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                                            <button type="button" class="btn btn-primary btn-block" id="handleLogin">Sign In</button>
                                         </div>
                                     </form>
-                                    <!-- <div class="new-account mt-3">
-                                        <p class="mb-0">Don't have an account? <a class="text-primary" href="{% url 'eres:page-register' %}">Sign up</a></p>
-                                    </div> -->
                                 </div>
 							</div>
                         </div>
@@ -84,6 +83,31 @@
         </div>
     </div>
 
+
+         <!-- ALERTS ------------------------------------------------ -->
+         <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Doctor Onboard Successfully!</h4>
+                    <div class="card-content">
+                        <div class="sweetalert">
+                            <button class="btn btn-success btn sweet-success">Sweet Success</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+                  <div class="card">
+                      <div class="card-body">
+                          <h4 class="card-title">Doctor Onboard Error!</h4>
+                          <div class="card-content">
+                              <div class="sweetalert">
+                                  <button class="btn btn-success btn sweet-error">Sweet Success</button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+           <!-- ALERTS ------------------------------------------------ -->
 <!--**********************************
 	Scripts
 ***********************************-->
@@ -102,5 +126,58 @@
 
 {% block additional_js %}
 {% endblock %}
+
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script>
+    document.getElementById("handleLogin").addEventListener("click", function(){
+        const email = document.getElementById('email').value
+        const password = document.getElementById('dz-password').value
+        console.log(email, password)
+        const form_data = new FormData()
+        form_data.append('email', email)
+        form_data.append('password', password)
+        APIResponse(form_data)
+    })
+    const APIResponse= async(Object)=>{
+        try{
+            const result = await axios.post("http://13.200.255.129:8000/admin-login", Object)
+            if(result.data.code===200){
+                const data = {'token':result.data.data.access_token,'id':result.data.data.data.id,"role":result.data.data.data.role_name == "" ? "super-admin" : result.data.data.data.role_name}
+                localStorage.setItem('data', JSON.stringify(data))
+                Success(result.data.message, data.role)
+            }else{
+                  errorAlert(result.data.message)
+            }
+        }
+        catch(err){
+            console.log(err)
+            errorAlert("Server Problem !")
+        }
+    }
+    document.querySelector(".sweet-success").onclick =  Success=(message, role)=> {
+            swal("Hey, Good job !!", `${message} !!`, "success")
+            setTimeout(()=>{
+                    if (role=="super-admin"){
+                        window.location.href="{% url 'eres:super-admin' %}"
+                    }
+                    else if(role=="agent"){
+                        window.location.href="{% url 'eres:agent-dashboard' %}"
+                    }
+                    else if (role=="hospital"){
+                        window.location.href="{% url 'eres:hospital-dashboard' %}"
+                    }
+                    else if (role=="doctor"){
+                        window.location.href="{% url 'eres:doctor-dashboard' %}"
+                    }
+                    else{
+                        console.log(role)
+                    }
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+            swal("Error !!", `${message} !!`, "error")
+      }
+</script>
 </body>
 </html>

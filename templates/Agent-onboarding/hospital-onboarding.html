@@ -22,6 +22,21 @@
                                     <input type="text" class="form-control" id="name" placeholder="Hospital Name">
                         </div>
                   </div>
+
+                  <div class="col-xl-6">
+                        <div class="form-group">
+                              <label class="col-form-label">Phone Number:</label>
+                                    <input type="number" class="form-control" id="number" placeholder="Phone Number">
+                        </div>
+                  </div>
+
+                  <div class="col-xl-6">
+                        <div class="form-group">
+                              <label class="col-form-label">Email:</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Email">
+                        </div>
+                  </div>
+
                    <div class="col-xl-6">
                         <div class="form-group">
                               <label class="col-form-label">Established:</label>
@@ -29,12 +44,7 @@
                         </div>
                   </div>
                 
-                  <div class="col-xl-12">
-                        <div class="form-group">
-                              <label  class="col-form-label">Address :</label>
-                              <textarea class="form-control" id="address" rows="3"></textarea>
-                        </div>
-                  </div>
+
                   <div class="col-xl-6">
                         <div class="form-group">
                               <label  for="file" class="col-form-label">Image:</label>
@@ -42,9 +52,26 @@
                         </div>
                   </div>
 
+                  <div class="col-xl-6">
+                        <div class="form-group position-relative">
+                              <label  class="col-form-label">Create Password :</label>
+                              <input class="form-control" id="dz-password" type="password"></input>
+                              <span class="show-pass eye mt-4">
+                                    <i class="fa fa-eye-slash"></i>
+                                    <i class="fa fa-eye"></i>
+                              </span>
+                        </div>
+                  </div>
+
+                  <div class="col-xl-12">
+                        <div class="form-group">
+                              <label  class="col-form-label">Address :</label>
+                              <textarea class="form-control" id="address" rows="3"></textarea>
+                        </div>
+                  </div>
 
                         <div class="modal-footer">
-                              <button type="button" class="btn btn-primary" onclick="handleOnboardHospital()">Send message</button>
+                              <button type="button" class="btn btn-primary" onclick="handleOnboardHospital()">Submit</button>
                         </div>
 
             </form>
@@ -81,7 +108,6 @@
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
 <script>
-      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzA1MDYwNzM3LCJpYXQiOjE3MDQ5NzQzMzcsImp0aSI6ImEwMDc4OTBjZjdiOTQxZjg4NDZhY2FiNTE2ZGNkMWUzIiwidXNlcl9pZCI6MX0.r1XNede314KeG7zbZqIBNFkcak-k0Ax1nk6idYt3Avc"
       // let image;
       // const imageChange = document.getElementById("image")
       //       imageChange.addEventListener("change", function (event){
@@ -89,13 +115,19 @@
       //       })
       const handleOnboardHospital =()=>{
             const name = document.getElementById("name").value
+            const number = document.getElementById("number").value
+            const email = document.getElementById("email").value
             const established = document.getElementById("year").value
             const address = document.getElementById("address").value
+            const password = document.getElementById("dz-password").value
             const image = document.getElementById("image").files[0]
             const form_data = new FormData()
             form_data.append("name", name)
+            form_data.append("mobile", number)
+            form_data.append("email", email)
             form_data.append("established", established)
             form_data.append("address", address)
+            form_data.append("password", password)
             form_data.append("image", image)
             const object = {
                  "name":  name,
@@ -104,12 +136,19 @@
                  "image":  image,
             }
             console.log(form_data)
-            APIResponse(form_data, token)
+            APIResponse(form_data)
       }
 
-      const APIResponse = async (object, token) => {
+      const APIResponse = async (object) => {
+            const Gettoken = JSON.parse(localStorage.getItem("data"))
+            const token = Gettoken.token
+            console.log(token);
                   try {
-                        const result = await axios.post("http://13.200.255.129:8000/hospital-create", object)
+                        const result = await axios.post("http://13.200.255.129:8000/create-hospital", object,{
+                              headers: {
+                                    Authorization: `Bearer ${token}`,
+                              },
+                        })
                         if(result.data.code===200){
                               Success()
                         }else{
@@ -190,3 +229,4 @@
 
 
 {% endblock %}
+tokenize(object

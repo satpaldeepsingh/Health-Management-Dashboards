@@ -2,27 +2,53 @@ from django.urls import path
 from eres import eres_views
 from eres import views
 from .views import *
+
 app_name='eres'
 urlpatterns = [
       
 # ---------------------------------New URLS---------------------------------------------
       
+    #   ? and===================MAIN PAGE --------------------------------
+      
     path("main/", views.MainIndexPage, name="main"),
-    path("hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
-    path("doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
-    path('',views.login,name="login"),
+    path('',views.HandleLogin,name="login"),
+
+      
+
+    # '''SUPER ADMIN URLS --------------------------------'''
+      
+
     path('super-admin/',views.superAdminLogin,name="super-admin"),
-    path('agent-onboard/',views.AgentOnBoardDashBoard,name="agent-onboard"),
-    path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
     path('doctor-list',views.approve_doctor_list,name="doctor-list"),
     path('doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
     path('hospital-list',views.approve_hospital_list,name="hospital-list"),
     path('hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
     path('speciality-list',views.speciality_List,name="speciality-list"),
     path('add-speciality',views.add_speciality,name="add-speciality"),
+    path('add-banner',views.add_banner,name="add-banner"),
+    path('banner-list',views.banner_List,name="banner-list"),
+
+    # '''AGENT URLS --------------------------------'''
 
 
-# 
+    path("hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
+    path("doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
+    path('agent-dashboard/',views.AgentOnBoardDashBoard,name="agent-dashboard"),
+
+
+    # '''DOCTOR DASHBOARD  URLS --------------------------------'''
+
+    path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
+
+
+    # '''Hospital DASHBOARD  URLS --------------------------------'''
+
+    path('hospital-dashboard/',views.HospitalDashboard,name="hospital-dashboard"),
+    path('add-doctor/',views.AddDoctorToHospital,name="add-doctor"),
+    path('hospital-doctors/',views.HospitalDoctorsList,name="hospital-doctors"),
+
+
+
 
 # -----------------------------------------------------------------------
 

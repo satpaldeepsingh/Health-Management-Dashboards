@@ -142,7 +142,7 @@ venv.bak/
 .mypy_cache/
 .dmypy.json
 dmypy.json
-/mainapp/migrations/
+migrations
 # Pyre type checker
 .pyre/
 

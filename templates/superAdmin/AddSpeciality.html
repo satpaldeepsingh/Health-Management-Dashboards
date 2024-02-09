@@ -52,7 +52,31 @@
 <!--**********************************
 	Content body end
 ***********************************-->
-
+     <!-- ALERTS ------------------------------------------------ -->
+     <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+      <div class="card">
+          <div class="card-body">
+              <h4 class="card-title">Speciality Successfully!</h4>
+              <div class="card-content">
+                  <div class="sweetalert">
+                      <button class="btn btn-success btn sweet-success">Sweet Success</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Speciality Error!</h4>
+                    <div class="card-content">
+                        <div class="sweetalert">
+                            <button class="btn btn-success btn sweet-error">Sweet Success</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+	</div>
+     <!-- ALERTS ------------------------------------------------ -->
 	
 {% endblock %}
 {% block additional_js %}
@@ -75,7 +99,8 @@
 	})(jQuery);
 </script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
 	const handleCreateSpeciality = ()=>{
 		const Speciality_name = document.getElementById('name').value;
@@ -87,12 +112,31 @@
 	}
 	const createSpeciality = async(Object) =>{
 		try{
-			const res = await axios.post("http://13.200.255.129:8000/specialities/", Object)
-			console.log(res)
+			const result = await axios.post(`{{ settings.BASE_URL }}specialities`, Object, {
+				headers: {
+					Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
+				},
+			})
+			if(result.data.code===200){
+                        Success(result.data.message)
+                  }else{
+                        errorAlert(result.data.message)
+                  }
 		}catch(err){
 			console.log(err)
+                  errorAlert("Server Error !!")
 		}
 	}
+	document.querySelector(".sweet-success").onclick =  Success=(message)=> {
+            swal("Hey, Good job !!", `${message} !!`, "success")
+            setTimeout(()=>{
+                  window.location.reload()
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+            swal("Error !!", `${message} !!`, "error")
+      }
+
 </script>
 {% endblock %}
 

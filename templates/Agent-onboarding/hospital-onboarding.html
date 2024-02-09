@@ -106,7 +106,8 @@
 </div>
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
       // let image;
       // const imageChange = document.getElementById("image")
@@ -140,37 +141,31 @@
       }
 
       const APIResponse = async (object) => {
-            const Gettoken = JSON.parse(localStorage.getItem("data"))
-            const token = Gettoken.token
-            console.log(token);
                   try {
-                        const result = await axios.post("http://13.200.255.129:8000/create-hospital", object,{
+                        const result = await axios.post(`{{ settings.BASE_URL }}create-hospital`, object,{
                               headers: {
-                                    Authorization: `Bearer ${token}`,
+                                    Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
                               },
                         })
                         if(result.data.code===200){
-                              Success()
+                              Success(result.data.message)
                         }else{
-                              errorAlert()
+                              errorAlert(result.data.message)
                         }
                               }
                   catch (error) {
                         console.log(error)
-                        errorAlert()
+                        errorAlert("Server Error !!")
                   }
             }
-      document.querySelector(".sweet-success").onclick =  Success=()=> {
-            swal("Hey, Good job !!", "Hospital Onboard Successfully! !!", "success")
+      document.querySelector(".sweet-success").onclick =  Success=(message)=> {
+            swal("Hey, Good job !!", `${message}! !!`, "success")
             setTimeout(()=>{
                   window.location.reload()
             },2000)
       }
-      document.querySelector(".sweet-success").onclick =  errorAlert=()=> {
-            swal("Error !!", "Hospital Onboard Error! !!", "error")
-            // setTimeout(()=>{
-            //       window.location.reload()
-            // },2000)
+      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+            swal("Error !!", `${message}! !!`, "error")
       }
 
 </script>

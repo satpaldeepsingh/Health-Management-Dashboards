@@ -51,6 +51,7 @@
                                             <label class="form-label">Email</label>
                                             <input type="email" class="form-control" placeholder="Enter Email" id="email">
                                         </div>
+
 										<label class="form-label">Password</label>
                                         <div class="mb-3 position-relative">
 											<input type="password" class="form-control" placeholder="Password" id="dz-password">
@@ -59,6 +60,19 @@
 												<i class="fa fa-eye"></i>
 											</span>
                                         </div>
+
+                                        <label class="form-label">Role</label>
+                                        <div class="mb-3 position-relative">
+                                            <select class="form-control" aria-label="Default select example" id="role">
+                                                <option selected value="super-admin" >Super Admin</option>
+                                                <option value="doctor">Doctor</option>
+                                                <option value="hospital">Hospital</option>
+                                                <option value="agent">Agent</option>
+                                                <option value="chemist">Chemist</option>
+                                                <option value="lab">Lab</option>
+                                            </select>
+                                        </div>
+
                                         <div class="form-row d-flex justify-content-between flex-wrap mt-4 mb-2">
                                             <div class="form-group">
                                                <div class="form-check custom-checkbox ms-1">
@@ -85,7 +99,7 @@
 
 
          <!-- ALERTS ------------------------------------------------ -->
-         <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+         <!-- <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
             <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Doctor Onboard Successfully!</h4>
@@ -106,7 +120,7 @@
                               </div>
                           </div>
                       </div>
-                  </div>
+                  </div> -->
            <!-- ALERTS ------------------------------------------------ -->
 <!--**********************************
 	Scripts
@@ -133,18 +147,22 @@
     document.getElementById("handleLogin").addEventListener("click", function(){
         const email = document.getElementById('email').value
         const password = document.getElementById('dz-password').value
+        const role = document.getElementById('role').value
         console.log(email, password)
         const form_data = new FormData()
         form_data.append('email', email)
         form_data.append('password', password)
+        form_data.append('role', role)
         APIResponse(form_data)
     })
     const APIResponse= async(Object)=>{
+
+		
         try{
-            const result = await axios.post("http://13.200.255.129:8000/admin-login", Object)
+            const result = await axios.post(`{{ settings.BASE_URL }}admin-login`, Object)
             if(result.data.code===200){
                 const data = {'token':result.data.data.access_token,'id':result.data.data.data.id,"role":result.data.data.data.role_name == "" ? "super-admin" : result.data.data.data.role_name}
-                localStorage.setItem('data', JSON.stringify(data))
+                document.cookie="data="+JSON.stringify(data);
                 Success(result.data.message, data.role)
             }else{
                   errorAlert(result.data.message)
@@ -155,11 +173,11 @@
             errorAlert("Server Problem !")
         }
     }
-    document.querySelector(".sweet-success").onclick =  Success=(message, role)=> {
+    const  Success=(message, role)=> {
             swal("Hey, Good job !!", `${message} !!`, "success")
             setTimeout(()=>{
                     if (role=="super-admin"){
-                        window.location.href="{% url 'eres:super-admin' %}"
+                       window.location.href="{% url 'eres:super-admin' %}"
                     }
                     else if(role=="agent"){
                         window.location.href="{% url 'eres:agent-dashboard' %}"
@@ -170,14 +188,24 @@
                     else if (role=="doctor"){
                         window.location.href="{% url 'eres:doctor-dashboard' %}"
                     }
+                    else if (role=="lab"){
+                        window.location.href="{% url 'eres:labs-dashboard' %}"
+                    }
+                    else if (role=="chemist"){
+                        window.location.href="{% url 'eres:chemist-dashboard' %}"
+                    }
                     else{
                         console.log(role)
                     }
             },2000)
       }
-      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+      const  errorAlert=(message)=> {
             swal("Error !!", `${message} !!`, "error")
       }
+
+
+
+
 </script>
 </body>
 </html>

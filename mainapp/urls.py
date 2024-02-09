@@ -2,6 +2,8 @@ from django.urls import path
 from mainapp import eres_views
 from mainapp import views
 from .views import *
+from django.conf import settings
+
 
 app_name='eres'
 urlpatterns = [
@@ -10,56 +12,122 @@ urlpatterns = [
       
     #   ? and===================MAIN PAGE --------------------------------
       
-    path("main/", views.MainIndexPage, name="main"),
-    path('',views.HandleLogin,name="login"),
+    # path("main/", views.MainIndexPage, name="main"),
+    path('login',views.HandleLogin,name="login"),
+    # path('status', views.HandleLogoutStatus,name="status"),
 
       
 
     # '''SUPER ADMIN URLS --------------------------------'''
       
 
-    path('super-admin/',views.superAdminLogin,name="super-admin"),
-    path('doctor-list',views.approve_doctor_list,name="doctor-list"),
-    path('doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
-    path('hospital-list',views.approve_hospital_list,name="hospital-list"),
-    path('hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
-    path('speciality-list',views.speciality_List,name="speciality-list"),
-    path('add-speciality',views.add_speciality,name="add-speciality"),
-    path('add-banner',views.add_banner,name="add-banner"),
-    path('banner-list',views.banner_List,name="banner-list"),
+    path('super-admin/dashboard/',views.superAdminLogin,name="super-admin"),
+    path('super-admin/doctor-list',views.approve_doctor_list,name="doctor-list"),
+    path('super-admin/doctor-list-request',views.disapprove_doctor_list,name="doctor-list-request"),
+    path('super-admin/hospital-list',views.approve_hospital_list,name="hospital-list"),
+    path('super-admin/hospital-list-request',views.disapprove_hospital_list,name="hospital-list-request"),
+    path('super-admin/speciality-list',views.speciality_List,name="speciality-list"),
+    path('super-admin/add-speciality',views.add_speciality,name="add-speciality"),
+    path('super-admin/add-banner',views.add_banner,name="add-banner"),
+    path('super-admin/banner-list',views.banner_List,name="banner-list"),
+    path('super-admin/add-hospital',views.Admin_HospitalOnboard,name="add-hospital"),
+    path('super-admin/add-doctors',views.Admin_DoctorOnboard,name="add-doctors"),
+    path('super-admin/add-symptoms',views.Admin_addSymptoms,name="add-symptoms"),
+    path('super-admin/symptoms-list',views.Admin_SymptomsList,name="symptoms-list"),
+    path('super-admin/add-lab',views.Admin_AddLab,name="add-lab"),
+    path('super-admin/category-for-lab-test',views.Admin_CategoryLabtest,name="category-for-lab-test"),
+    path('super-admin/create-lab-test',views.Admin_createlabtest,name="create-lab-test"),
+    path('super-admin/test-for-lab',views.Admin_testforLab,name="test-for-lab"),
+    path('super-admin/patient-appointment',views.Admin_patientAppointMentSlot,name="patient-appointment"),
+
+
+
+
+
+
 
     # '''AGENT URLS --------------------------------'''
 
 
-    path("hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
-    path("doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
-    path('agent-dashboard/',views.AgentOnBoardDashBoard,name="agent-dashboard"),
+    path('agent/agent-dashboard/',views.AgentOnBoardDashBoard,name="agent-dashboard"),
+    path("agent/hospital-onboarding", views.HospitalOnboard, name="hospital-onboarding"),
+    path("agent/doctor-onboarding", views.DoctorOnboard, name="doctor-onboarding"),
+
+
+
+
+
+
 
 
     # '''DOCTOR DASHBOARD  URLS --------------------------------'''
 
-    path('doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
+    path('doctor/doctor-dashboard/',views.DoctorLogin,name="doctor-dashboard"),
+    path('doctor/patients-list/',views.PatientList,name="patients-list"),
+    path('doctor/appointments-list/',views.AppointmentList,name="appointments-list"),
+    path('doctor/patients-details/<int:pk>',views.patientsDetails,name="patients-details"),
+    path('doctor/appointments-details/<int:pk>',views.AppointmentDetailsView,name="appointments-details"),
+    path('doctor/app-calender/',views.app_calender,name="app-calender"),
+
+
+
+
+
+
+
+
+
 
 
     # '''Hospital DASHBOARD  URLS --------------------------------'''
 
-    path('hospital-dashboard/',views.HospitalDashboard,name="hospital-dashboard"),
-    path('add-doctor/',views.AddDoctorToHospital,name="add-doctor"),
-    path('hospital-doctors/',views.HospitalDoctorsList,name="hospital-doctors"),
+    path('hospital/hospital-dashboard/',views.HospitalDashboard,name="hospital-dashboard"),
+    path('hospital/add-doctor/',views.AddDoctorToHospital,name="add-doctor"),
+    path('hospital/hospital-doctors/',views.HospitalDoctorsList,name="hospital-doctors"),
+    path('hospital/appointments-details/',views.AppointmentDetails,name="appointments-details"),
 
 
+
+    # '''LABS DASHBOARD  URLS --------------------------------'''
+
+
+    path("labs/labs-dashboard/",views.LabsDashboard,name="labs-dashboard"),
+
+
+
+    # '''CHEMIST DASHBOARD  URLS --------------------------------'''
+
+    path("chemist/chemist-dashboard/",views.ChemistDashboard,name="chemist-dashboard"),
+
+
+
+
+
+
+    # '''Hospital DASHBOARD  URLS --------------------------------'''
+
+################################ API's URLS -------------------------------->
+
+    path('doctors-list', GetDoctors.as_view(),name="doctors-list"),
+    path('hospitals-list', getHospitals.as_view(),name="hospitals-list"),
+    path('chemists-list', getChemists.as_view(),name="chemists-list"),
+    path('labs-list', getLabs.as_view(),name="labs-list"),
+    
+
+# -------------------------------BAD REQUEST----------------------------------------
+
+
+    path('error/page-error-500/',eres_views.page_error_500,name="page-error-500"),
 
 
 # -----------------------------------------------------------------------
-
-
 
 
     path('index/',eres_views.index,name="index"),
     path('index-2/',eres_views.index_2,name="index-2"),
     path('patient-list',eres_views.patient_list,name="patient-list"),
     path('patient-details',eres_views.patient_details,name="patient-details"),
-    path('doctor-list',eres_views.doctor_list,name="doctor-list"),
+    path('doctor-lists',eres_views.doctor_list,name="doctor-lists"),
     path('doctor-details',eres_views.doctor_details,name="doctor-details"),
     path('reviews',eres_views.reviews,name="reviews"),
     path('appointment',eres_views.appointment,name="appointment"),
@@ -72,7 +140,6 @@ urlpatterns = [
     path('email-compose/',eres_views.email_compose,name="email-compose"),
     path('email-inbox/',eres_views.email_inbox,name="email-inbox"),
     path('email-read/',eres_views.email_read,name="email-read"),
-    path('app-calender/',eres_views.app_calender,name="app-calender"),
     path('ecom-product-grid/',eres_views.ecom_product_grid,name="ecom-product-grid"),
     path('ecom-product-list/',eres_views.ecom_product_list,name="ecom-product-list"),
     path('ecom-product-detail/',eres_views.ecom_product_detail,name="ecom-product-detail"),
@@ -134,7 +201,6 @@ urlpatterns = [
     path('page-error-400/',eres_views.page_error_400,name="page-error-400"),
     path('page-error-403/',eres_views.page_error_403,name="page-error-403"),
     path('page-error-404/',eres_views.page_error_404,name="page-error-404"),
-    path('page-error-500/',eres_views.page_error_500,name="page-error-500"),
     path('page-error-503/',eres_views.page_error_503,name="page-error-503"),
 
 ]

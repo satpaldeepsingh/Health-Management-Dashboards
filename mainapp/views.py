@@ -1,13 +1,28 @@
 from django.shortcuts import render
 from .models import *
-
-
-
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.views import APIView
+from django.conf import settings
+from django.db.models import Subquery
+from django.db.models import Count
 # Create your views here.
 
 
-
 #----------------------------------------------------------------Defining the PAGES ----------------------------------------------------------------
+
+
+
+'''CHECK '''
+imageUrl = settings.BASE_URL + 'images/'
+print(imageUrl)
+
+def Check(request):
+      role_data = getattr(request, 'role_data', {})
+      data = role_data.get('data', None)
+
+      return data
+
 
 '''MAIN-PAGES VIEWS'''
 def MainIndexPage(request):
@@ -17,12 +32,21 @@ def MainIndexPage(request):
 def HandleLogin(request):
       return render(request,'eres/pages/page-login.html')
 
+
+
+
+
+
+
+
+
+
+
 '''SUPER-ADMIN VIEWS'''
 
 
 def superAdminLogin(request):
       return render(request,'superAdmin/index.html')
-
 
 
 def approve_doctor_list(request):
@@ -34,6 +58,7 @@ def approve_doctor_list(request):
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
                         keyAyyay = ['name', 'number', 'email']
                         valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        data['image'] = imageUrl + data['image']
                         count = 0
                         for key in keyAyyay:
                               data[key] = valArray[count]
@@ -45,6 +70,7 @@ def approve_doctor_list(request):
       return render(request,'superAdmin/ApprovedoctorList.html',{"responseArray":responseArray})
 
 
+
 def disapprove_doctor_list(request):
       doctors = Doctors.objects.filter().values()
       responseArray = []
@@ -54,14 +80,18 @@ def disapprove_doctor_list(request):
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
                         keyAyyay = ['name', 'number', 'email']
                         valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        data['image'] = imageUrl + data['image']
+
                         count = 0
                         for key in keyAyyay:
                               data[key] = valArray[count]
                               count +=1
                         speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
                         data['speciality_name'] = speciality_name['name']
-                        print(data)
+                        
                         responseArray.append(data)
+      print(responseArray)
+
       return render(request,'superAdmin/DisApprovedoctorList.html',{"responseArray":responseArray})
 
 
@@ -71,6 +101,8 @@ def approve_hospital_list(request):
       hospitals = Hospital.objects.filter().values()
       for data in hospitals:
             if data['verification_status']:
+                  data['image'] = imageUrl + data['image']
+                  print(data)
                   responseArray.append(data)
       return render(request,'superAdmin/ApproveHospitalList.html',{"responseArray":responseArray})
 
@@ -81,6 +113,7 @@ def disapprove_hospital_list(request):
       hospitals = Hospital.objects.filter().values()
       for data in hospitals:
             if not data['verification_status']:
+                  data['image'] = imageUrl + data['image']
                   responseArray.append(data)
       return render(request,'superAdmin/DisApproveHospitalList.html',{"responseArray":responseArray})
 
@@ -91,8 +124,11 @@ def speciality_List(request):
       responseArray = []
       speciality = Specialities.objects.filter().values()
       for data in speciality:
+            data['image'] = imageUrl + data['image']
+
             responseArray.append(data)
       return render(request,'superAdmin/SpecialityList.html',{"responseArray":responseArray})
+
 
 
 
@@ -101,15 +137,94 @@ def add_speciality(request):
       return render(request,'superAdmin/AddSpeciality.html')
 
 
+
 def banner_List(request):
       responseArray = []
+      bannarData = Banner.objects.filter().values()
+      for data in bannarData:
+            data['image'] = imageUrl + data['image']
+            responseArray.append(data)
       return render(request,'superAdmin/bannerList.html',{"responseArray":responseArray})
 
 
 
-def add_banner(request):
 
-      return render(request,'superAdmin/addBanner.html')
+def add_banner(request):
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request,'superAdmin/addBanner.html', {"responseArray":responseArray})
+
+
+
+def Admin_HospitalOnboard(request):
+      return render(request, "superAdmin/HospitalOnboard.html")
+
+
+
+def Admin_DoctorOnboard(request):
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request, "superAdmin/DoctorOnboard.html",{'responseArray' : responseArray})
+
+
+
+def Admin_addSymptoms(request):
+      responseArray = []
+      speciality = Specialities.objects.filter().values()
+      for data in speciality:
+            responseArray.append(data)
+      return render(request, "superAdmin/addSymptoms.html",{'responseArray' : responseArray})
+
+
+
+def Admin_SymptomsList(request):
+      responseArray = []
+      symptoms = Symptoms.objects.filter().values()
+      for data in symptoms:
+            data['image'] = imageUrl + data['image']
+
+            responseArray.append(data)
+      return render(request, "superAdmin/SymptomsList.html",{'responseArray' : responseArray})
+
+
+
+def Admin_AddLab(request):
+      return render(request, "superAdmin/AddLab.html")
+
+
+
+def Admin_CategoryLabtest(request):
+      return render(request, "superAdmin/CategoryLabtest.html")
+
+
+def Admin_createlabtest(request):
+      responseArray = []
+      lab_test_categories = Lab_test_categories.objects.filter().values()
+      for data in lab_test_categories:
+            responseArray.append(data)
+      return render(request, "superAdmin/createlabtest.html",{'responseArray' : responseArray})
+
+
+def Admin_testforLab(request):
+      responseArray = []
+      centers = Lab_centers.objects.filter().values()
+      tests = Lab_tests.objects.filter().values()
+      for data in centers:
+            responseArray.append(data)
+      return render(request, "superAdmin/testforLab.html")
+
+
+def Admin_patientAppointMentSlot(request):
+
+      return render(request, "superAdmin/patientAppointMentSlot.html")
+
+
+
+
 
 
 ''' AGENT-DASHBOARD VIEWS'''
@@ -129,10 +244,108 @@ def DoctorOnboard(request):
       return render(request, "Agent-onboarding/doctor-onboarding.html",{'responseArray' : responseArray})
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 '''DOCTOR-DASHBOARD VIEWS'''
 
 def DoctorLogin(request):
       return render(request,'Doctor/index.html')
+
+from django.db.models import F
+
+def PatientList(request):
+
+      data = Check(request)
+      doctorId = data['id']
+
+      # data = Doctor_appointments.objects.using("default").filter(docter_id=doctorId).select_related('user_id').values(
+      #       'user_id__id',
+      #       'user_id__name',
+      #       'user_id__email',
+      #       'user_id__phone_number',
+      # ).distinct()
+
+      data = Doctor_appointments.objects.using("default").filter(docter_id=1).select_related('user_id').values(
+            'user_id__id',
+            'user_id__name',
+            'user_id__email',
+            'user_id__phone_number',
+      ).distinct()
+
+      return render(request, "Doctor/patients-List.html",{'responseArray' : data})
+
+
+def AppointmentList(request):
+
+      data = Check(request)
+      doctorId = data['id']
+
+
+      responseArray = []
+      # appointments = Doctor_appointments.objects.filter(docter_id_id=doctorId).values()
+      appointments = Doctor_appointments.objects.filter(docter_id_id=1).values()
+
+      for data in appointments:
+            userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+            data['name']=userDetails['name']
+            data['image']= imageUrl + userDetails['image']
+            data['email']=userDetails['email']
+            data['phone_number']=userDetails['phone_number']
+            doctorDetails = Doctors.objects.filter(id=data['docter_id_id']).values('user_id__name')[0]
+            data['doctor_name']=doctorDetails['user_id__name']
+            responseArray.append(data)      
+      return render(request, "Doctor/appointments-List.html", {'responseArray' : responseArray})
+
+
+
+def patientsDetails(request, pk):
+      responseArray = []
+      PatientData = Doctor_appointments.objects.filter(id=pk).values()[0]
+      AllDetails = User.objects.filter(id=PatientData['user_id_id']).values()[0]
+      
+      AllDetails['appointment_date'] = PatientData['appointment_date']
+      AllDetails['appointment_summary'] = PatientData['appointment_summary']
+      AllDetails['booking_status'] = PatientData['booking_status']
+      responseArray.append(AllDetails)
+      print(AllDetails)
+      return render(request, "Doctor/patients-details.html", {'responseArray' : responseArray})
+
+def AppointmentDetailsView(request, pk):
+      print(pk)
+      userDetails = User.objects.filter(id=pk).values("name", "address", "gender", "phone_number", "email", "created_at", "countries", "country_code")[0]
+      Appointments = Doctor_appointments.objects.filter(docter_id=1).filter(user_id_id=pk).values("created_at", "appointment_type", "appointment_date", "appointment_summary", "booking_status").order_by('-created_at')
+      userDetails['appointments'] = Appointments
+
+      return render(request, "Doctor/appointment-details.html", {'responseArray' : userDetails})
+
+def app_calender(request):
+      context={
+        "page_title":"Calendar"
+      }
+      return render(request, "eres/apps/app-calender.html",context)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -153,7 +366,12 @@ def AddDoctorToHospital(request):
 
 
 def HospitalDoctorsList(request):
-      doctors = Doctors.objects.filter().values()
+      data = Check(request)
+      hospitalID = data['id']
+
+
+      doctors = Doctors.objects.filter(hospital_id_id=hospitalID).values()
+      print(doctors)
       responseArray = []
       for data in doctors:
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
@@ -161,6 +379,7 @@ def HospitalDoctorsList(request):
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
                         keyAyyay = ['name', 'number', 'email']
                         valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        data['image'] = imageUrl + data['image']
                         count = 0
                         for key in keyAyyay:
                               data[key] = valArray[count]
@@ -172,11 +391,101 @@ def HospitalDoctorsList(request):
       return render(request,'Hospital-Dashboard/hospitalDoctorsList.html',{'responseArray' : responseArray})
 
 
-
-#----------------------------------------------------------------Defining Functions ----------------------------------------------------------------
-
-
+def AppointmentDetails(request):
+      return render(request,'Hospital-Dashboard/appointmentDetails.html')
 
 
 
+'''LABS-DASHBOARD VIEWS'''
 
+
+
+def LabsDashboard(request):
+      return render(request, "Labs/index.html")
+
+'''CHEMIST-DASHBOARD VIEWS'''
+
+
+
+def ChemistDashboard(request):
+      return render(request, "Chemist/index.html")
+
+#----------------------------------------------------------------API's Defining Functions ---------------------------------------------------------------->
+
+
+
+
+
+
+#----------------------------------------------------------------API's Defining Functions ---------------------------------------------------------------->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class GetDoctors(APIView):
+
+    def get(self, request):
+        doctors_list = Doctors.objects.all().values()
+        for data in doctors_list:
+              userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+              data['name']=userDetails['name']
+        data_list = list(doctors_list)
+        return Response({"data": data_list}, status=status.HTTP_200_OK)
+
+
+class getHospitals(APIView):
+
+    def get(self, request):
+        hospital_list = Hospital.objects.all().values()
+        for data in hospital_list:
+              userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+              data['name']=userDetails['name']
+        data_list = list(hospital_list)
+
+        return Response({"data": data_list}, status=status.HTTP_200_OK)
+
+class getChemists(APIView):
+
+    def get(self, request):
+        chemist_list = Chemists.objects.all().values()
+        for data in chemist_list:
+              userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+              data['name']=userDetails['name']
+        data_list = list(chemist_list)
+        return Response({"data": data_list}, status=status.HTTP_200_OK)
+
+
+class getLabs(APIView):
+
+    def get(self, request):
+        labs_list = Lab_tests.objects.all().values()
+        for data in labs_list:
+              userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+              data['name']=userDetails['name']
+        data_list = list(labs_list)
+        return Response({"data": data_list}, status=status.HTTP_200_OK)
+
+
+
+class HandleLoginStatus(APIView):
+
+    def post(self, request):
+        data = request.data.get('data')  # Use request.data to get data from the request body
+        print(data)
+        return Response({'data': data}, status=status.HTTP_200_OK)

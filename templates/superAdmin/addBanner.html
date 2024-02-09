@@ -27,7 +27,7 @@
 						<div class="col-xl-6">
 							<div class="form-group">
 								<label class="col-form-label">Name</label>
-									<input type="text" class="form-control" id="name" placeholder="Speciality Name">
+									<input type="text" class="form-control" id="name" placeholder="Banner Name">
 							</div>
 						</div>
 
@@ -38,15 +38,48 @@
 							</div>
 						</div>
 
-                                    <div class="col-xl-6">
+						<div class="col-xl-6">
 							<div class="form-group">
-								<label class="col-form-label">Category Name</label>
-									<input type="text" class="form-control" id="category" placeholder="Category Name">
+								<form>
+									<label class="col-form-label">Speciality:</label>
+									<select class="default-select  form-control wide" id="speciality_id">
+										{% for data in responseArray %}
+											<option value={{data.id}}>{{data.name}}</option>
+										{% endfor %}
+									</select>
+								</form>
 							</div>
 						</div>
+
+						<div class="col-xl-6">
+							<div class="form-group">
+								<form>
+									<label class="col-form-label">Category Name:</label>
+									<select class="default-select  form-control wide" id="category_name">
+											<option value="">Select Category</option>
+											<option value="Doctor">Doctor</option>
+											<option value="Hospital">Hospital</option>
+											<option value="Labs">Labs</option>
+											<option value="Chemist">Chemist</option>
+									</select>
+								</form>
+							</div>
+						</div>
+
+						<div class="col-xl-6">
+							<div class="form-group">
+								<form>
+									<label class="col-form-label">Select :</label>
+									<select class="default-select  form-control wide" id="category_id">
+									</select>
+								</form>
+							</div>
+						</div>
+
+
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-primary" onclick="handleCreateSpeciality()">Create</button>
+						<button type="button" class="btn btn-primary" onclick="handleCreateBanner()">Create</button>
 					</div>         
 				
 				</form>
@@ -58,7 +91,31 @@
 <!--**********************************
 	Content body end
 ***********************************-->
-
+     <!-- ALERTS ------------------------------------------------ -->
+     <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+      <div class="card">
+          <div class="card-body">
+              <h4 class="card-title">Banner Added Successfully!</h4>
+              <div class="card-content">
+                  <div class="sweetalert">
+                      <button class="btn btn-success btn sweet-success">Sweet Success</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Banner Error!</h4>
+                    <div class="card-content">
+                        <div class="sweetalert">
+                            <button class="btn btn-success btn sweet-error">Sweet Success</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+	</div>
+     <!-- ALERTS ------------------------------------------------ -->
 	
 {% endblock %}
 {% block additional_js %}
@@ -81,24 +138,93 @@
 	})(jQuery);
 </script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-	const handleCreateSpeciality = ()=>{
-		const Speciality_name = document.getElementById('name').value;
-		const Speciality_image = document.getElementById('image').files[0]; 
-		const formData = new FormData();
-		formData.append('name', Speciality_name);
-		formData.append('image', Speciality_image);
-		// createSpeciality(formData);
-	}
-	const createSpeciality = async(Object) =>{
-		try{
-			const res = await axios.post("http://13.200.255.129:8000/specialities/", Object)
-			console.log(res)
-		}catch(err){
-			console.log(err)
+
+
+	document.getElementById("category_name").addEventListener("change", function(event){
+		const categorySelect = document.getElementById("category_id")
+		let endPoint;
+
+		if (event.target.value ==="Doctor"){
+			endPoint = 'doctors-list'
 		}
+		else if (event.target.value ==="Hospital") {
+			endPoint = 'hospitals-list'
+		}else if (event.target.value ==="Chemist") {
+			endPoint = 'chemists-list'
+		}else if (event.target.value ==="Labs") {
+			endPoint = 'labs-list'
+		}
+		axios.get(`{{settings.PROJECT_URL}}+endPoint`)
+		.then((res)=>{
+			categorySelect.innerHTML = '<option value=""></option>';
+			res.data.data?.forEach((index) => {
+				const option = document.createElement("option");name
+				option.value = index.id;
+				option.text = index.name;
+				categorySelect.appendChild(option);
+			});
+
+		}).catch((err)=>{
+			cosnole.log(err);
+		})
+
+	})
+
+	const handleCreateBanner = ()=>{
+		const banner_name = document.getElementById('name').value;
+		const banner_image = document.getElementById('image').files[0];
+		const BannerCategory_name = document.getElementById('category_name').value;
+		const BannerCategory_id = document.getElementById('category_id').value;
+		const speciality_id = document.getElementById("speciality_id").value;
+		console.log(banner_name, banner_image, BannerCategory_name, BannerCategory_id)
+		const form_data = new FormData()
+		form_data.append("text",banner_name)
+		form_data.append("image",banner_image)
+		form_data.append("category_name",BannerCategory_name)
+		form_data.append("category_id",BannerCategory_id)
+		form_data.append("speciality_id", speciality_id);
+
+		createBanner(form_data)
 	}
+	const createBanner = async(object)=>{
+
+		try {
+			const result = await axios.post(`{{ settings.BASE_URL }}create-banner`, object,{
+				headers: {
+					Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
+				},
+			})
+			if(result.data.code===200){
+                        Success(result.data.message)
+                  }else{
+                        errorAlert(result.data.message)
+                  }
+            } catch (error) {
+                  console.log(error);
+                  errorAlert("Server Error !!")
+            }
+		
+	}
+      document.querySelector(".sweet-success").onclick =  Success=(message)=> {
+            swal("Hey, Good job !!", `${message} !!`, "success")
+            setTimeout(()=>{
+                  window.location.reload()
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+            swal("Error !!", `${message} !!`, "error")
+      }
+
+
+
+
+
+	
+
+
 </script>
 {% endblock %}
 

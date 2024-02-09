@@ -16,7 +16,6 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
@@ -40,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'mainapp',
     "django_rename_app",
+    "rest_framework",
+    'debug_toolbar'
 ]
 
 MIDDLEWARE = [
@@ -51,7 +52,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'mainapp.middleware.RoleBasedRedirectMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware'
 ]
+
 
 ROOT_URLCONF = 'dashboard.urls'
 
@@ -63,13 +67,27 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
+                'django_settings_export.settings_export',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'custom_context_processor.dz_static',
+                # 'mainapp.context_processors.user_role',
             ],
         },
     },
+]
+
+BASE_URL = "http://3.109.185.170:8000/"
+
+PROJECT_URL = "http://3.109.185.170:8080/"
+
+ACCESS_TOKEN = ''
+
+SETTINGS_EXPORT = [
+    'BASE_URL',
+    'PROJECT_URL',
+    'ACCESS_TOKEN'
 ]
 
 WSGI_APPLICATION = 'dashboard.wsgi.application'
@@ -96,6 +114,7 @@ DATABASES = {
 
     }
 }
+ADMIN_LOGIN = 'admin/login/?next=/admin/'
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
@@ -114,7 +133,6 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/

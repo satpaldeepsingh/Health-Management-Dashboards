@@ -13,8 +13,9 @@
                     <span class="nav-text">Doctors</span>
                 </a>
                 <ul aria-expanded="false">
-                    <li><a href="{% url 'eres:doctor-list' %}">Doctor</a></li>
-                    <li><a href="{% url 'eres:doctor-list-request' %}">New Doctor Request</a></li>
+                    <li><a href="{% url 'eres:doctor-list' %}">Doctors</a></li>
+                    <li><a href="{% url 'eres:doctor-list-request' %}">Doctor Request</a></li>
+                    <li><a href="{% url 'eres:add-doctors' %}">Add Doctor</a></li>
                 </ul>
             </li>
             <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
@@ -23,16 +24,17 @@
               </a>
               <ul aria-expanded="false">
                   <li><a href="{% url 'eres:hospital-list' %}">Hospitals</a></li>
-                  <li><a href="{% url 'eres:hospital-list-request' %}">New Hospital Request</a></li>
+                  <li><a href="{% url 'eres:hospital-list-request' %}">Hospital Request</a></li>
+                  <li><a href="{% url 'eres:add-hospital' %}">Add Hospital</a></li>
               </ul>
           </li>
 
             <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
-                <i class="fa fa-hospital-o"></i>
+                <i class="fa fa-flask"></i>
                 <span class="nav-text">Speciality</span>
                 </a>
                 <ul aria-expanded="false">
-                    <li><a href="{% url 'eres:speciality-list' %}">Speciality List</a></li>
+                    <li><a href="{% url 'eres:speciality-list' %}">Specialities</a></li>
                     <li><a href="{% url 'eres:add-speciality' %}">Add Speciality</a></li>
                 </ul>
             </li>
@@ -47,6 +49,35 @@
                     <li><a href="{% url 'eres:add-banner' %}">Add Banner</a></li>
                 </ul>
             </li>
+
+
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-bacteria"></i>
+                <span class="nav-text">Symptoms</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:symptoms-list' %}">Symptoms</a></li>
+                    <li><a href="{% url 'eres:add-symptoms' %}">Add Symptoms</a></li>
+                </ul>
+            </li>
+
+
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-microscope"></i>
+                <span class="nav-text">Labs</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:add-lab' %}">Add Lab</a></li>
+                    <li><a href="{% url 'eres:category-for-lab-test' %}">lab Test Category</a></li>
+                    <li><a href="{% url 'eres:create-lab-test' %}">Create lab Test</a></li>
+                    <li><a href="{% url 'eres:test-for-lab' %}">Create Test for Lab</a></li>
+                    <li><a href="{% url 'eres:patient-appointment' %}">Patient's Appontment Slot</a></li>
+                </ul>
+            </li>
+
+
+
+
 
         </ul>
     

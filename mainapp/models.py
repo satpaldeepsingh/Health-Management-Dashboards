@@ -19,10 +19,11 @@ class Roles(CommonFields):
 class User(AbstractBaseUser,PermissionsMixin,CommonFields):
     role_id = models.ForeignKey(Roles, on_delete = models.CASCADE,null=True, blank=True)
     name = models.CharField(max_length=255,null=True, blank=True)
-    email = models.EmailField(_('email'),unique=True,null=True, blank=True)
+    email = models.EmailField(_('email'),null=True, blank=True)
     password = models.CharField(max_length=255,null=True, blank=True)
     country_code = models.CharField(max_length=255, null=True, blank=True)
-    phone_number = models.CharField(max_length=255,unique=True)
+    phone_number = models.CharField(max_length=255)
+    dob = models.DateField(max_length=20, null=True, blank=True)
     age = models.CharField(max_length=255,null=True, blank=True)
     gender = models.CharField(max_length=255,null=True, blank=True)
     address = models.CharField(max_length=255,null=True, blank=True)
@@ -35,11 +36,23 @@ class User(AbstractBaseUser,PermissionsMixin,CommonFields):
     is_staff 	= models.BooleanField(default=False)
     is_active 	= models.BooleanField(default=True)
     
-    USERNAME_FIELD ='email'
+    USERNAME_FIELD ='id'
     objects = CustomUserManager()
 
     def __str__(self):
         return self.phone_number
+
+
+class Family_members(CommonFields):
+    parent = models.ForeignKey(User, on_delete = models.CASCADE, related_name="parent")
+    child = models.ForeignKey(User, on_delete = models.CASCADE, related_name="child")
+    relationship = models.CharField(max_length=20, null=True, blank=True)
+
+class Physical_details(CommonFields):
+    user = models.ForeignKey(User, on_delete = models.CASCADE)
+    key = models.CharField(max_length=20, null=True, blank=True)
+    value = models.CharField(max_length=20, null=True, blank=True)
+
 
 class Registration_requests(CommonFields):
     STATUS_CHOICES = [
@@ -63,9 +76,10 @@ class Chemists(CommonFields):
     store_logo = models.CharField(max_length=255,null=True, blank=True)
     store_address = models.CharField(max_length=255,null=True, blank=True)
     operating_hours = models.CharField(max_length=255,null=True, blank=True)
-    services = models.CharField(max_length=255,null=True, blank=True)
+    # services = models.CharField(max_length=255,null=True, blank=True)
     is_verified = models.BooleanField(default=False)
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
+    admin_fees_percentage = models.IntegerField(null=True, blank=True)
 
 class Specialities(CommonFields):
     name = models.CharField(max_length=255,null=True, blank=True)
@@ -146,28 +160,27 @@ class Store_documents(CommonFields):
     document_name = models.CharField(max_length=255,null=True, blank=True)
     chemists_id = models.ForeignKey(Chemists, on_delete = models.CASCADE)
 
-class Medicine_inventory(CommonFields):
-    chemists_id = models.ForeignKey(Chemists, on_delete = models.CASCADE)
-    medicine_name = models.CharField(max_length=255,null=True, blank=True)
-    stock = models.IntegerField(null=True, blank=True)
+class Medicines(CommonFields):
+    chemist_id = models.ForeignKey(Chemists, on_delete = models.CASCADE)
+    name = models.CharField(max_length=255,null=True, blank=True)
+    price = models.IntegerField(null=True, blank=True)
+    image = models.ImageField(upload_to='medicines/' ,max_length=255, null=True, blank=True)
 
-class Orders(CommonFields):
+
+MEDICINE_ORDER_CHOICES = [('completed', 'Completed'),  ('cancelled', 'Cancelled'),  ('pending', 'Pending')]
+class Medicine_orders(CommonFields):
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
-    chemists_id = models.ForeignKey(Chemists, on_delete = models.CASCADE)
-    medicine_inventory_id = models.ForeignKey(Medicine_inventory, on_delete = models.CASCADE)
+    chemist_id = models.ForeignKey(Chemists, on_delete = models.CASCADE)
+    medicines =  models.JSONField(max_length=1000, null=True, blank=True)
     billing_address = models.CharField(max_length=255,null=True, blank=True)
-    order_status = models.CharField(max_length=255,null=True, blank=True)
+    order_status = models.CharField(choices=MEDICINE_ORDER_CHOICES, max_length=255, null=True, blank=True)
     payment_type = models.CharField(max_length=255,null=True, blank=True)
+    total_quantity = models.IntegerField(null=True, blank=True)
     customer_feedback = models.CharField(max_length=255,null=True, blank=True)
-
-class Order_history(CommonFields):
-    order_id = models.ForeignKey(Orders, on_delete = models.CASCADE)
-    payment_type = models.CharField(max_length=255,null=True, blank=True)
     transaction_id = models.CharField(max_length=255,null=True, blank=True)
-    amount = models.CharField(max_length=255,null=True, blank=True)
+    total_amount = models.IntegerField(null=True, blank=True)
     currency = models.CharField(max_length=255,null=True, blank=True)
     payment_details = models.CharField(max_length=255,null=True, blank=True)
-
 
 
 # class Prescription(CommonFields):
@@ -193,9 +206,7 @@ class Symptoms(CommonFields):
     speciality_id = models.ForeignKey(Specialities, on_delete = models.CASCADE)
 
 class Banner(CommonFields):
-    text = models.CharField(max_length = 255,null=True, blank=True)
     image = models.ImageField(upload_to="banner/",null=True, blank=True)
-    speciality_id = models.ForeignKey(Specialities, on_delete = models.CASCADE)
     category_name = models.CharField(max_length = 255, null=True, blank=True)
     category_id = models.CharField(max_length = 255, null=True, blank=True)
 
@@ -208,6 +219,14 @@ class Lab_centers(CommonFields):
     name = models.CharField(max_length=255,null=True, blank=True)
     image = models.ImageField(upload_to='lab_center/',max_length=255,null=True, blank=True)
     admin_fees_percentage = models.IntegerField(null=True, blank=True)
+
+
+class Lab_center_rating(CommonFields):
+    lab_center = models.ForeignKey(Lab_centers, on_delete = models.CASCADE)
+    user = models.ForeignKey(User, on_delete = models.CASCADE)
+    rating = models.IntegerField(null=True, blank=True)
+    review = models.CharField(max_length=255,null=True, blank=True)
+
 
 class Lab_test_categories(CommonFields):
     name = models.CharField(max_length=255,null=True, blank=True)
@@ -228,7 +247,8 @@ BOOKING_STATUS_CHOICES = [
     ('pending', 'Pending'),
 ]
 class Lab_appointments(CommonFields):
-    lab_to_test_id = models.ForeignKey(Lab_centers, on_delete = models.CASCADE)
+    lab_center_id = models.ForeignKey(Lab_centers, on_delete = models.CASCADE)
+    test_id = models.ForeignKey(Lab_tests, on_delete = models.CASCADE)
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
     appointment_date = models.DateTimeField(null=True, blank=True)
     start_time = models.TimeField(null=True, blank=True)
@@ -259,13 +279,10 @@ class Lab_appointment_tests(CommonFields):
 
 """ Doctor appointments """
 class Doctor_appointments(CommonFields):    
-    STATUS_CHOICES = [
-        ('online', 'Online'),
-        ('offline', 'Offline'),
-    ]
+    DR_STATUS_CHOICES = [ ('voice_call', 'Voice Call'), ('video_call', 'Video Call'), ('invisit', 'Invisit') ]
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
     docter_id = models.ForeignKey(Doctors, on_delete = models.CASCADE)
-    appointment_type = models.CharField(max_length=20,choices=STATUS_CHOICES,null=True, blank=True)
+    appointment_type = models.CharField(max_length=20,choices=DR_STATUS_CHOICES,null=True, blank=True)
     appointment_date = models.DateTimeField(null=True, blank=True)
     start_time = models.TimeField(null=True, blank=True)
     end_time = models.TimeField(null=True, blank=True)
@@ -287,3 +304,17 @@ class Doctor_transactions(CommonFields):
     amount = models.JSONField(max_length=1000,null=True, blank=True)
     status = models.CharField(max_length=100, choices=PAYMENT_STATUS_CHOICES, null=True, blank=True)
     payment_method = models.CharField(max_length=255, null=True, blank=True)
+
+
+SLOT_CHOICES = [('morning', 'Morning'), ('afternoon', 'Afternoon'), ('evening', 'Evening')]
+SLOT_STATUS = [('available', 'Available'), ('unavailable', 'Unavailable')]
+
+class Doctor_slots(CommonFields):
+    slot_type = models.CharField(max_length=100, choices=SLOT_CHOICES, null=True, blank=True)
+    time = models.TimeField(null=True, blank=True)
+    status = models.CharField(max_length=100, default="available", choices=SLOT_STATUS, null=True, blank=True)
+
+class Lab_slots(CommonFields):
+    slot_type = models.CharField(max_length=100, choices=SLOT_CHOICES, null=True, blank=True)
+    time = models.TimeField(null=True, blank=True)
+    status = models.CharField(max_length=100, default="available", choices=SLOT_STATUS, null=True, blank=True)

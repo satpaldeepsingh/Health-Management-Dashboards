@@ -95,14 +95,7 @@ WSGI_APPLICATION = 'dashboard.wsgi.application'
 AUTH_USER_MODEL = 'mainapp.User'
 
 # Database
-# https://docs.djangoproject.com/en/4.2/ref/settings/#databases
-# DATABASE_DIR = os.path.join(BASE_DIR, 'db.sqlite3')
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': DATABASE_DIR,
-#     }
-# }
+
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
@@ -111,7 +104,6 @@ DATABASES = {
     'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
     'PORT': '3306',
-
     }
 }
 ADMIN_LOGIN = 'admin/login/?next=/admin/'

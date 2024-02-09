@@ -269,19 +269,19 @@ def PatientList(request):
       data = Check(request)
       doctorId = data['id']
 
-      # data = Doctor_appointments.objects.using("default").filter(docter_id=doctorId).select_related('user_id').values(
-      #       'user_id__id',
-      #       'user_id__name',
-      #       'user_id__email',
-      #       'user_id__phone_number',
-      # ).distinct()
-
-      data = Doctor_appointments.objects.using("default").filter(docter_id=1).select_related('user_id').values(
+      data = Doctor_appointments.objects.using("default").filter(doctor_id=doctorId).select_related('user_id').values(
             'user_id__id',
             'user_id__name',
             'user_id__email',
             'user_id__phone_number',
       ).distinct()
+
+      # data = Doctor_appointments.objects.using("default").filter(doctor_id=1).select_related('user_id').values(
+      #       'user_id__id',
+      #       'user_id__name',
+      #       'user_id__email',
+      #       'user_id__phone_number',
+      # ).distinct()
 
       return render(request, "Doctor/patients-List.html",{'responseArray' : data})
 
@@ -293,8 +293,8 @@ def AppointmentList(request):
 
 
       responseArray = []
-      # appointments = Doctor_appointments.objects.filter(docter_id_id=doctorId).values()
-      appointments = Doctor_appointments.objects.filter(docter_id_id=1).values()
+      appointments = Doctor_appointments.objects.filter(doctor_id_id=doctorId).values()
+      # appointments = Doctor_appointments.objects.filter(doctor_id_id=1).values()
 
       for data in appointments:
             userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
@@ -302,7 +302,7 @@ def AppointmentList(request):
             data['image']= imageUrl + userDetails['image']
             data['email']=userDetails['email']
             data['phone_number']=userDetails['phone_number']
-            doctorDetails = Doctors.objects.filter(id=data['docter_id_id']).values('user_id__name')[0]
+            doctorDetails = Doctors.objects.filter(id=data['doctor_id_id']).values('user_id__name')[0]
             data['doctor_name']=doctorDetails['user_id__name']
             responseArray.append(data)      
       return render(request, "Doctor/appointments-List.html", {'responseArray' : responseArray})
@@ -324,7 +324,7 @@ def patientsDetails(request, pk):
 def AppointmentDetailsView(request, pk):
       print(pk)
       userDetails = User.objects.filter(id=pk).values("name", "address", "gender", "phone_number", "email", "created_at", "countries", "country_code")[0]
-      Appointments = Doctor_appointments.objects.filter(docter_id=1).filter(user_id_id=pk).values("created_at", "appointment_type", "appointment_date", "appointment_summary", "booking_status").order_by('-created_at')
+      Appointments = Doctor_appointments.objects.filter(doctor_id=1).filter(user_id_id=pk).values("created_at", "appointment_type", "appointment_date", "appointment_summary", "booking_status").order_by('-created_at')
       userDetails['appointments'] = Appointments
 
       return render(request, "Doctor/appointment-details.html", {'responseArray' : userDetails})

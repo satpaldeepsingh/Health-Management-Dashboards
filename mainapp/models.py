@@ -281,7 +281,7 @@ class Lab_appointment_tests(CommonFields):
 class Doctor_appointments(CommonFields):    
     DR_STATUS_CHOICES = [ ('voice_call', 'Voice Call'), ('video_call', 'Video Call'), ('invisit', 'Invisit') ]
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
-    docter_id = models.ForeignKey(Doctors, on_delete = models.CASCADE)
+    doctor_id = models.ForeignKey(Doctors, on_delete = models.CASCADE)
     appointment_type = models.CharField(max_length=20,choices=DR_STATUS_CHOICES,null=True, blank=True)
     appointment_date = models.DateTimeField(null=True, blank=True)
     start_time = models.TimeField(null=True, blank=True)

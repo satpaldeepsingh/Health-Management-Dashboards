@@ -228,7 +228,6 @@ def Admin_patientAppointMentSlot(request):
 def All_Appointments(request):
       responseArray = []
       appointments = Doctor_appointments.objects.filter().values()
-      print(appointments)
       for data in appointments:
             userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
             data['name']=userDetails['name']

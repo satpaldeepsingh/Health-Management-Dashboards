@@ -108,10 +108,10 @@ urlpatterns = [
 
 ################################ API's URLS -------------------------------->
 
-    path('doctors-list', GetDoctors.as_view(),name="doctors-list"),
-    path('hospitals-list', getHospitals.as_view(),name="hospitals-list"),
-    path('chemists-list', getChemists.as_view(),name="chemists-list"),
-    path('labs-list', getLabs.as_view(),name="labs-list"),
+    path('super-admin/doctors-list', GetDoctors.as_view(),name="doctors-list"),
+    path('super-admin/hospitals-list', getHospitals.as_view(),name="hospitals-list"),
+    path('super-admin/chemists-list', getChemists.as_view(),name="chemists-list"),
+    path('super-admin/labs-list', getLabs.as_view(),name="labs-list"),
     
 
 # -------------------------------BAD REQUEST----------------------------------------

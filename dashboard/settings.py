@@ -81,6 +81,7 @@ TEMPLATES = [
 BASE_URL = "http://3.109.185.170:8000/"
 
 PROJECT_URL = "http://3.109.185.170:8080/"
+# PROJECT_URL = "http://127.0.0.1:8080/"
 
 ACCESS_TOKEN = ''
 
@@ -99,7 +100,7 @@ AUTH_USER_MODEL = 'mainapp.User'
 DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'Test1',#"health-management"
+    'NAME': 'Test1',#"Health_Management"
     'USER': 'root',
     'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on

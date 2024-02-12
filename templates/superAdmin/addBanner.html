@@ -38,7 +38,7 @@
 							</div>
 						</div>
 
-						<div class="col-xl-6">
+						<!-- <div class="col-xl-6">
 							<div class="form-group">
 								<form>
 									<label class="col-form-label">Speciality:</label>
@@ -49,7 +49,7 @@
 									</select>
 								</form>
 							</div>
-						</div>
+						</div> -->
 
 						<div class="col-xl-6">
 							<div class="form-group">
@@ -157,7 +157,7 @@
 		}else if (event.target.value ==="Labs") {
 			endPoint = 'labs-list'
 		}
-		axios.get(`{{settings.PROJECT_URL}}+endPoint`)
+		axios.get(`{{settings.PROJECT_URL}}super-admin/${endPoint}`)
 		.then((res)=>{
 			categorySelect.innerHTML = '<option value=""></option>';
 			res.data.data?.forEach((index) => {
@@ -178,14 +178,14 @@
 		const banner_image = document.getElementById('image').files[0];
 		const BannerCategory_name = document.getElementById('category_name').value;
 		const BannerCategory_id = document.getElementById('category_id').value;
-		const speciality_id = document.getElementById("speciality_id").value;
+		// const speciality_id = document.getElementById("speciality_id").value;
 		console.log(banner_name, banner_image, BannerCategory_name, BannerCategory_id)
 		const form_data = new FormData()
 		form_data.append("text",banner_name)
 		form_data.append("image",banner_image)
 		form_data.append("category_name",BannerCategory_name)
 		form_data.append("category_id",BannerCategory_id)
-		form_data.append("speciality_id", speciality_id);
+		// form_data.append("speciality_id", speciality_id);
 
 		createBanner(form_data)
 	}

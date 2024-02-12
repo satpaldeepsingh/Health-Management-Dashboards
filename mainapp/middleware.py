@@ -26,7 +26,7 @@ class RoleBasedRedirectMiddleware:
             
             # Define your role-based URL mappings
             role_url_mappings = {
-                'super-admin': "eres:super-admin",
+                'super_admin': "eres:super-admin",
                 'doctor': 'eres:doctor-dashboard',
                 'agent': 'eres:agent-dashboard',
                 'hospital': 'eres:hospital-dashboard',
@@ -36,7 +36,7 @@ class RoleBasedRedirectMiddleware:
 
 
             try:
-                if request.path_info.startswith('/super-admin') and role=="super-admin":
+                if request.path_info.startswith('/super-admin') and role=="super_admin":
                     print("admin route") 
                 elif request.path_info.startswith('/doctor') and role=="doctor":
                     print("doctor route") 

@@ -150,11 +150,11 @@ def banner_List(request):
 
 
 def add_banner(request):
-      responseArray = []
-      speciality = Specialities.objects.filter().values()
-      for data in speciality:
-            responseArray.append(data)
-      return render(request,'superAdmin/addBanner.html', {"responseArray":responseArray})
+      # responseArray = []
+      # speciality = Specialities.objects.filter().values()
+      # for data in speciality:
+      #       responseArray.append(data)
+      return render(request,'superAdmin/addBanner.html')
 
 
 

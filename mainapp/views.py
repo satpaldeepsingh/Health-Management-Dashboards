@@ -55,6 +55,7 @@ def approve_doctor_list(request):
       for data in doctors:
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
                   if Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
+                        print()
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
                         keyAyyay = ['name', 'number', 'email']
                         valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
@@ -65,7 +66,6 @@ def approve_doctor_list(request):
                               count +=1
                         speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
                         data['speciality_name'] = speciality_name['name']
-                        print(data)
                         responseArray.append(data)
       return render(request,'superAdmin/ApprovedoctorList.html',{"responseArray":responseArray})
 
@@ -90,7 +90,6 @@ def disapprove_doctor_list(request):
                         data['speciality_name'] = speciality_name['name']
                         
                         responseArray.append(data)
-      print(responseArray)
 
       return render(request,'superAdmin/DisApprovedoctorList.html',{"responseArray":responseArray})
 
@@ -102,7 +101,6 @@ def approve_hospital_list(request):
       for data in hospitals:
             if data['verification_status']:
                   data['image'] = imageUrl + data['image']
-                  print(data)
                   responseArray.append(data)
       return render(request,'superAdmin/ApproveHospitalList.html',{"responseArray":responseArray})
 
@@ -144,16 +142,13 @@ def banner_List(request):
       for data in bannarData:
             data['image'] = imageUrl + data['image']
             responseArray.append(data)
+      print(responseArray)
       return render(request,'superAdmin/bannerList.html',{"responseArray":responseArray})
 
 
 
 
 def add_banner(request):
-      # responseArray = []
-      # speciality = Specialities.objects.filter().values()
-      # for data in speciality:
-      #       responseArray.append(data)
       return render(request,'superAdmin/addBanner.html')
 
 
@@ -195,7 +190,14 @@ def Admin_SymptomsList(request):
 def Admin_AddLab(request):
       return render(request, "superAdmin/AddLab.html")
 
-
+def LabList(request):
+      responseArray = []
+      labs = Lab_centers.objects.filter().values()
+      for data in labs:
+            data['image'] = imageUrl + data['image']
+            responseArray.append(data)
+      print(labs)
+      return render(request, "superAdmin/LabList.html", {'responseArray' : responseArray})
 
 def Admin_CategoryLabtest(request):
       return render(request, "superAdmin/CategoryLabtest.html")

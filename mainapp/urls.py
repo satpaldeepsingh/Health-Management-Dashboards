@@ -39,6 +39,7 @@ urlpatterns = [
     path('super-admin/create-lab-test',views.Admin_createlabtest,name="create-lab-test"),
     path('super-admin/test-for-lab',views.Admin_testforLab,name="test-for-lab"),
     path('super-admin/patient-appointment',views.Admin_patientAppointMentSlot,name="patient-appointment"),
+    path('super-admin/labs',views.LabList,name="labs"),
 
 
 

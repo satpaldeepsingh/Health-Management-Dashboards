@@ -98,30 +98,7 @@
     </div>
 
 
-         <!-- ALERTS ------------------------------------------------ -->
-         <!-- <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Doctor Onboard Successfully!</h4>
-                    <div class="card-content">
-                        <div class="sweetalert">
-                            <button class="btn btn-success btn sweet-success">Sweet Success</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-xxl-4 col-lg-4 col-md-6" hidden>
-                  <div class="card">
-                      <div class="card-body">
-                          <h4 class="card-title">Doctor Onboard Error!</h4>
-                          <div class="card-content">
-                              <div class="sweetalert">
-                                  <button class="btn btn-success btn sweet-error">Sweet Success</button>
-                              </div>
-                          </div>
-                      </div>
-                  </div> -->
-           <!-- ALERTS ------------------------------------------------ -->
+
 <!--**********************************
 	Scripts
 ***********************************-->
@@ -174,9 +151,9 @@
         }
     }
     const  Success=(message, role)=> {
-            swal("Hey, Good job !!", `${message} !!`, "success")
+            swal("Success !!", `${message} !!`, "success")
             setTimeout(()=>{
-                    if (role=="super-admin"){
+                    if (role=="super_admin"){
                        window.location.href="{% url 'eres:super-admin' %}"
                     }
                     else if(role=="agent"){

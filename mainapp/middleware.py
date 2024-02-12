@@ -18,6 +18,7 @@ class RoleBasedRedirectMiddleware:
             data =  json.loads(dataGet)
             role = data['role']
             settings.ACCESS_TOKEN = data['token']
+            settings.ID = data['id']
 
             # Add custom data to the request object
             request.role_data = {

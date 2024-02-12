@@ -225,6 +225,43 @@ def Admin_patientAppointMentSlot(request):
       return render(request, "superAdmin/patientAppointMentSlot.html")
 
 
+def All_Appointments(request):
+      responseArray = []
+      appointments = Doctor_appointments.objects.filter().values()
+      print(appointments)
+      for data in appointments:
+            userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
+            data['name']=userDetails['name']
+            data['image']= imageUrl + userDetails['image']
+            data['email']=userDetails['email']
+            data['phone_number']=userDetails['phone_number']
+            doctorDetails = Doctors.objects.filter(id=data['doctor_id_id']).values('user_id__name')[0]
+            data['doctor_name']=doctorDetails['user_id__name']
+            responseArray.append(data)      
+      return render(request, "superAdmin/All-Appointments.html", {'responseArray' : responseArray})
+
+
+def AppointMentDetails(request, pk):
+      responseArray = []
+      PatientData = Doctor_appointments.objects.filter(id=pk).values()[0]
+      AllDetails = User.objects.filter(id=PatientData['user_id_id']).values()[0]
+      
+      AllDetails['appointment_date'] = PatientData['appointment_date']
+      AllDetails['appointment_summary'] = PatientData['appointment_summary']
+      AllDetails['booking_status'] = PatientData['booking_status']
+      responseArray.append(AllDetails)
+
+      return render(request, "superAdmin/AppointMents_details.html", {'responseArray' : responseArray})
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -324,9 +361,11 @@ def patientsDetails(request, pk):
       return render(request, "Doctor/patients-details.html", {'responseArray' : responseArray})
 
 def AppointmentDetailsView(request, pk):
-      print(pk)
+      
+      data = Check(request)
+      doctorId = data['id']
       userDetails = User.objects.filter(id=pk).values("name", "address", "gender", "phone_number", "email", "created_at", "countries", "country_code")[0]
-      Appointments = Doctor_appointments.objects.filter(doctor_id=1).filter(user_id_id=pk).values("created_at", "appointment_type", "appointment_date", "appointment_summary", "booking_status").order_by('-created_at')
+      Appointments = Doctor_appointments.objects.filter(doctor_id=doctorId).filter(user_id_id=pk).values("created_at", "appointment_type", "appointment_date", "appointment_summary", "booking_status").order_by('-created_at')
       userDetails['appointments'] = Appointments
 
       return render(request, "Doctor/appointment-details.html", {'responseArray' : userDetails})

@@ -80,8 +80,8 @@ TEMPLATES = [
 
 BASE_URL = "http://3.109.185.170:8000/"
 
-PROJECT_URL = "http://3.109.185.170:8080/"
-# PROJECT_URL = "http://127.0.0.1:8080/"
+# PROJECT_URL = "http://3.109.185.170:8080/"
+PROJECT_URL = "http://127.0.0.1:8080/"
 
 ACCESS_TOKEN = ''
 ID = ''

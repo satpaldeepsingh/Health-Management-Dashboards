@@ -116,6 +116,8 @@ urlpatterns = [
     path('super-admin/hospitals-list', getHospitals.as_view(),name="hospitals-list"),
     path('super-admin/chemists-list', getChemists.as_view(),name="chemists-list"),
     path('super-admin/labs-list', getLabs.as_view(),name="labs-list"),
+    path('super-admin/doctor-data/<int:pk>', getDoctorDetails.as_view(),name="doctor-data"),
+    path('super-admin/hospital-data/<int:pk>', getHospitalDetails.as_view(),name="hospital-data"),
     
 
 # -------------------------------BAD REQUEST----------------------------------------

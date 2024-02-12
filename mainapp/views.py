@@ -529,3 +529,32 @@ class HandleLoginStatus(APIView):
         data = request.data.get('data')  # Use request.data to get data from the request body
         print(data)
         return Response({'data': data}, status=status.HTTP_200_OK)
+    
+
+class getDoctorDetails(APIView):
+
+      def get(self, request, pk):
+            data = Doctors.objects.filter(id=pk).values()[0]
+            userData = User.objects.filter(id=data['user_id_id']).values()[0]
+            print(userData)
+            data['name']= userData['name']
+            data['email']= userData['email']
+            data['age']= userData['age']
+            data['address']= userData['address']
+            data['gender']= userData['gender']
+            data['phone_number']= userData['phone_number']
+            return Response({"data": data}, status=status.HTTP_200_OK)
+
+
+class getHospitalDetails(APIView):
+
+      def get(self, request, pk):
+            data = Hospital.objects.filter(id=pk).values()[0]
+            print(data)
+            userData = User.objects.filter(id=data['user_id_id']).values()[0]
+            print(userData)
+            data['name']= userData['name']
+            data['email']= userData['email']
+            data['address']= userData['address']
+            data['phone_number']= userData['phone_number']
+            return Response({"data": data}, status=status.HTTP_200_OK)

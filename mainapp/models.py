@@ -290,14 +290,6 @@ class Doctor_appointments(CommonFields):
     appointment_summary = models.CharField(max_length=255,null=True, blank=True)
 
 
-# class Rescheduled_appointments(CommonFields):
-#     appointment_id = models.ForeignKey(Appointments, on_delete = models.CASCADE)
-#     reschedule_reason = models.DateTimeField(null=True, blank=True)
-#     new_date = models.DateTimeField(null=True, blank=True)
-#     new_start_time = models.TimeField(null=True, blank=True)
-#     new_end_time = models.TimeField(null=True, blank=True)
-#     status = models.IntegerField(null=True, blank=True)
-#     summary = models.CharField(max_length = 500,null=True, blank=True)
 
 class Doctor_transactions(CommonFields):
     appointment_id = models.ForeignKey(Lab_appointments, on_delete = models.CASCADE)

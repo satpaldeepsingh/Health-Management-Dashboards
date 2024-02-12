@@ -283,7 +283,7 @@ class Doctor_appointments(CommonFields):
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
     doctor_id = models.ForeignKey(Doctors, on_delete = models.CASCADE)
     appointment_type = models.CharField(max_length=20,choices=DR_STATUS_CHOICES,null=True, blank=True)
-    appointment_date = models.DateTimeField(null=True, blank=True)
+    appointment_date = models.DateField(null=True, blank=True)
     start_time = models.TimeField(null=True, blank=True)
     end_time = models.TimeField(null=True, blank=True)
     booking_status = models.CharField(max_length=100, choices=BOOKING_STATUS_CHOICES,null=True, blank=True)

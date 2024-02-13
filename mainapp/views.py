@@ -244,12 +244,16 @@ def AppointMentDetails(request, pk):
       responseArray = []
       PatientData = Doctor_appointments.objects.filter(id=pk).values()[0]
       AllDetails = User.objects.filter(id=PatientData['user_id_id']).values()[0]
-      
+      DoctorDetails = Doctors.objects.filter(id=PatientData['doctor_id_id']).values("user_id_id__name", 'speciality_id_id__name', 'education', 'about')[0]
       AllDetails['appointment_date'] = PatientData['appointment_date']
+      AllDetails['doctor_name'] = DoctorDetails['user_id_id__name']
+      AllDetails['doctor_speciality'] = DoctorDetails['speciality_id_id__name']
+      AllDetails['doctor_education'] = DoctorDetails['education']
+      AllDetails['doctor_about'] = DoctorDetails['about']
       AllDetails['appointment_summary'] = PatientData['appointment_summary']
       AllDetails['booking_status'] = PatientData['booking_status']
       responseArray.append(AllDetails)
-
+      print(responseArray)
       return render(request, "superAdmin/AppointMents_details.html", {'responseArray' : responseArray})
 
 
@@ -514,10 +518,7 @@ class getChemists(APIView):
 class getLabs(APIView):
 
     def get(self, request):
-        labs_list = Lab_tests.objects.all().values()
-        for data in labs_list:
-              userDetails = User.objects.filter(id=data['user_id_id']).values()[0]
-              data['name']=userDetails['name']
+        labs_list = Lab_centers.objects.all().values()
         data_list = list(labs_list)
         return Response({"data": data_list}, status=status.HTTP_200_OK)
 
@@ -554,7 +555,7 @@ class getHospitalDetails(APIView):
             userData = User.objects.filter(id=data['user_id_id']).values()[0]
             print(userData)
             data['name']= userData['name']
-            data['email']= userData['email']
-            data['address']= userData['address']
-            data['phone_number']= userData['phone_number']
+            # data['email']= userData['email']
+            # data['address']= userData['address']
+            # data['phone_number']= userData['phone_number']
             return Response({"data": data}, status=status.HTTP_200_OK)

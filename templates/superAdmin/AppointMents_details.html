@@ -15,7 +15,7 @@
 		<div class="page-titles">
 			<ol class="breadcrumb">
 				<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
-				<li class="breadcrumb-item active"><a href="javascript:void(0)">Patient Details</a></li>
+				<li class="breadcrumb-item active"><a href="javascript:void(0)">Appointment Details</a></li>
 			</ol>
 		</div>
 		{% for data in responseArray %}
@@ -72,7 +72,7 @@
 								<div class="d-sm-flex d-block justify-content-between my-3 my-sm-0">
 									<div>
 										<h3 class="fs-22 text-black font-w600 mb-0">{{data.name}}</h3>
-										<p class="mb-2 mb-sm-2">{{data.appointment_date}}</p>
+										<p class="mb-2 mb-sm-2">{{data.created_at}}</p>
 									</div>
 									<!-- <span>#P-00016</span> -->
 								</div>
@@ -157,7 +157,7 @@
 			<div class="col-xl-3 col-xxl-4 col-md-6">
 				<div class="card">	
 					<div class="card-header border-0 pb-0">
-						<h4 class="fs-20 font-w600">Disease History</h4>
+						<h4 class="fs-20 font-w600">Appointment Summary </h4>
 					</div>
 					<div class="card-body">
 						<div class="widget-timeline-icon2">
@@ -165,29 +165,8 @@
 								<li>
 									<div class="icon bg-primary"><i class="las la-stethoscope"></i></div>
 									<a class="timeline-panel text-muted" href="javascript:void(0);">
-										<h4 class="mb-2 mt-1">Diabetes</h4>
-										<p class="fs-15 mb-0 ">Sat, 23 Jul 2020, 01:24 PM</p>
-									</a>
-								</li>
-								<li>
-									<div class="icon bg-primary"><i class="las la-stethoscope"></i></div>
-									<a class="timeline-panel text-muted" href="javascript:void(0);">
-										<h4 class="mb-2 mt-1">Sleep Problem</h4>
-										<p class="fs-15 mb-0 ">Sat, 23 Jul 2020, 01:24 PM</p>
-									</a>
-								</li>
-								<li>
-									<div class="icon bg-primary"><i class="las la-stethoscope"></i></div>
-									<a class="timeline-panel text-muted" href="javascript:void(0);">
-										<h4 class="mb-2 mt-1">Dental Care</h4>
-										<p class="fs-15 mb-0 ">Sat, 23 Jul 2020, 01:24 PM</p>
-									</a>
-								</li>
-								<li>
-									<div class="icon bg-primary las"><i class="las la-stethoscope"></i></div>
-									<a class="timeline-panel text-muted" href="javascript:void(0);">
-										<h4 class="mb-2 mt-1">Diabetes</h4>
-										<p class="fs-15 mb-0 ">Sat, 23 Jul 2020, 01:24 PM</p>
+										<h4 class="mb-2 mt-1">{{data.appointment_summary}}</h4>
+										<p class="fs-15 mb-0 ">{{data.appointment_date}}</p>
 									</a>
 								</li>
 							</ul>	
@@ -203,36 +182,35 @@
 			<div class="col-xl-3 col-xxl-12 col-md-6">
 				<div class="card">	
 					<div class="card-header border-0 pb-0">
-						<h4 class="fs-20 font-w600">Patient Statistic</h4>
+						<h4 class="fs-20 font-w600">Doctor Details</h4>
 					</div>
-					<div class="card-body text-center">
-						<span class="donut" data-peity='{ "fill": ["rgb(209, 209, 209)", "rgba(180, 92, 195, 1)","rgba(255, 214, 0, 1)"]}'>2,5,3</span>
-						<div class="mt-4">
-							<p class="mb-2 d-flex text-dark font-w500  fs-14">Immunities (60%)
-								<span class="pull-right ms-auto">25</span>
-							</p>
-							<div class="progress mb-3" style="height:8px">
-								<div class="progress-bar bg-secondary progress-animated" style="width:85%; height:8px;" role="progressbar">
-									<span class="sr-only">60% Complete</span>
-								</div>
-							</div>
-							<p class="mb-2 d-flex text-dark font-w500  fs-14">Heart Beat (30%)
-								<span class="pull-right ms-auto">12</span>
-							</p>
-							<div class="progress mb-3" style="height:8px">
-								<div class="progress-bar bg-warning progress-animated" style="width:90%; height:8px;" role="progressbar">
-									<span class="sr-only">60% Complete</span>
-								</div>
-							</div>
-							<p class="mb-2 d-flex  text-dark font-w500 fs-14">Weigth (10%)
-								<span class="pull-right ms-auto">15</span>
-							</p>
-							<div class="progress" style="height:8px">
-								<div class="progress-bar bg-light progress-animated" style="width:65%; height:8px;" role="progressbar">
-									<span class="sr-only">60% Complete</span>
-								</div>
-							</div>
-						</div>
+					<div class="card-body text-left">
+						<ul class="timeline">
+							<li>
+								<a class="timeline-panel text-muted" href="javascript:void(0);">
+									<h4 class="mb-2 mt-0">Name</h4>
+									<p class="fs-15 mb-4 ">{{data.doctor_name}}</p>
+								</a>
+							</li>
+							<li>
+								<a class="timeline-panel text-muted" href="javascript:void(0);">
+									<h4 class="mb-2 mt-0">Speciality</h4>
+									<p class="fs-15 mb-4 ">{{data.doctor_speciality}}</p>
+								</a>
+							</li>
+							<li>
+								<a class="timeline-panel text-muted" href="javascript:void(0);">
+									<h4 class="mb-2 mt-0">Education</h4>
+									<p class="fs-15 mb-4 ">{{data.doctor_education}}</p>
+								</a>
+							</li>
+							<li>
+								<a class="timeline-panel text-muted" href="javascript:void(0);">
+									<h4 class="mb-2 mt-0">About</h4>
+									<p class="fs-15 mb-4 ">{{data.doctor_about}}</p>
+								</a>
+							</li>
+						</ul>	
 					</div>
 				</div>
 			</div>

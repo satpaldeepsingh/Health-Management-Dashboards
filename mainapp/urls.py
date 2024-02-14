@@ -42,6 +42,13 @@ urlpatterns = [
     path('super-admin/labs',views.LabList,name="labs"),
     path('super-admin/appointments/',views.All_Appointments,name="appointments"),
     path('super-admin/appointment-details/<int:pk>',views.AppointMentDetails,name="appointment-details"),
+    path('super-admin/chemists',views.Chemist_labs,name="chemists"),
+    path('super-admin/add-chemist/',views.AddChemist,name="add-chemist"),
+    path('super-admin/patients/',views.AllPatients,name="patients"),
+    path('super-admin/agents/',views.AgentsList,name="agents"),
+    path('super-admin/add-agent/',views.AddAgent,name="add-agent"),
+
+
 
 
 
@@ -118,6 +125,8 @@ urlpatterns = [
     path('super-admin/labs-list', getLabs.as_view(),name="labs-list"),
     path('super-admin/doctor-data/<int:pk>', getDoctorDetails.as_view(),name="doctor-data"),
     path('super-admin/hospital-data/<int:pk>', getHospitalDetails.as_view(),name="hospital-data"),
+    path('super-admin/agent-data/<int:pk>', getAgentDetails.as_view(),name="agent-data"),
+    path('super-admin/chemist-data/<int:pk>', getChemistDetails.as_view(),name="chemist-data"),
     
 
 # -------------------------------BAD REQUEST----------------------------------------

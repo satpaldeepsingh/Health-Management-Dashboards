@@ -46,7 +46,7 @@
 								<th>ID</th>
 								<th>Joining Date</th>
 								<th>Name</th>
-								<th>Specialy</th>
+								<th>Speciality</th>
 								<!-- <th>Schedule</th> -->
 								<th>Contact</th>
 								<th>Status</th>
@@ -183,9 +183,7 @@
 					</div>
 					<div class="col-xl-12">
 						<label class="form-label">Gender</label>
-						<select class="form-control" aria-label="Default select example">
-							<option value="1">Female</option>
-							<option selected>Male</option>
+						<select id="gender" class="form-control" aria-label="Default select example">
 						</select>
 					</div>
 				</div>
@@ -205,35 +203,48 @@
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
 <script>
-	document.addEventListener('DOMContentLoaded', function() {
-	    	var editDoctorButtons = document.querySelectorAll('.edit-doctor');
-		editDoctorButtons.forEach(function(button) {
-			button.addEventListener('click', function() {
-				var id = this.getAttribute('data-doctor-id');
-				axios.get(`{{settings.PROJECT_URL}}super-admin/doctor-data/${id}`)
-				.then((res)=>{
-					const wholeData = res.data.data;
-					console.log(wholeData)
-						document.getElementById('name').value = wholeData.name;
-						document.getElementById('email').value = wholeData.email;
-						document.getElementById('phone_number').value = wholeData.phone_number;
-						document.getElementById('age').value = wholeData.age;
-						document.getElementById('education').value = wholeData.education;
-						document.getElementById('experience').value = wholeData.years_of_experience;
-						document.getElementById('address').value = wholeData.address;
-						document.getElementById('voice_call_fee').value = wholeData.voice_call_fees;
-						document.getElementById('video_call_fee').value = wholeData.video_call_fees;
-						document.getElementById('invisit_fee').value = wholeData.invisit_fees;
-						document.getElementById('gender').value = wholeData.gender;
-				})
-				.catch((err)=>{
-					console.error(err)
-				})
-				
-			});
-		});
+	document.addEventListener('DOMContentLoaded', function () {
+    // Initialize gender options outside the click event listener
+    const selectGender = document.getElementById('gender');
+    selectGender.innerHTML = ''; 
 
-	});
+    const genderOptions = ['Male', 'Female', 'Other'];
+    genderOptions.forEach((gender) => {
+        const option = document.createElement("option");
+        option.value = gender;
+        option.text = gender;
+        selectGender.appendChild(option);
+    });
+
+    var editDoctorButtons = document.querySelectorAll('.edit-doctor');
+    editDoctorButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var id = this.getAttribute('data-doctor-id');
+            axios.get(`{{settings.PROJECT_URL}}super-admin/doctor-data/${id}`)
+                .then((res) => {
+                    const wholeData = res.data.data;
+                    document.getElementById('name').value = wholeData.name;
+                    document.getElementById('email').value = wholeData.email;
+                    document.getElementById('phone_number').value = wholeData.phone_number;
+                    document.getElementById('age').value = wholeData.age;
+                    document.getElementById('education').value = wholeData.education;
+                    document.getElementById('experience').value = wholeData.years_of_experience;
+                    document.getElementById('address').value = wholeData.address;
+                    document.getElementById('voice_call_fee').value = wholeData.voice_call_fees;
+                    document.getElementById('video_call_fee').value = wholeData.video_call_fees;
+                    document.getElementById('invisit_fee').value = wholeData.invisit_fees;
+
+                    // Set the selected gender based on the fetched data
+                    selectGender.value = wholeData.gender;
+                })
+                .catch((err) => {
+                    console.error(err)
+                })
+
+        });
+    });
+});
+
 
 	const handleUpdateUserData=()=>{
 		const name = document.getElementById('name')

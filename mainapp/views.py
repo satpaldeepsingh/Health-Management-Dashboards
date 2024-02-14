@@ -257,15 +257,43 @@ def AppointMentDetails(request, pk):
       return render(request, "superAdmin/AppointMents_details.html", {'responseArray' : responseArray})
 
 
+def Chemist_labs(request):
+      responseArray = []
+      chemists = Chemists.objects.filter().values()
+      for data in chemists:
+            user = User.objects.filter(id=data['user_id_id']).values()[0]
+            data['phone_number'] = user['phone_number']
+            data['image'] = imageUrl + user['image']
+            data['email'] = user['email']
+            responseArray.append(data)
+      return render(request, "superAdmin/ChemistList.html", {"responseArray":responseArray})
+
+
+def AddChemist(request):
+      print("ok")
+      return render(request, "superAdmin/AddChemist.html")
+
+def AllPatients(request):
+      patients = User.objects.filter(role_id_id__role_name="patient").values()
+
+      return render(request, "superAdmin/allPatients.html", {"responseArray":patients})
 
 
 
 
 
+def AgentsList(request):
+      responseArray = []
+      agents = User.objects.filter(role_id_id__role_name="agent").values()
+      for data in agents:
+            data['image'] = imageUrl + data['image']
+            responseArray.append(data)
+      return render(request, "superAdmin/AgentsList.html", {"responseArray":responseArray})
 
 
-
-
+def AddAgent(request):
+      print("ok")
+      return render(request, "superAdmin/AddAgent.html")
 
 
 
@@ -551,11 +579,26 @@ class getHospitalDetails(APIView):
 
       def get(self, request, pk):
             data = Hospital.objects.filter(id=pk).values()[0]
-            print(data)
             userData = User.objects.filter(id=data['user_id_id']).values()[0]
-            print(userData)
             data['name']= userData['name']
-            # data['email']= userData['email']
-            # data['address']= userData['address']
-            # data['phone_number']= userData['phone_number']
+            data['email']= userData['email']
+            data['address']= userData['address']
+            data['phone_number']= userData['phone_number']
+            return Response({"data": data}, status=status.HTTP_200_OK)
+      
+
+
+class getAgentDetails(APIView):
+
+      def get(self, request, pk):
+            userData = User.objects.filter(id=pk).values()[0]
+            print(userData)
+            return Response({"data": userData}, status=status.HTTP_200_OK)
+
+
+class getChemistDetails(APIView):
+
+      def get(self, request, pk):
+            data = Chemists.objects.filter(id=pk).values("user_id_id__name", "user_id_id__email", "user_id_id__phone_number", "user_id_id__address")[0]
+            print(data)
             return Response({"data": data}, status=status.HTTP_200_OK)

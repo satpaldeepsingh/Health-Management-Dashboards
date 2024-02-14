@@ -1,0 +1,244 @@
+{% extends 'eres/elements/layouts/SuperAdmin/admin.html' %}
+
+{% load static %}
+        
+{% block additional_css %}
+{% endblock %}
+		
+{% block content %}
+      <div class="content-body">
+    <div class="container-fluid">
+      <div class="page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0)">Hospital</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Doctor</a></li>
+            </ol>
+        </div>
+            
+            <div class="modal-body">
+            <form>
+                  <div class="row" id="doctor-onboard">
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Name:</label>
+                                          <input type="text" class="form-control" id="name" placeholder="Name" pattern="[A-Za-z0-9]{10}">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Email:</label>
+                                          <input type="text" class="form-control" id="email" placeholder="Email">
+                              </div>
+                        </div>
+
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Image</label>
+                                          <input type="file" class="form-control" id="image" placeholder="Doctor Profile Image">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Country Code:</label>
+                                          <input type="text" class="form-control" id="country_code" placeholder="Country Code">
+                              </div>
+                        </div>
+
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Mobile Number:</label>
+                                          <input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
+                              </div>
+                        </div>
+
+
+                        <div class="col-xl-6">
+                              <div class="form-group">
+                                    <label class="col-form-label">Age:</label>
+                                          <input type="number" class="form-control" id="age" placeholder="Age">
+                              </div>
+                        </div>
+
+                        <div class="col-xl-6">
+                              <div class="form-group position-relative">
+                                    <label  class="col-form-label">Create Password :</label>
+                                    <input class="form-control" id="dz-password" type="password"></input>
+                                    <span class="show-pass eye mt-4">
+                                          <i class="fa fa-eye-slash"></i>
+                                          <i class="fa fa-eye"></i>
+                                    </span>
+                              </div>
+                        </div>
+
+
+                        <div class="col-xl-12">
+                              <div class="form-group">
+                                    <label  class="col-form-label">Address :</label>
+                                    <textarea class="form-control" id="address" rows="3"></textarea>
+                              </div>
+                        </div>
+
+                  </div>
+                  <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" id="handleOnboadrdAgent">Submit</button>
+                  </div>  
+                  
+
+
+            </form>
+            </div>
+
+      </div>
+     </div>
+
+   
+
+</div>
+
+
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+<script>
+
+
+      document.getElementById("handleOnboadrdAgent").addEventListener("click", () => {
+
+          const form_data = new FormData();
+      
+          const phone_number = document.getElementById("phone_number").value;
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const image = document.getElementById("image").files[0];
+          const address = document.getElementById("address").value;
+          const password = document.getElementById("dz-password").value;
+          
+          
+      
+          form_data.append("name", name);
+          form_data.append("email", email);
+          form_data.append("image", image);
+          form_data.append("address", address);
+          form_data.append("phone_number", phone_number);
+          form_data.append("password", password);
+
+          APIResponse(form_data);
+      });
+      
+      const APIResponse = async (object) => {
+
+            try {
+                  const result = await axios.post(`{{ settings.BASE_URL }}create-doctor`, object, {
+                        headers: {
+                              Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
+                        },
+                  });
+                  if(result.data.code===200){
+                        Success(result.data.message)
+                  }else{
+                        errorAlert(result.data.message)
+                  }
+            } catch (error) {
+                  console.log(error);
+                  errorAlert("Server Error")
+            }
+      };
+      document.querySelector(".sweet-success").onclick =  Success=(message)=> {
+            swal("Success !!", `${message}! !!`, "success")
+            setTimeout(()=>{
+                  window.location.reload()
+            },2000)
+      }
+      document.querySelector(".sweet-success").onclick =  errorAlert=(message)=> {
+            swal("Error !!", `${message}! !!`, "error")
+      }
+      </script>
+
+
+<script>
+// Apply jQuery Datepicker on Dynamically Added Input Fields & Existing Input Fields
+$('body').on('focus',".datefilter", function(){
+      console.log("sdfsdsdds")
+        $(this).daterangepicker({
+            autoUpdateInput: false,
+                        locale: {
+                              cancelLabel: 'Clear'
+                        }
+		});
+
+            $('.datefilter').on('apply.daterangepicker', function(ev, picker) {
+                        $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+                  });
+
+                  $('.datefilter').on('cancel.daterangepicker', function(ev, picker) {
+                        $(this).val('');
+                  });
+    });
+             
+
+            
+</script>
+{% endblock %}
+{% block additional_js %}
+<script>
+	function assignedDoctor(){
+	
+		/*  testimonial one function by = owl.carousel.js */
+		jQuery('.assigned-doctor').owlCarousel({
+			loop:false,
+			margin:30,
+			nav:true,
+			autoplaySpeed: 3000,
+			navSpeed: 3000,
+			paginationSpeed: 3000,
+			slideSpeed: 3000,
+			smartSpeed: 3000,
+			autoplay: false,
+			rtl: true,
+			dots: false,
+			navText: ['<i class="fa fa-caret-left"></i>', '<i class="fa fa-caret-right"></i>'],
+			responsive:{
+				0:{
+					items:1
+				},
+				576:{
+					items:2
+				},	
+				767:{
+					items:3
+				},			
+				991:{
+					items:2
+				},
+				1200:{
+					items:3
+				},
+				1600:{
+					items:4
+				},
+				1920:{
+					items:5
+				}
+			}
+		})
+	}
+	
+	jQuery(window).on('load',function(){
+		setTimeout(function(){
+			assignedDoctor();
+		}, 1000); 
+	});
+	
+</script>
+
+
+{% endblock %}

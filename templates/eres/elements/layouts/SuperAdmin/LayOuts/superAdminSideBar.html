@@ -69,22 +69,44 @@
                 <ul aria-expanded="false">
                     <li><a href="{% url 'eres:labs' %}">Labs</a></li>
                     <li><a href="{% url 'eres:add-lab' %}">Add Lab</a></li>
-                    <!-- <li><a href="{% url 'eres:category-for-lab-test' %}">lab Test Category</a></li>
-                    <li><a href="{% url 'eres:create-lab-test' %}">Create lab Test</a></li>
-                    <li><a href="{% url 'eres:test-for-lab' %}">Create Test for Lab</a></li>
-                    <li><a href="{% url 'eres:patient-appointment' %}">Patient's Appontment Slot</a></li> -->
                 </ul>
             </li>
 
-            <!-- <ul class="metismenu" id="menu"> -->
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-h-square"></i>
+                <span class="nav-text">Chemist</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:chemists' %}">Chemists</a></li>
+                    <li><a href="{% url 'eres:add-chemist' %}">Add Chemist</a></li>
+                </ul>
+            </li>
+
+
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-user-md"></i>
+                <span class="nav-text">Agent</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:agents' %}">Agents</a></li>
+                    <li><a href="{% url 'eres:add-agent' %}">Add Agent</a></li>
+                </ul>
+            </li>
+
                 <li><a href="{% url 'eres:appointments' %}">
                         <i class="fa fa-calendar-check"></i>
                         <span class="nav-text">Appointments</span>
                     </a>
                 </li>     
-            <!-- </ul> -->
 
 
+
+                <li><a href="{% url 'eres:patients' %}">
+                        <i class="fas fa-procedures"></i>
+                        <span class="nav-text">Patients</span>
+                    </a>
+                </li>     
+    
 
 
         </ul>

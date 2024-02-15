@@ -581,9 +581,7 @@ class getHospitalDetails(APIView):
       def get(self, request, pk):
             data = Hospital.objects.filter(id=pk).values()[0]
             userData = User.objects.filter(id=data['user_id_id']).values()[0]
-            data['name']= userData['name']
             data['email']= userData['email']
-            data['address']= userData['address']
             data['phone_number']= userData['phone_number']
             return Response({"data": data}, status=status.HTTP_200_OK)
       
@@ -598,8 +596,6 @@ class getAgentDetails(APIView):
 
 
 class getChemistDetails(APIView):
-
       def get(self, request, pk):
-            data = Chemists.objects.filter(id=pk).values("user_id_id__name", "user_id_id__email", "user_id_id__phone_number", "user_id_id__address")[0]
-            print(data)
+            data = Chemists.objects.filter(id=pk).values("user_id_id__name", "user_id_id__email", "user_id_id__phone_number", "store_address")[0]
             return Response({"data": data}, status=status.HTTP_200_OK)

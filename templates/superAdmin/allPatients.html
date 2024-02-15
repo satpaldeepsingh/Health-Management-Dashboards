@@ -47,11 +47,11 @@
 												</div>
 											</div>
 										</th>
-										<th>Patient ID</th>
-										<th>Patient Name</th>
-										<th>Patient Contact</th>
-										<th>Patient Email</th>
-										<th>Disease</th>
+										<th>ID</th>
+										<th>Name</th>
+										<th>Contact</th>
+										<th>Email</th>
+										<!-- <th>Disease</th> -->
 										<th>Action</th>
 									</tr>
 								</thead>
@@ -70,17 +70,8 @@
 										<td>{{data.name}}</td>
 										<td>{{data.phone_number}}</td>
 										<td>{{data.email}}</td>
-										<td>Fever</td>
-										<!-- <td>
-											<span class="text-nowrap">
-												<svg class="me-2" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<circle cx="4.5" cy="4.5" r="4.5" fill="#FFB800"/>
-												</svg>
-												<span class="text-warning">Pending</span>
-											</span>
-										</td> -->
-										<!-- <td>AB-002</td> -->
-										<td class="text-end">
+										<!-- <td>Fever</td> -->
+										<td>
 											<span class="me-3">
 												<a href="javascript:void(0);" class="edit-appointment">
 													<i class="fa fa-eye">
@@ -91,6 +82,7 @@
 												<i class="fa fa-trash fs-18 text-danger" aria-hidden="true"></i>
 											</span>	
 										</td>
+										
 									</tr>
 									{% endfor %}
 								</tbody>

@@ -49,7 +49,8 @@
 								<th>Contact</th>
 								<th>Email</th>
 								<th>Address</th>
-								<th>Status</th>
+								<!-- <th>Status</th> -->
+								<th>Actions</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -73,25 +74,27 @@
 								<td><span class="font-w500">{{data.phone_number}}</span></td>
 								<td><span class="font-w500">{{data.email}}</span></td>
 								<td>{{data.store_address}}</td>
-								<td>
+								<!-- <td>
 									<div class="d-flex align-items-center">
 										{% if data.availability_status == False %}
 										<span class="text-danger font-w600">Offline</span>
 										{% else %}
 										<span class="text-success font-w600">Online</span>
 										{% endif %}
-										<div class="dropdown ms-auto c-pointer text-end">
-											<div class="btn-link" data-bs-toggle="dropdown" >
-												<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<path d="M12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-													<path d="M12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-													<path d="M12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-												</svg>
-											</div>
-											<div class="dropdown-menu dropdown-menu-right">
-												<a class="dropdown-item edit-chemist" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal" data-chemist-id={{data.id}} style="color: blue;">Edit</a>
-												<a class="dropdown-item" href="javascript:void(0);" style="color: red;">Disable</a>
-											</div>
+									</div>
+								</td> -->
+								<td>
+									<div class="dropdown ms-auto c-pointer text-end">
+										<div class="btn-link" data-bs-toggle="dropdown" >
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+												<path d="M12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+												<path d="M12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4Z" stroke="#3E4954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+											</svg>
+										</div>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item edit-chemist" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal" data-chemist-id={{data.id}} style="color: blue;">Edit</a>
+											<a class="dropdown-item" href="javascript:void(0);" style="color: red;">Disable</a>
 										</div>
 									</div>
 								</td>
@@ -172,7 +175,7 @@
 						document.getElementById('name').value = wholeData.user_id_id__name;
 						document.getElementById('email').value = wholeData.user_id_id__email;
 						document.getElementById('phone_number').value = wholeData.user_id_id__phone_number;
-						document.getElementById('address').value = wholeData.user_id_id__address;
+						document.getElementById('address').value = wholeData.store_address;
 				})
 				.catch((err)=>{
 					console.error(err)

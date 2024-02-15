@@ -39,18 +39,6 @@
                 </ul>
             </li>
 
-            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
-                <i class="fa fa-microscope"></i>
-                <span class="nav-text">Labs</span>
-                </a>
-                <ul aria-expanded="false">
-                    <li><a href="{% url 'eres:labs' %}">Labs</a></li>
-                    <li><a href="{% url 'eres:add-lab' %}">Add Lab</a></li>
-                </ul>
-            </li>
-
-
-
 
             <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
                 <i class="fa fa-user-md"></i>
@@ -62,6 +50,14 @@
                 </ul>
             </li>
 
+            <li><a href="{% url 'eres:patients' %}">
+                    <i class="fas fa-procedures"></i>
+                    <span class="nav-text">Patients</span>
+                </a>
+            </li>   
+
+
+
             <li><a href="{% url 'eres:appointments' %}">
                     <i class="fa fa-calendar-check"></i>
                     <span class="nav-text">Appointments</span>
@@ -69,13 +65,15 @@
             </li>     
 
 
-
-            <li><a href="{% url 'eres:patients' %}">
-                    <i class="fas fa-procedures"></i>
-                    <span class="nav-text">Patients</span>
+            <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                <i class="fa fa-microscope"></i>
+                <span class="nav-text">Labs</span>
                 </a>
-            </li>   
-
+                <ul aria-expanded="false">
+                    <li><a href="{% url 'eres:labs' %}">Labs</a></li>
+                    <li><a href="{% url 'eres:add-lab' %}">Add Lab</a></li>
+                </ul>
+            </li>
 
             <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
                 <i class="fa fa-flask"></i>
@@ -106,16 +104,8 @@
                     <li><a href="{% url 'eres:add-banner' %}">Add Banner</a></li>
                 </ul>
             </li>
-            
+
         </ul>
-    
-        <!-- <div class="plus-box">
-            <p class="fs-16 font-w500 mb-1">Check your job schedule</p>
-            <a class="text-white fs-26" href="javascript:;"><i class="las la-long-arrow-alt-right"></i></a>
-        </div> -->
-        <!-- <div class="copyright">
-            <p class="fs-14 font-w200"><strong class="font-w400">Eres Hospital Admin Dashboard</strong> © 2023 All Rights Reserved</p>
-            <p class="fs-12">Made with <span class="heart"></span> by DexignZone</p>
-        </div> -->
+
     </div>
 </div>

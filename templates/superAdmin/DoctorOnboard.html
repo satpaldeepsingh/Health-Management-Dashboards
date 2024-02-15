@@ -65,9 +65,9 @@
 
 
                         <div class="col-xl-6">
-                              <div class="form-group">
-                                    <label class="col-form-label">Years of Experience:</label>
-                                          <input type="text" class="form-control" id="years_of_experience" placeholder="Years of Experience">
+                              <div class="form-group" id="picker">
+                                    <label class="col-form-label">Practice Start Time:</label>
+                                          <input type="text" class="form-control" id="years_of_experience" placeholder="Practice Start Time">
                               </div>
                         </div>
                         <div class="col-xl-6">
@@ -217,6 +217,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
+
+      $(document).ready(function () {
+            $('#years_of_experience').datepicker({
+                  format: 'yyyy-mm-dd', 
+                  autoclose: true,
+                  endDate: new Date()
+            });
+      });
 
       let clickCount = 0;
       

@@ -260,10 +260,11 @@ def AppointMentDetails(request, pk):
 def Chemist_labs(request):
       responseArray = []
       chemists = Chemists.objects.filter().values()
+      print(chemists)
       for data in chemists:
             user = User.objects.filter(id=data['user_id_id']).values()[0]
             data['phone_number'] = user['phone_number']
-            data['image'] = imageUrl + user['image']
+            data['store_logo'] = imageUrl + data['store_logo']
             data['email'] = user['email']
             responseArray.append(data)
       return render(request, "superAdmin/ChemistList.html", {"responseArray":responseArray})

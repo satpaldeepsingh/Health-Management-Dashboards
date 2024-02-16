@@ -73,6 +73,8 @@ def approve_doctor_list(request):
 
 def disapprove_doctor_list(request):
       doctors = Doctors.objects.filter().values()
+      for i in doctors:
+            print(i, "----")
       responseArray = []
       for data in doctors:
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
@@ -90,7 +92,6 @@ def disapprove_doctor_list(request):
                         data['speciality_name'] = speciality_name['name']
                         
                         responseArray.append(data)
-
       return render(request,'superAdmin/DisApprovedoctorList.html',{"responseArray":responseArray})
 
 
@@ -424,7 +425,6 @@ def app_calender(request):
 
 
 '''HOSPITAL-DASHBOARD VIEWS'''
-
 
 def HospitalDashboard(request):
       return render(request,'Hospital-Dashboard/index.html')

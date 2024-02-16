@@ -105,7 +105,7 @@ class Doctors(CommonFields):
     about = models.CharField(max_length=255,null=True, blank=True)
     speciality_id = models.ForeignKey(Specialities, on_delete = models.CASCADE)
     address = models.CharField(max_length=255,null=True, blank=True)
-    years_of_experience = models.IntegerField(null=True, blank=True)
+    years_of_experience = models.DateField(null=True, blank=True)
     education = models.CharField(max_length=255,null=True, blank=True)
     fees = models.CharField(max_length=255,null=True, blank=True)
     availability_date_time = models.JSONField(max_length=255,null=True, blank=True)
@@ -118,6 +118,7 @@ class Doctors(CommonFields):
     video_call_fees = models.IntegerField(null=True, blank=True)
     invisit_fees = models.IntegerField(null=True, blank=True)
     admin_fees_percentage = models.IntegerField(null=True, blank=True)
+    delete = models.BooleanField(default=False, null=True, blank=True)
 
 class Doctor_experience(CommonFields):
     institute_name = models.CharField(max_length=255,null=True, blank=True)

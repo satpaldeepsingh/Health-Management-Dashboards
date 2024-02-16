@@ -207,13 +207,11 @@
 <!-- Delete Doctor API  -->
 <script>
 	async function delete_doctor(id){
-		const token = `Bearer {{settings.ACCESS_TOKEN}}`
-		console.log(token, "==========")
 		const url = '{{ settings.BASE_URL }}'+'doctor/'+id
-		const response = await axios.delete(url,{},{
+		const response = await axios.delete(url,{
 			headers: {
                     Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
-                    },		
+                    },	
 		})
 		console.log("🚀 ~ approve_doctor ~ response:", headers)
 

@@ -93,6 +93,7 @@ class Hospital(CommonFields):
     verification_status = models.BooleanField(default=False)
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
     agent_id = models.ForeignKey(User, on_delete = models.CASCADE, related_name="hospital_agent_id")
+    delete = models.BooleanField(default=False, null=True, blank=True)
 
 class Hospital_rating(CommonFields):
     hospital = models.ForeignKey(Hospital, on_delete = models.CASCADE)

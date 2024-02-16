@@ -143,6 +143,15 @@
 </div>
 {% endblock %}
 {% block additional_js %}
+
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+
 <script>
 	(function($) {
 		
@@ -163,7 +172,7 @@
 </script>
 
 
-<!-- Delete Doctor API  -->
+<!-- Delete Hospital API  -->
 <script>
 	async function delete_hospital(id){
 		const url = '{{ settings.BASE_URL }}'+'hospital/'+id

@@ -11,7 +11,7 @@
       <div class="page-titles">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:void(0)">Hospital</a></li>
-                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Doctor</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Agent</a></li>
             </ol>
         </div>
             
@@ -47,7 +47,6 @@
                                           <input type="text" class="form-control" id="country_code" placeholder="Country Code">
                               </div>
                         </div>
-
 
                         <div class="col-xl-6">
                               <div class="form-group">
@@ -149,6 +148,7 @@
           const name = document.getElementById("name").value;
           const email = document.getElementById("email").value;
           const image = document.getElementById("image").files[0];
+          const country_code = document.getElementById("country_code").value;
           const address = document.getElementById("address").value;
           const password = document.getElementById("dz-password").value;
           const dob = document.getElementById("dob").value;
@@ -158,6 +158,7 @@
           form_data.append("email", email);
           form_data.append("image", image);
           form_data.append("address", address);
+          form_data.append("country_code", country_code);
           form_data.append("phone_number", phone_number);
           form_data.append("password", password);
           form_data.append("dob", dob);
@@ -166,9 +167,9 @@
       });
       
       const APIResponse = async (object) => {
-
+            console.log(object)
             try {
-                  const result = await axios.post(`{{ settings.BASE_URL }}create-doctor`, object, {
+                  const result = await axios.post(`{{ settings.BASE_URL }}create-agent`, object, {
                         headers: {
                               Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,
                         },

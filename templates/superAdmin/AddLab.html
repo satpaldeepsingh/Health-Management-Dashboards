@@ -31,6 +31,27 @@
 							</div>
 						</div>
 
+                        <div class="col-xl-6">
+							<div class="form-group">
+								  <label class="col-form-label">Email:</label>
+										<input type="text" class="form-control" id="email" placeholder="Email">
+							</div>
+					  	</div>
+
+						  <div class="col-xl-6">
+							<div class="form-group">
+								  <label class="col-form-label">Country Code:</label>
+										<input type="text" class="form-control" id="country_code" placeholder="Country Code">
+							</div>
+						</div>
+
+						<div class="col-xl-6">
+								<div class="form-group">
+									<label class="col-form-label">Mobile Number:</label>
+											<input type="number" class="form-control" id="phone_number" placeholder="Mobile Number">
+								</div>
+						</div>
+
 						<div class="col-xl-6">
 							<div class="form-group">
 								<label class="col-form-label">Image</label>
@@ -38,8 +59,25 @@
 							</div>
 						</div>
 		
+						<div class="col-xl-6">
+							<div class="form-group position-relative">
+								  <label  class="col-form-label">Password :</label>
+								  <input class="form-control" id="dz-password" type="password"></input>
+								  <span class="show-pass eye mt-4">
+										<i class="fa fa-eye-slash"></i>
+										<i class="fa fa-eye"></i>
+								  </span>
+							</div>
+					  	</div>
 
-                                    <div class="col-xl-6">
+						  <div class="col-xl-12">
+							<div class="form-group">
+								  <label  class="col-form-label">Address :</label>
+								  <textarea class="form-control" id="address" rows="3"></textarea>
+							</div>
+					  	</div>
+
+						<div class="col-xl-6">
 							<div class="form-group">
 								<label class="col-form-label">Admin Precentage %</label>
 									<input type="number" class="form-control" id="admin_precentage" placeholder="Admin Precentage %">
@@ -109,6 +147,10 @@
 	})(jQuery);
 </script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
@@ -116,10 +158,21 @@
 		const Lab_name = document.getElementById('name').value;
 		const Lab_image = document.getElementById('image').files[0]; 
 		const admin_precentage = document.getElementById('admin_precentage').value;
+		const phone_number = document.getElementById("phone_number").value;
+		const email = document.getElementById("email").value;
+		const country_code = document.getElementById("country_code").value;
+		const address = document.getElementById("address").value;
+		const password = document.getElementById("dz-password").value;
+
 		const formData = new FormData();
 		formData.append('name', Lab_name);
 		formData.append('image', Lab_image);
 		formData.append('admin_fees_percentage', admin_precentage);
+		formData.append("email", email);
+		formData.append("address", address);
+		formData.append("country_code", country_code);
+		formData.append("phone_number", phone_number);
+		formData.append("password", password);
 		createSpeciality(formData);
 	}
 	const createSpeciality = async(Object) =>{

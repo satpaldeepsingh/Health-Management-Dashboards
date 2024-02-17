@@ -35,7 +35,8 @@ class User(AbstractBaseUser,PermissionsMixin,CommonFields):
     is_superuser = models.BooleanField(default=False, null=True, blank=True)
     is_staff 	= models.BooleanField(default=False)
     is_active 	= models.BooleanField(default=True)
-    
+    delete = models.BooleanField(default=False, null=True, blank=True)
+
     USERNAME_FIELD ='id'
     objects = CustomUserManager()
 
@@ -93,7 +94,6 @@ class Hospital(CommonFields):
     verification_status = models.BooleanField(default=False)
     user_id = models.ForeignKey(User, on_delete = models.CASCADE)
     agent_id = models.ForeignKey(User, on_delete = models.CASCADE, related_name="hospital_agent_id")
-    delete = models.BooleanField(default=False, null=True, blank=True)
 
 class Hospital_rating(CommonFields):
     hospital = models.ForeignKey(Hospital, on_delete = models.CASCADE)
@@ -119,7 +119,6 @@ class Doctors(CommonFields):
     video_call_fees = models.IntegerField(null=True, blank=True)
     invisit_fees = models.IntegerField(null=True, blank=True)
     admin_fees_percentage = models.IntegerField(null=True, blank=True)
-    delete = models.BooleanField(default=False, null=True, blank=True)
 
 class Doctor_experience(CommonFields):
     institute_name = models.CharField(max_length=255,null=True, blank=True)
@@ -221,7 +220,7 @@ class Lab_centers(CommonFields):
     name = models.CharField(max_length=255,null=True, blank=True)
     image = models.ImageField(upload_to='lab_center/',max_length=255,null=True, blank=True)
     admin_fees_percentage = models.IntegerField(null=True, blank=True)
-
+    user_id = models.ForeignKey(User, on_delete = models.CASCADE)
 
 class Lab_center_rating(CommonFields):
     lab_center = models.ForeignKey(Lab_centers, on_delete = models.CASCADE)

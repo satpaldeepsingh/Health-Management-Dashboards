@@ -53,9 +53,9 @@ def approve_doctor_list(request):
       doctors = Doctors.objects.filter().values()
       responseArray = []
       for data in doctors:
+            data.update(delete=False)
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
                   if Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
-                        print()
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
                         keyAyyay = ['name', 'number', 'email']
                         valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
@@ -66,6 +66,9 @@ def approve_doctor_list(request):
                               count +=1
                         speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
                         data['speciality_name'] = speciality_name['name']
+                        if User.objects.filter(id=data['user_id_id']).exists():
+                              user = User.objects.filter(id=data['user_id_id']).values('delete')
+                              data['delete'] = user[0]['delete']
                         responseArray.append(data)
       return render(request,'superAdmin/ApprovedoctorList.html',{"responseArray":responseArray})
 
@@ -75,6 +78,7 @@ def disapprove_doctor_list(request):
       doctors = Doctors.objects.filter().values()
       responseArray = []
       for data in doctors:
+            data.update(delete=False)
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
                   if not Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
@@ -88,7 +92,9 @@ def disapprove_doctor_list(request):
                               count +=1
                         speciality_name = Specialities.objects.filter(id=data['speciality_id_id']).values()[0]
                         data['speciality_name'] = speciality_name['name']
-                        
+                        if User.objects.filter(id=data['user_id_id']).exists():
+                              user = User.objects.filter(id=data['user_id_id']).values('delete')
+                              data['delete'] = user[0]['delete']
                         responseArray.append(data)
       return render(request,'superAdmin/DisApprovedoctorList.html',{"responseArray":responseArray})
 
@@ -98,8 +104,12 @@ def approve_hospital_list(request):
       responseArray = []
       hospitals = Hospital.objects.filter().values()
       for data in hospitals:
+            data.update(delete=False)
             if data['verification_status']:
                   data['image'] = imageUrl + data['image']
+                  if User.objects.filter(id=data['user_id_id']).exists():
+                        user = User.objects.filter(id=data['user_id_id']).values('delete')
+                        data['delete'] = user[0]['delete']
                   responseArray.append(data)
       return render(request,'superAdmin/ApproveHospitalList.html',{"responseArray":responseArray})
 
@@ -109,10 +119,13 @@ def disapprove_hospital_list(request):
       responseArray = []
       hospitals = Hospital.objects.filter(verification_status = False).values()
       for data in hospitals:
+            data.update(delete=False)
             if not data['verification_status']:
                   data['image'] = imageUrl + data['image']
+                  if User.objects.filter(id=data['user_id_id']).exists():
+                        user = User.objects.filter(id=data['user_id_id']).values('delete')
+                        data['delete'] = user[0]['delete']
                   responseArray.append(data)
-      print(responseArray)
       return render(request,'superAdmin/DisApproveHospitalList.html',{"responseArray":responseArray})
 
 
@@ -192,11 +205,12 @@ def Admin_AddLab(request):
 
 def LabList(request):
       responseArray = []
-      labs = Lab_centers.objects.filter().values()
+      labs = Lab_centers.objects.all().values()
       for data in labs:
-            data['image'] = imageUrl + data['image']
+            data.update(lab_image = imageUrl + data['image'])
+            user = User.objects.filter(id=data['user_id_id']).values()
+            data.update(user[0])
             responseArray.append(data)
-      print(labs)
       return render(request, "superAdmin/LabList.html", {'responseArray' : responseArray})
 
 def Admin_CategoryLabtest(request):
@@ -260,12 +274,15 @@ def AppointMentDetails(request, pk):
 def Chemist_labs(request):
       responseArray = []
       chemists = Chemists.objects.filter().values()
-      print(chemists)
       for data in chemists:
+            data.update(delete=False)
             user = User.objects.filter(id=data['user_id_id']).values()[0]
             data['phone_number'] = user['phone_number']
             data['store_logo'] = imageUrl + data['store_logo']
             data['email'] = user['email']
+            if User.objects.filter(id=data['user_id_id']).exists():
+                  user = User.objects.filter(id=data['user_id_id']).values('delete')
+                  data['delete'] = user[0]['delete']
             responseArray.append(data)
       return render(request, "superAdmin/ChemistList.html", {"responseArray":responseArray})
 
@@ -276,7 +293,6 @@ def AddChemist(request):
 
 def AllPatients(request):
       patients = User.objects.filter(role_id_id__role_name="patient").values()
-
       return render(request, "superAdmin/allPatients.html", {"responseArray":patients})
 
 

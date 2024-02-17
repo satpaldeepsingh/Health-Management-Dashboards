@@ -47,6 +47,7 @@
 								<th>Name</th>
 								<th>Address</th>
 								<th>Established</th>
+								<th>Active</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -68,6 +69,13 @@
 								<td>{{data.name}}</td>
 								<td>{{data.address}}</td>
 								<td>{{data.established}}</td>
+								<td>
+									{% if data.delete == False %}
+										<span class="text-success font-w600">Yes</span>
+									{% else %}
+										<span class="text-danger font-w600">No</span>
+									{% endif %}
+								</td>
 								<!-- <td>
 									<a href="javascript:void(0);" class="btn btn-primary light btn-rounded btn-sm text-nowrap" >5 Appointment</a>
 								</td> -->
@@ -203,7 +211,7 @@
 <!-- Delete Hospital API  -->
 <script>
 	async function delete_hospital(id){
-		const url = '{{ settings.BASE_URL }}'+'hospital/'+id
+		const url = '{{ settings.BASE_URL }}'+'delete-hospital/'+id
 		const response = await axios.delete(url,{
 			headers: {
                     Authorization: `Bearer {{settings.ACCESS_TOKEN}}`,

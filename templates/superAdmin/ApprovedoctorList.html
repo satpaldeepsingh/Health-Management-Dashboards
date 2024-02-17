@@ -49,6 +49,7 @@
 								<th>Speciality</th>
 								<!-- <th>Schedule</th> -->
 								<th>Contact</th>
+								<th>Active</th>
 								<th>Status</th>
 							</tr>
 						</thead>
@@ -75,6 +76,13 @@
 									<a href="javascript:void(0);" class="btn btn-primary light btn-rounded btn-sm text-nowrap" ></a>
 								</td> -->
 								<td><span class="font-w500">{{data.number}}</span></td>
+								<td>
+									{% if data.delete == False %}
+										<span class="text-danger font-w600">False</span>
+									{% else %}
+										<span class="text-success font-w600">True</span>
+									{% endif %}
+								</td>
 								<td>
 									<div class="d-flex align-items-center">
 										{% if data.availability_status == False %}

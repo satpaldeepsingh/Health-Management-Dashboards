@@ -72,7 +72,7 @@ def approve_doctor_list(request):
 
 
 def disapprove_doctor_list(request):
-      doctors = Doctors.objects.filter(delete=False).values()
+      doctors = Doctors.objects.filter().values()
       responseArray = []
       for data in doctors:
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
@@ -107,11 +107,12 @@ def approve_hospital_list(request):
 
 def disapprove_hospital_list(request):
       responseArray = []
-      hospitals = Hospital.objects.filter(delete=False).values()
+      hospitals = Hospital.objects.filter(verification_status = False).values()
       for data in hospitals:
             if not data['verification_status']:
                   data['image'] = imageUrl + data['image']
                   responseArray.append(data)
+      print(responseArray)
       return render(request,'superAdmin/DisApproveHospitalList.html',{"responseArray":responseArray})
 
 

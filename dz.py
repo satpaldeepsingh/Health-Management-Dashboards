@@ -5,10 +5,10 @@ dz_array = {
         "public":{
             "favicon":f"{folder_name}/images/favicon.png",
             "description":"Our Django Admin Dashboard is built with a responsive design, ensuring seamless compatibility across different devices and screen sizes. The user-friendly interface makes navigation intuitive and straightforward for administrators.",
-            "og_title":"ERES - Django Hospital Admin Dashboard Bootstrap Template",
+            "og_title":"Health Management Dashboard",
             "og_description":"Our Django Admin Dashboard is built with a responsive design, ensuring seamless compatibility across different devices and screen sizes. The user-friendly interface makes navigation intuitive and straightforward for administrators.",
             "og_image":"https://eres.dexignzone.com/django/social-image.png",
-            "title":"ERES - Django Hospital Admin Dashboard Bootstrap Template",
+            "title":"Health Management Dashboard",
         },
         "global":{
             "css":[

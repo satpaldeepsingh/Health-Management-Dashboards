@@ -35,6 +35,52 @@
         input:required {
           border: 2px solid #f00;
         }
+        .dates {
+            width: 14%;
+            margin: 0px auto;
+            display: flex;
+            align-self: center;
+        }
+        .days {
+            border: 1px solid #ddd;
+            border-radius: 22px;
+            text-align: center;
+            margin: 2px 4px;
+            padding: 18px 10px;
+        } 
+        .dates.activated .days {
+            background-color: #eee;
+        }  
+        .calendar.row {
+            margin: 0px auto;
+            --bs-gutter-x: 11px;
+        }
+        .days p {
+            margin: 0px;
+        }
+        .days:hover {
+            background-color: #e0e0e0; /* Adjust the background color on hover as needed */
+        }
+        .rated.recent-patient.px-0 {
+            height: 290px;
+            position: relative;
+            max-height: 290px;
+            overflow-y: scroll;
+        }
+        .icons {
+            align-self: center;
+            justify-content: space-between;
+            height: 33px;
+        }
+        .trash-icon{
+            padding-right: 15px;
+            border-right: 1px solid;
+            padding-top: 10px;
+        }
+        .search-icon{
+            padding-left: 17px;
+            padding-top: 10px;
+        }
     </style>
 <body>
 
@@ -141,6 +187,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/antd@5.14.1/dist/antd.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/antd@5.14.1/dist/reset.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Bootstrap Datepicker CSS -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">

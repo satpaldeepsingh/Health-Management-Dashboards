@@ -35,53 +35,24 @@
 					<table id="example5" class="table shadow-hover doctor-list table-bordered mb-4 dataTablesCard fs-14">
 						<thead>
 							<tr>
-								<th>
-									<div class="checkbox align-self-center">
-										<div class="form-check custom-checkbox ">
-											<input type="checkbox" class="form-check-input" id="checkAll" required="">
-											<label class="form-check-label" for="checkAll"></label>
-										</div>
-									</div>
-								</th>
 								<th>ID</th>
-								<th>Joining Date</th>
 								<th>Name</th>
-								<th>Specialist</th>
-								<!-- <th>Schedule</th> -->
-								<th>Contact</th>
-								<th>Active</th>
+								<th>Hospital</th>
+								<th>Email</th>
+								<th>Speciality</th>
+								<th>Location</th>
 								<th>Status</th>
 							</tr>
 						</thead>
 						<tbody>
 							{% for data in responseArray %}
 							<tr>
-								<td>
-									<div class="d-flex align-items-center">
-										<div class="checkbox text-end align-self-center">
-											<div class="form-check custom-checkbox ">
-												<input type="checkbox" class="form-check-input" id="customCheckBox2" required="">
-												<label class="form-check-label" for="customCheckBox2"></label>
-											</div>
-										</div>
-										<img alt="" src={{data.image}} height="43" width="43" class="rounded-circle ms-4">
-									</div>
-								</td>
-								<td id="doctor_id">{{data.id}}</td>
-								<td>{{data.created_at}}</td>
-								<td>{{data.name}}</td>
+								<td><a class="dropdown-item" href="javascript:void(0);" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.id}}</a></td>
+								<td><a class="dropdown-item" href="javascript:void(0);" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.name}}</a></td>
+								<td><a class="dropdown-item" href="javascript:void(0);" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.hospital}}</a></td>
+								<td>{{data.email}}</td>
 								<td>{{data.speciality_name}}</td>
-								<!-- <td>
-									<a href="javascript:void(0);" class="btn btn-primary light btn-rounded btn-sm text-nowrap" ></a>
-								</td> -->
-								<td><span class="font-w500">{{data.number}}</span></td>
-								<td>
-									{% if data.delete == False %}
-										<span class="text-success font-w600">Yes</span>
-									{% else %}
-										<span class="text-danger font-w600">No</span>
-									{% endif %}
-								</td>
+								<td>{{data.location}}</td>
 								<td>
 									<div class="d-flex align-items-center">
 										{% if data.availability_status == False %}

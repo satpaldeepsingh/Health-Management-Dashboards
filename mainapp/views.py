@@ -57,8 +57,13 @@ def approve_doctor_list(request):
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
                   if Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
-                        keyAyyay = ['name', 'number', 'email']
-                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        if data['hospital_id_id']:
+                              hospitalInfo = Hospital.objects.filter(id=data['hospital_id_id']).values('name')[0]
+                              data['hospital'] = hospitalInfo['name']
+                        else:
+                              data['hospital'] = None
+                        keyAyyay = ['name', 'number', 'email', 'location']
+                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email'], otherInfo['address']]
                         data['image'] = imageUrl + data['image']
                         count = 0
                         for key in keyAyyay:
@@ -82,8 +87,13 @@ def disapprove_doctor_list(request):
             if Registration_requests.objects.filter(id=data['registration_requests_id_id']) is not None:
                   if not Registration_requests.objects.filter(id=data['registration_requests_id_id']).values()[0]['verification_status']:
                         otherInfo = User.objects.filter(id=data['user_id_id']).values()[0]
-                        keyAyyay = ['name', 'number', 'email']
-                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email']]
+                        if data['hospital_id_id']:
+                              hospitalInfo = Hospital.objects.filter(id=data['hospital_id_id']).values('name')[0]
+                              data['hospital'] = hospitalInfo['name']
+                        else:
+                              data['hospital'] = None
+                        keyAyyay = ['name', 'number', 'email', 'location']
+                        valArray = [otherInfo['name'], otherInfo['phone_number'], otherInfo['email'], otherInfo['address']]
                         data['image'] = imageUrl + data['image']
 
                         count = 0
@@ -312,6 +322,9 @@ def AddAgent(request):
       print("ok")
       return render(request, "superAdmin/AddAgent.html")
 
+
+def DoctorProfiles(request):
+      return render(request, "superAdmin/DoctorProfiles.html")
 
 
 ''' AGENT-DASHBOARD VIEWS'''

@@ -29,27 +29,71 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Search By Element Start-->
+
+		<div class="form-head d-flex mb-3 mb-md-4 align-items-start">
+			<div class="d-flex">
+				<span class="me-2 mt-3">Search</span>
+
+				<input type="text" class="form-control me-2" placeholder="Name">
+				<select type="text" class="form-control me-2" placeholder="Speciality">
+					<option value="" disabled selected hidden>Speciality</option>
+					<option value="Internists">Internists</option>
+					<option value="Dentist">Dentist</option>
+					<option value="Gastroenterologist">Gastroenterologist</option>
+					<option value="Dermatologist">Dermatologist</option>
+					<option value="Nephrologist">Nephrologist</option>
+					<option value="Neurologist">Neurologist</option>
+					<option value="Gynecologist">Gynecologist</option>
+					<option value="Ophthalmologist">Ophthalmologist</option>
+					<option value="Psychiatrist">Psychiatrist</option>
+					<option value="Orthologist">Orthologist</option>
+				</select>
+				<select type="text" class="form-control me-2" placeholder="Search here">
+					<option value="" disabled selected hidden>Location</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+				</select>
+
+				<input type="email" class="form-control me-2" placeholder="Email">
+				<input type="text" class="form-control me-2" placeholder="# Data ID">
+				<select type="text" class="form-control me-2" placeholder="Search here">
+					<option value="" disabled selected hidden>Hospital</option>
+					<option value="AM Hospital Mohali">AM Hospital Mohali</option>
+					<option value="Sohana Hospital">Sohana Hospital</option>
+					<option value="IVY Hospital Mohali">IVY Hospital Mohali</option>
+					<option value="Indus Hospital">Indus Hospital</option>
+					<option value="Fortis Healthcare">Fortis Healthcare</option>
+					<option value="Max Healthcare">Max Healthcare</option>
+					<option value="Shalby Multi-Specialty Hospital">Shalby Multi-Specialty Hospital</option>
+					<option value="Trehan Hospital">Trehan Hospital</option>
+					<option value="Amar Hospital">Amar Hospital</option>
+					<option value="Medpark Hospital">Medpark Hospital</option>
+					<option value="Cheema Medical Complex">Cheema Medical Complex</option>
+				</select>
+
+				<div class="icons d-flex">
+					<a style="cursor: pointer;"><i class="fa fa-trash-o trash-icon"></i></a>
+					<a style="cursor: pointer;"><i class="fa fa-search search-icon"></i></a>
+				</div>
+			</div>
+		</div>
+		<!-- Search By Element End-->
 		<div class="row">
 			<div class="col-xl-12">
 				<div class="table-responsive">
 					<table id="example5" class="table shadow-hover doctor-list table-bordered mb-4 dataTablesCard fs-14">
 						<thead>
 							<tr>
-								<th>
-									<div class="checkbox align-self-center">
-										<div class="form-check custom-checkbox ">
-											<input type="checkbox" class="form-check-input" id="checkAll" required="">
-											<label class="form-check-label" for="checkAll"></label>
-										</div>
-									</div>
-								</th>
 								<th>ID</th>
-								<th>Joining Date</th>
 								<th>Name</th>
+								<th>Hospital</th>
+								<th>Email</th>
 								<th>Speciality</th>
-								<!-- <th>Schedule</th> -->
-								<th>Contact</th>
-								<th>Active</th>
+								<th>Location</th>
 								<th>Status</th>
 							</tr>
 						</thead>
@@ -57,32 +101,13 @@
 							{% for data in responseArray %}
 
 							<tr>
-								<td>
-									<div class="d-flex align-items-center">
-										<div class="checkbox text-end align-self-center">
-											<div class="form-check custom-checkbox ">
-												<input type="checkbox" class="form-check-input" id="customCheckBox2" required="">
-												<label class="form-check-label" for="customCheckBox2"></label>
-											</div>
-										</div>
-										<img alt="" src={{data.image}} height="43" width="43" class="rounded-circle ms-4">
-									</div>
-								</td>
-								<td>{{data.id}}</td>
-								<td>{{data.created_at}}</td>
-								<td>{{data.name}}</td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.id}}</a></td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.name}}</a></td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.hospital}}</a></td>
+								<td>{{data.email}}</td>
 								<td>{{data.speciality_name}}</td>
-								<!-- <td>
-									<a href="javascript:void(0);" class="btn btn-primary light btn-rounded btn-sm text-nowrap" ></a>
-								</td> -->
-								<td><span class="font-w500">{{data.number}}</span></td>
-								<td>
-									{% if data.delete == False %}
-										<span class="text-success font-w600">Yes</span>
-									{% else %}
-										<span class="text-danger font-w600">No</span>
-									{% endif %}
-								</td>
+								<td>{{data.location}}</td>
+
 								<td>
 									<div class="d-flex align-items-center">
 										{% if data.availability_status == False %}
@@ -109,6 +134,7 @@
 										</div>
 									</div>
 								</td>
+
 							</tr>
 							{% endfor %}
 						</tbody>

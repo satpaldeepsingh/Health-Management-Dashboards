@@ -106,14 +106,14 @@ else:
     DATABASES = {
     'default': {
     'ENGINE': 'django.db.backends.mysql', 
-    'NAME': 'Health_Management',#"Test1"
+    'NAME': 'Test1',#""
     'USER': 'root',
-    'PASSWORD': '',#
+    'PASSWORD': '1234',#
     'HOST': 'localhost', # Or an IP Address that your DB is hosted on
     'PORT': '3306',
-    'OPTIONS': {
-                'read_default_file': '/opt/lampp/etc/my.cnf',
-            }
+    # 'OPTIONS': {
+    #             'read_default_file': '/opt/lampp/etc/my.cnf',
+    #         }
     }
 }
 ADMIN_LOGIN = 'admin/login/?next=/admin/'

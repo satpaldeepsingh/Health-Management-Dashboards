@@ -24,7 +24,7 @@
 						<div class="media-body align-items-center">
 							<div class="d-sm-flex d-block justify-content-between my-1 my-sm-0">
 								<img alt="image" class="rounded me-sm-3 me-0 mt-3" height="240" width="200" src="https://static.toiimg.com/imagenext/toiblogs/photo/blogs/wp-content/uploads/2023/05/Pic-2-2-150x150.png">
-								<ul class="timeline mt-4">
+								<ul class="timeline mt-4 me-4">
 										<li class="d-flex">
 											<h6 class="fs-14 text-black font-w600 me-3">Name</h6>
 											<p class="fs-14 text-black font-w200 mb-3">Cive Slauw</p>
@@ -42,7 +42,7 @@
 											<p class="fs-10 text-black font-w200 mb-3">Kashmir</p>
 										</li>
 								</ul>
-								<ul class="timeline mt-4">
+								<ul class="timeline mt-4 me-4">
 									<li class="d-flex">
 										<h6 class="fs-14 text-black font-w600 me-3">Hospital Name</h6>
 										<p class="fs-14 text-black font-w200 mb-3">Max</p>
@@ -64,7 +64,7 @@
 								<!-- Total Patient -->
 								<ul class="timeline  mt-4">
 									<li class="d-flex">
-										<div class="card me-4 gradient-bx text-white bg-danger" style="width: 18rem;">
+										<div class="card me-4 gradient-bx text-white bg-danger col-xl-6 col-xxl-3 col-sm-6" style="width: 18rem;">
 											<div class="card-body d-flex flex-wrap">
 												<h2 class="fs-20 font-w600 text-white">$56k</h2>
 												<svg class="me-3" width="28" height="19" viewBox="0 0 28 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,7 +81,7 @@
 											  	<p class="card-text me-auto fs-20">Total App</p>
 											</div>
 										</div>
-										<div class="card me-0 gradient-bx text-white bg-success" style="width: 18rem;">
+										<div class="card me-2 gradient-bx text-white bg-success col-xl-6 col-xxl-3 col-sm-6" style="width: 18rem;">
 											<div class="card-body d-flex flex-wrap">
 												<h2 class="fs-20 font-w600 text-white">$56k</h2>
 												<svg class="me-3" width="28" height="19" viewBox="0 0 28 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +101,7 @@
 									</li>
 									<!-- Appointment -->
 									<li class="d-flex">
-										<div class="card me-4 gradient-bx text-white bg-info" style="width: 18rem;">
+										<div class="card me-4 gradient-bx text-white bg-info col-xl-6 col-xxl-3 col-sm-6" style="width: 18rem;">
 											<div class="card-body d-flex flex-wrap">
 												<h2 class="fs-20 font-w600 text-white">$56k</h2>
 												<svg class="me-3" width="28" height="19" viewBox="0 0 28 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -117,7 +117,7 @@
 											  	<p class="card-text me-auto fs-20">Open App</p>
 											</div>
 										</div>
-										<div class="card me-0  gradient-bx text-white bg-secondary" style="width: 18rem;">
+										<div class="card me-2  gradient-bx text-white bg-secondary col-xl-6 col-xxl-3 col-sm-6" style="width: 18rem;">
 											<div class="card-body d-flex flex-wrap">
 												<h2 class="fs-20 font-w600 text-white">$56k</h2>
 												<svg class="me-3" width="28" height="19" viewBox="0 0 28 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -142,31 +142,31 @@
 					<div class="row">
 						<div class="col-lg-12 mb-3">
 							<ul class="nav nav-tabs" id="myTab" role="tablist">
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 								  <button class="nav-link active" id="general-profile" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab" aria-controls="info" aria-selected="true">General Info.</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 								  <button class="nav-link" id="appointments" data-bs-toggle="tab" data-bs-target="#appointment" type="button" role="tab" aria-controls="appointment" aria-selected="false">Appointments</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
-								  <button class="nav-link" id="schdules" data-bs-toggle="tab" data-bs-target="#schdule" type="button" role="tab" aria-controls="schdule" aria-selected="false">Schedule</button>
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
+								  <button class="nav-link" id="schdules" onclick="handleCalendar()" data-bs-toggle="tab" data-bs-target="#schdule" type="button" role="tab" aria-controls="schdule" aria-selected="false">Schedule</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="patients" data-bs-toggle="tab" data-bs-target="#patient" type="button" role="tab" aria-controls="patient" aria-selected="false">Patients</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="prescriptions" data-bs-toggle="tab" data-bs-target="#prescription" type="button" role="tab" aria-controls="prescription" aria-selected="false">Prescription</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="documents" data-bs-toggle="tab" data-bs-target="#document" type="button" role="tab" aria-controls="document" aria-selected="false">Documents</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="reviews_ratings" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">Reviews & Ratings</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="assignedChemists" data-bs-toggle="tab" data-bs-target="#chemists" type="button" role="tab" aria-controls="chemists" aria-selected="false">Assigned Chemists</button>
 								</li>
-								<li class="nav-item col-xl-1.6 me-3" role="presentation">
+								<li class="nav-item col-xl-1.6 col-xxl-1 me-auto ml-auto" role="presentation">
 									<button class="nav-link" id="assignedHospital" data-bs-toggle="tab" data-bs-target="#hospitals" type="button" role="tab" aria-controls="hospitals" aria-selected="false">Assigned Hospitals</button>
 								</li>
 							</ul>
@@ -178,7 +178,7 @@
 									<ul class="timeline mt-4">
 										<div class="d-block my-0 my-sm-3">
 											<div class="d-flex justify-content-between">
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 me-auto ml-auto mb-4">
 													<div class="media">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
 
@@ -193,7 +193,7 @@
 														</div>
 													</div>
 												</li>
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 me-auto ml-auto mb-4">
 													<div class="media">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
 															<svg width="22" height="22" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +206,7 @@
 														</div>
 													</div>
 												</li>
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 me-auto ml-auto mb-4">
 													<div class="media align-items-start">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
 															<svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -227,7 +227,7 @@
 															<p>Kashmir <strong class="text-black">India</strong></p>
 														</div>
 												</li>
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 me-auto ml-auto mb-4">
 													<div class="media">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
 															<svg width="22" height="22" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -242,9 +242,9 @@
 													</div>
 												</li>
 											</div>
-											<div class="d-flex justify-content-between" style="width: 37.5%;">
+											<div class="d-flex justify-content-between" style="width: 33.5%;">
 
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 mb-4">
 													<div class="media">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
 
@@ -260,7 +260,7 @@
 														</div>
 													</div>
 												</li>
-												<li class="d-flex mb-4">
+												<li class="d-flex col-xl-1.6 col-xxl-1 mb-4">
 
 													<div class="media">
 														<span class="p-3 border border-primary-light rounded-circle me-3">
@@ -485,101 +485,96 @@
 
 								<!-- SCHEDULE INFORMATION START -->
 								<div class="tab-pane fade" id="schdule" role="tabpanel" aria-labelledby="schdules">
-									<h3 class="fs-22 mb-4 mt-4 text-black">Schedule</h3>
+									<h3 class="fs-22 mb-4 mt-3 text-black">Schedule</h3>
+									<div class="row">
+										<div class="col-xl-6 col-xxl-6 mb-0 height500">
+											<div class="card">
+												<div id="calendar"></div>
+											</div>
+										</div>
 
-									<div id="DZ_W_Todo2" class="widget-media dz-scroll px-4 height370">
-										<ul class="timeline">
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/6.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/7.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/8.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/5.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/1.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/6.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-										</ul>
+										<div id="DZ_W_Todo2" class="height500 col-xl-6 col-xxl-6">
+											<div class="card  widget-media  px-4  dz-scroll ">
+												<table id="example5" class="table fs-14">
+													<thead>
+														<tr>
+															<th>Name</th>
+															<th>Appointment</th>
+															<th>Date</th>
+														</tr>
+													</thead>
+													<tbody>
+						
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+														<tr>
+															<td>Alex Yuh</td>
+															<td>Physical Therapy</td>
+															<td>Sat, 23/08/202008:00 - 09:30 AM</td>
+
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
 									</div>
 								</div>
 								<!-- SCHEDULE INFORMATION END -->
@@ -1285,6 +1280,16 @@
 {% endblock %}
 
 {% block additional_js %}
+<script>
+
+	const handleCalendar=()=>{
+		var calendarEl = document.getElementById('calendar');
+		var calendar = new FullCalendar.Calendar(calendarEl, {
+			initialView: 'dayGridMonth'
+		});
+        calendar.render();
+	}
+    </script>
 <script>
 	function assignedDoctor(){
 		var isLTR = $('html').attr('dir') === 'ltr';

@@ -22,13 +22,58 @@
 			<div class="me-auto d-lg-block">
 				<a href="{% url 'eres:add-chemist' %}" class="btn btn-primary btn-rounded">+ Add New</a>
 			</div>
-			<div class="input-group search-area ms-auto d-inline-flex me-2">
-				<input type="text" class="form-control" placeholder="Search here">
-				<div class="input-group-append">
-					<button type="button" class="input-group-text"><i class="flaticon-381-search-2"></i></button>
+		</div>
+		<!-- Search By Element Start-->
+		<div class="form-head d-flex mb-3 mb-md-4 align-items-start">
+			<div class="d-flex">
+				<span class="me-2 mt-3">Search</span>
+
+				<input type="text" class="form-control me-2" placeholder="Name">
+				<select type="text" class="form-control me-2" placeholder="Speciality">
+					<option value="" disabled selected hidden>Speciality</option>
+					<option value="Internists">Internists</option>
+					<option value="Dentist">Dentist</option>
+					<option value="Gastroenterologist">Gastroenterologist</option>
+					<option value="Dermatologist">Dermatologist</option>
+					<option value="Nephrologist">Nephrologist</option>
+					<option value="Neurologist">Neurologist</option>
+					<option value="Gynecologist">Gynecologist</option>
+					<option value="Ophthalmologist">Ophthalmologist</option>
+					<option value="Psychiatrist">Psychiatrist</option>
+					<option value="Orthologist">Orthologist</option>
+				</select>
+				<select type="text" class="form-control me-2" placeholder="Search here">
+					<option value="" disabled selected hidden>Location</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+					<option value="Sri-Nagar">Sri-Nagar</option>
+				</select>
+
+				<input type="email" class="form-control me-2" placeholder="Email">
+				<input type="text" class="form-control me-2" placeholder="# Data ID">
+				<select type="text" class="form-control me-2" placeholder="Search here">
+					<option value="" disabled selected hidden>Hospital</option>
+					<option value="AM Hospital Mohali">AM Hospital Mohali</option>
+					<option value="Sohana Hospital">Sohana Hospital</option>
+					<option value="IVY Hospital Mohali">IVY Hospital Mohali</option>
+					<option value="Indus Hospital">Indus Hospital</option>
+					<option value="Fortis Healthcare">Fortis Healthcare</option>
+					<option value="Max Healthcare">Max Healthcare</option>
+					<option value="Shalby Multi-Specialty Hospital">Shalby Multi-Specialty Hospital</option>
+					<option value="Trehan Hospital">Trehan Hospital</option>
+					<option value="Amar Hospital">Amar Hospital</option>
+					<option value="Medpark Hospital">Medpark Hospital</option>
+					<option value="Cheema Medical Complex">Cheema Medical Complex</option>
+				</select>
+
+				<div class="icons d-flex">
+					<a style="cursor: pointer;"><i class="fa fa-trash-o trash-icon"></i></a>
+					<a style="cursor: pointer;"><i class="fa fa-search search-icon"></i></a>
 				</div>
 			</div>
 		</div>
+		<!-- Search By Element End-->
 		<div class="row">
 			<div class="col-xl-12">
 				<div class="table-responsive">

@@ -46,7 +46,28 @@ def HandleLogin(request):
 
 
 def superAdminLogin(request):
-      return render(request,'superAdmin/index.html')
+      responseArray = []
+      res = dict()
+      doctors = Doctors.objects.filter().values("user_id_id__name", "address", "registration_requests_id__verification_status")
+      appointMents = Doctor_appointments.objects.filter().values("id", "user_id_id__name", "doctor_id_id__user_id_id__name")
+      patients = Doctor_appointments.objects.filter().values("user_id_id__name", "created_at", "appointment_summary", "appointment_date", "id", "user_id_id__address")
+
+      doctorsArray = []
+      for data in doctors:
+            if data['registration_requests_id__verification_status']:
+                  doctorsArray.append(data)
+      res['Doctors'] = doctorsArray
+      appointmentsArray = []
+      for data in appointMents:
+            appointmentsArray.append(data)
+      res['Appointments'] = appointmentsArray
+      patientsArray = []
+      for data in patients:
+            patientsArray.append(data)
+      res['Patients'] = patientsArray
+      print(res)
+      responseArray.append(res)
+      return render(request,'superAdmin/index.html', {"responseArray":responseArray})
 
 
 def approve_doctor_list(request):
@@ -277,7 +298,6 @@ def AppointMentDetails(request, pk):
       AllDetails['appointment_summary'] = PatientData['appointment_summary']
       AllDetails['booking_status'] = PatientData['booking_status']
       responseArray.append(AllDetails)
-      print(responseArray)
       return render(request, "superAdmin/AppointMents_details.html", {'responseArray' : responseArray})
 
 
@@ -298,7 +318,6 @@ def Chemist_labs(request):
 
 
 def AddChemist(request):
-      print("ok")
       return render(request, "superAdmin/AddChemist.html")
 
 def AllPatients(request):
@@ -319,12 +338,18 @@ def AgentsList(request):
 
 
 def AddAgent(request):
-      print("ok")
       return render(request, "superAdmin/AddAgent.html")
 
 
-def DoctorProfiles(request):
-      return render(request, "superAdmin/DoctorProfiles.html")
+def DoctorProfiles(request, pk):
+      responseArray = []
+      doctorInfo = Doctors.objects.filter(id=pk).values("speciality_id_id__name", "address", "user_id_id__name", "user_id_id__email", "user_id_id__phone_number", "hospital_id_id", "hospital_id_id__name", "hospital_id_id__address", "hospital_id_id__user_id_id__phone_number", "hospital_id_id__user_id_id__address", "hospital_id_id__user_id_id__email")[0]
+      responseArray.append(doctorInfo)
+      appointMents = Doctor_appointments.objects.filter(doctor_id=pk).values("user_id_id__name", "created_at", "appointment_summary")
+      doctorInfo['Appointments'] = []
+      for appoint in appointMents:
+            doctorInfo['Appointments'] = [appoint]
+      return render(request, "superAdmin/DoctorProfiles.html", {"responseArray": responseArray})
 
 
 ''' AGENT-DASHBOARD VIEWS'''

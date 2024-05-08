@@ -15,7 +15,7 @@
 		</div>
 
 		<!-- Banners -------------------->
-
+		{% for dataKeys in responseArray %}
 		<div class="row">	
 			<!-- Total Patient -->
 			<div class="col-xl-3 col-xxl-3 col-sm-6">
@@ -216,6 +216,7 @@
 							</div>
 						</div>
 					</div>
+
 					<!-- Top Rated Doctors -->
 					<div class="col-xl-6 col-xxl-6 col-lg-6 mw-60">
 						<div class="card">	
@@ -235,76 +236,22 @@
 											</tr>
 										</thead>
 										<tbody>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-											<tr>
-												<td>Azir Martin</td>
-												<td>New Zeland</td>
-												<td>102</td>
-												<td>2001</td>
-											</tr>
-										</tbody>
+											{% for data, values in dataKeys.items %}
 
-									</table>
-								</div>
+												{% if data == "Doctors" %}
+													{% for val in values %}
+															<tr>
+																<td>{{val.user_id_id__name}}</td>
+																<td>{{val.address}}</td>
+																<td>1010</td>
+																<td>1010</td>
+															</tr>
+													{% endfor %}
+												{% endif %}
+											{% endfor %}
+										</tbody>
+														</table>
+								</div>	
 							</div>
 						</div>
 					</div>
@@ -327,71 +274,21 @@
 										</tr>
 									</thead>
 									<tbody>
-		
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
-										<tr>
-											<td>#12</td>
-											<td>Alex Yuh</td>
-											<td>Appointment</td>
-											<td>2001</td>
-											<td>12.12.2024</td>
-											<td>US</td>
-										</tr>
+										{% for data, values in dataKeys.items %}
+										
+											{% if data == "Patients" %}
+												{% for val in values %}
+													<tr>
+														<td>#{{val.id}}</td>
+														<td>{{val.user_id_id__name}}</td>
+														<td>{{val.appointment_summary}}</td>
+														<td>2001</td>
+														<td>{{val.appointment_date}}</td>
+														<td>{{val.user_id_id__address}}</td>
+													</tr>
+												{% endfor %}
+											{% endif %}
+										{% endfor %}
 									</tbody>
 								</table>
 							</div>
@@ -509,6 +406,9 @@
 					</div>
 				</div>
 			</div>
+
+			{% endfor %}
+
 		</div>
 
 

@@ -47,7 +47,7 @@ urlpatterns = [
     path('super-admin/patients/',views.AllPatients,name="patients"),
     path('super-admin/agents/',views.AgentsList,name="agents"),
     path('super-admin/add-agent/',views.AddAgent,name="add-agent"),
-    path('super-admin/doctor-profile/',views.DoctorProfiles,name="doctor-profile"),
+    path('super-admin/doctor-profile/<int:pk>',views.DoctorProfiles,name="doctor-profile"),
 
 
 

@@ -16,7 +16,8 @@
 				<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
 				<li class="breadcrumb-item  active"><a href="javascript:void(0)">Doctor Details</a></li>
 			</ol>
-
+		
+		{% for data in responseArray %}
 		<div class="col-xl-12 col-xxl-12 col-lg-12">
 			<div class="card">
 				<div class="card-body">
@@ -27,37 +28,37 @@
 								<ul class="timeline mt-4 me-4">
 										<li class="d-flex">
 											<h6 class="fs-14 text-black font-w600 me-3">Name</h6>
-											<p class="fs-14 text-black font-w200 mb-3">Cive Slauw</p>
+											<p class="fs-14 text-black font-w200 mb-3">{{data.user_id_id__name}}</p>
 										</li>
 										<li class="d-flex">
 											<h6 class="fs-14 text-black font-w600 me-3">Email</h6>
-											<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">civeslauw001@gmail.com</p>
+											<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">{{data.user_id_id__email}}</p>
 										</li>
 										<li class="d-flex">
 											<h6 class="fs-14 text-black font-w600 me-3">Contact</h6>
-											<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">+91 554124524</p>
+											<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">{{data.user_id_id__phone_number}}</p>
 										</li>
 										<li class="d-flex">
 											<h6 class="fs-14 text-black font-w600 me-3">Location</h6>
-											<p class="fs-10 text-black font-w200 mb-3">Kashmir</p>
+											<p class="fs-10 text-black font-w200 mb-3">{{data.address}}</p>
 										</li>
 								</ul>
 								<ul class="timeline mt-4 me-4">
 									<li class="d-flex">
 										<h6 class="fs-14 text-black font-w600 me-3">Hospital Name</h6>
-										<p class="fs-14 text-black font-w200 mb-3">Max</p>
+										<p class="fs-14 text-black font-w200 mb-3">{{data.hospital_id_id__name}}</p>
 									</li>
 									<li class="d-flex">
 										<h6 class="fs-14 text-black font-w600 me-3">Email</h6>
-										<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">max0101101@gmail.com</p>
+										<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">{{data.hospital_id_id__user_id_id__email}}</p>
 									</li>
 									<li class="d-flex">
 										<h6 class="fs-14 text-black font-w600 me-3">Contact</h6>
-										<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">+91 554100101</p>
+										<p class="fs-10 text-black font-w200 mb-3" style="color: blue !important;">{{data.hospital_id_id__user_id_id__phone_number}}</p>
 									</li>
 									<li class="d-flex">
 										<h6 class="fs-14 text-black font-w600 me-3">Location</h6>
-										<p class="fs-10 text-black font-w200 mb-3">Kashmir</p>
+										<p class="fs-10 text-black font-w200 mb-3">{{data.hospital_id_id__address}}</p>
 									</li>
 								</ul>
 
@@ -189,7 +190,7 @@
 														<div class="media-body">
 
 															<span class="d-block text-dark  font-w600 mb-1">Name</span>
-															<p class="mb-0 font-w600">Cive Slauw</p>
+															<p class="mb-0 font-w600">{{data.user_id_id__name}}</p>
 														</div>
 													</div>
 												</li>
@@ -202,7 +203,7 @@
 														</span>
 														<div class="media-body">
 															<span class="d-block text-dark  font-w600 mb-1">Phone</span>
-															<p class="mb-0 font-w600">+91 554124524</p>
+															<p class="mb-0 font-w600">{{data.user_id_id__phone_number}}</p>
 														</div>
 													</div>
 												</li>
@@ -224,7 +225,7 @@
 														<div class="media-body">
 															<span class="d-block text-black font-w600 mb-1">Location</span>
 															
-															<p>Kashmir <strong class="text-black">India</strong></p>
+															<p class="mb-0 font-w600">{{data.address}}</p>
 														</div>
 												</li>
 												<li class="d-flex col-xl-1.6 col-xxl-1 me-auto ml-auto mb-4">
@@ -237,7 +238,7 @@
 														</span>
 														<div class="media-body">
 															<span class="d-block text-black font-w600 mb-1">Email</span>
-															<p class="mb-0 font-w600">civeslauw001@gmail.com</p>
+															<p class="mb-0 font-w600">{{data.user_id_id__email}}</p>
 														</div>
 													</div>
 												</li>
@@ -256,7 +257,7 @@
 														<div class="media-body">
 
 															<span class="d-block text-dark  font-w600 mb-1">Hospital</span>
-															<p class="mb-0 font-w600">Max</p>
+															<p class="mb-0 font-w600">{{data.hospital_id_id__name}}</p>
 														</div>
 													</div>
 												</li>
@@ -273,7 +274,7 @@
 														<div class="media-body">
 
 															<span class="d-block text-dark  font-w600 mb-1">Speciality</span>
-															<p class="mb-0 font-w600">Cardiologist</p>
+															<p class="mb-0 font-w600">{{data.speciality_id_id__name}}</p>
 														</div>
 													</div>
 												</li>
@@ -381,107 +382,6 @@
 									</div>
 								</div>
 								<!-- GENERAL PROFILE INFORMATION END -->
-
-								<!-- APPPOINTMENTS INFORMATION START -->
-
-								<div class="tab-pane fade" id="appointment" role="tabpanel" aria-labelledby="appointments">
-									<h3 class="fs-22 mb-4 mt-4 text-black">Appointments</h3>
-									<div id="DZ_W_Todo2" class="widget-media dz-scroll px-4 height370">
-										<ul class="timeline">
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/6.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/7.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/8.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/5.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/1.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-											<li>
-												<div class="timeline-panel bgl-dark flex-wrap border-0 p-3 rounded">
-													<div class="media bg-transparent me-2">
-														<img class="rounded-circle" alt="image" width="48" src="{% static 'eres/images/widget/6.jpg' %}">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-1 fs-18">Cive Slauw</h5>
-														<span>Physical Therapy</span>
-													</div>
-													<ul class="mt-3 d-flex flex-wrap text-primary font-w600">
-														<li class="me-2 fs-15">Sat, 23/08/2020</li>
-														<li class="fs-15">08:00 - 09:30 AM</li>
-													</ul>
-												</div>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<!-- APPPOINTMENTS INFORMATION END -->
 
 								<!-- SCHEDULE INFORMATION START -->
 								<div class="tab-pane fade" id="schdule" role="tabpanel" aria-labelledby="schdules">
@@ -1232,6 +1132,7 @@
 				</div>
 			</div>
 		</div>
+		{% endfor %}
 	</div>
 </div>
 <!--**********************************

@@ -95,9 +95,9 @@
 							{% for data in responseArray %}
 
 							<tr>
-								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.id}}</a></td>
-								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.name}}</a></td>
-								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.hospital}}</a></td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' data.id %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.id}}</a></td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' data.id %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.name}}</a></td>
+								<td><a class="dropdown-item" href="{% url 'eres:doctor-profile' data.id %}" style="color: blue;" onclick="enable_doctor('{{data.id}}')">{{data.hospital}}</a></td>
 								<td>{{data.email}}</td>
 								<td>{{data.speciality_name}}</td>
 								<td>{{data.location}}</td>
